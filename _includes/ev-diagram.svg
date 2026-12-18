@@ -1,0 +1,9 @@
+<figure class="diagram"><svg viewBox="0 0 720 300" role="img" aria-label="How the model sorts households: by owning or renting, by having a car, and by home charging. Media and word of mouth push households toward an electric car.">
+<g class="ln"><path d="M150 150H190M190 78V222M190 78H214M190 222H214"/><path d="M314 78H352M314 222H352"/><path d="M452 78H474M474 52V104M474 52H496M474 104H496M452 222H474M474 196V248M474 196H496M474 248H496"/></g>
+<g class="bx"><rect x="10" y="118" width="140" height="64"/><rect x="214" y="56" width="100" height="44"/><rect x="214" y="200" width="100" height="44"/><rect x="352" y="56" width="100" height="44"/><rect x="352" y="200" width="100" height="44"/></g>
+<g class="tx"><text x="80" y="145">119,630</text><text x="80" y="165" class="s">households in Buffalo</text><text x="264" y="83">own</text><text x="264" y="227">rent</text><text x="402" y="83">have a car</text><text x="402" y="227">have a car</text></g>
+<g class="tx l"><text x="502" y="57">can charge at home</text><text x="502" y="109">cannot</text><text x="502" y="201">can charge at home</text><text x="502" y="253">cannot</text></g>
+<g class="fl"><path d="M648 52H668V150M552 104H668M648 196H668V150M552 248H668V150"/></g>
+<rect class="ev" x="642" y="128" width="68" height="44"/><text class="evt" x="676" y="155">EV</text>
+<g class="tx s in"><text x="662" y="22">media, neighbors</text><text x="662" y="290">next car, cost</text></g></svg>
+<figcaption>How the model sorts households before anyone buys a car. Two households with the same income can sit on different lines.</figcaption></figure>

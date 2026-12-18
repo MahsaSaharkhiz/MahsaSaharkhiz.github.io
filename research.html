@@ -1,0 +1,133 @@
+---
+title: Research
+heading: My research interests
+permalink: /research/
+tab: research
+description: Housing, global change and urban policy, studied with digital twins, agent-based models and the people who live there. Research by Mahsa Saharkhiz.
+scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
+---
+<div class="prose"><p class="lead">Housing, global change and urban policy are usually studied apart. In a neighborhood they arrive together: a heat wave reaches a rented upstairs apartment under a zoning code. I work where they cross, and I keep asking what the crossing does to people.</p></div>
+
+<figure class="net" id="net" data-base="{{ site.baseurl }}">
+<div class="stage"></div>
+<div class="say" aria-live="polite"></div>
+<div class="start" hidden><b class="ti">How to read it</b><p>The people the work is for are in the middle. The six large rounds are my subjects, and the smaller rounds are projects. Every line between two rounds has a reason. Nothing is here for decoration.</p><ul><li><b>Point at a round</b><span>to bring it to the front and read what it is.</span></li><li><b>Point at a line</b><span>to read why the two rounds are joined.</span></li><li><b>Click one or two subjects</b><span>to see what joins them.</span></li><li><b>Drag the drawing</b><span>to turn it.</span></li><li><b>The slider</b><span>takes it back in time. The drawing grows the way the work did, year by year: older work sits farther back, and the newest is closest to you.</span></li></ul><p>Housing, global change and urban policy are the largest subjects. A project is bigger when it belongs to more of them.</p></div>
+<template id="net-people"><svg>{% include web-people.svg %}</svg></template>
+</figure>
+<script type="application/json" id="net-data">{{ site.data.net | jsonify }}</script>
+
+<div class="loom" id="loom">
+<div class="head" aria-hidden="true"><span></span>{% for s in site.data.net.subjects %}<b{% if s.bold %} class="bold"{% endif %}><i>{{ s.name }}</i></b>{% endfor %}</div>
+{% for p in site.data.net.projects %}<details><summary><span class="t">{{ p.name }}<small>{{ p.when }}</small></span>{% assign first = -1 %}{% assign last = 0 %}{% for s in site.data.net.subjects %}{% if p.ties[s.id] %}{% if first == -1 %}{% assign first = forloop.index0 %}{% endif %}{% assign last = forloop.index0 %}{% endif %}{% endfor %}{% for s in site.data.net.subjects %}<span class="c{% if s.bold %} bold{% endif %}{% if p.ties[s.id] %} k{% endif %}{% if forloop.index0 > first and forloop.index0 <= last %} l{% endif %}{% if forloop.index0 >= first and forloop.index0 < last %} r{% endif %}"></span>{% endfor %}</summary>
+<div class="in"><p>{{ p.say }}</p><ul>{% for s in site.data.net.subjects %}{% if p.ties[s.id] %}<li><b>{{ s.name }}</b> {{ p.ties[s.id] }}</li>{% endif %}{% endfor %}</ul>{% if p.url %}<a href="{% assign c = p.url | slice: 0 %}{% if c == '/' %}{{ p.url | relative_url }}{% else %}{{ p.url }}{% endif %}">Read about it</a>{% endif %}</div></details>
+{% endfor %}</div>
+
+<section class="project" id="homes">
+<p class="threads"><b>housing</b>, <b>global change</b>, <b>urban policy</b>, agent-based models</p>
+<h2>Who gets to change how a home runs?</h2>
+<p class="when">2026 to now, MS project with Andrew Crooks and Sara Metcalf</p>
+<div class="prose"><p>Two Buffalo households have the same income. One owns a house with a driveway. The other rents upstairs and parks on the street. I am building an agent-based model of how households like these choose electric cars and home energy upgrades, and how housing decides it for them.</p>
+<p>An agent-based model starts from people, not averages. Every household in it looks at its own home, listens to its neighbors, and decides. Here it is on the map of Buffalo. Touch a house to give its households the first electric car on the block, then run twelve years.</p></div>
+<figure class="toy town" id="city" data-src="{{ '/assets/data/buffalo.json' | relative_url }}">
+<div class="plan"><canvas role="img" aria-label="Map of Buffalo with one small house for every 100 households. Filled houses are owners, empty houses are renters."></canvas><span class="water" style="left:3%;top:74%" aria-hidden="true">Lake Erie</span><span class="water" style="left:1.5%;top:33%" aria-hidden="true">Niagara River</span></div>
+<div class="panel">
+<div class="controls"><button type="button" class="go">Run twelve years</button> <button type="button" class="clear">Clear</button></div>
+<div class="controls"><label><input type="checkbox" name="chargers"> The city puts chargers on the street</label>
+<label><input type="checkbox" name="landlords"> Landlords say yes</label></div>
+<p class="say" aria-live="polite"></p>
+<div class="run"><svg viewBox="0 0 350 136" role="img" aria-label="Line chart: share of owners and of renters with an electric car, year by year"></svg></div>
+<div class="key" aria-hidden="true"><span><svg viewBox="-7 -8 14 15"><path class="o" d="M-5 4.600V-1.300L0 -5.800L5 -1.300V4.600Z"/></svg>100 owners</span><span><svg viewBox="-7 -8 14 15"><path class="n" d="M-5 4.600V-1.300L0 -5.800L5 -1.300V4.600Z"/></svg>100 renters</span><span><svg viewBox="-7 -8 14 15"><path class="oe" d="M-5 4.600V-1.300L0 -5.800L5 -1.300V4.600Z"/></svg><svg viewBox="-7 -8 14 15"><path class="ne" d="M-5 4.600V-1.300L0 -5.800L5 -1.300V4.600Z"/></svg>with an electric car</span></div>
+<p class="here">Touch or point at the map to see who lives there.</p>
+</div>
+<figcaption>Where the owners and renters live is real: Buffalo’s 119,630 households by census tract, from the American Community Survey, 2020 to 2024. The rest is a toy. I made up who has a driveway and how people decide, so please don’t read results from it. The full model is in progress; you can <a href="{{ '/2026/11/electric-car-model/' | relative_url }}">read about it</a>.</figcaption>
+</figure>
+<div class="stella" id="stella">
+<h3>The same question in Stella</h3>
+<div class="prose"><p>This is my Stella interface for the whole city, with the observed rebates next to the model. Open the model on its picture, then press Run once. After that, every slider you move runs it again.</p></div>
+{% include stella.html cap="The stock-flow version after one run, with the sliders at their starting values." %}
+</div>
+</section>
+
+<section class="project" id="libraries">
+<p class="threads"><b>urban policy</b>, <b>global change</b>, community engagement</p>
+<h2>Public libraries as shelter</h2>
+<p class="when">2025 to now, with Lucie Laurian and colleagues</p>
+{% include sketch.html src="libraries" alt="Pen sketch. A library with its doors open, the sun on one side and a snowflake on the other, and people walking in." %}
+<div class="prose"><p>When it is too hot or too cold to stay home, many people go to the library. Our next papers ask how libraries across the country open their doors in heat waves, cold snaps and disasters. We will present the first part at the International Conference on Urban Affairs in New York in April 2027.</p>
+<p>The <a href="https://www.tandfonline.com/doi/full/10.1080/01616846.2026.2668981">article we published in 2026</a> started with jobs: a survey of 415 library directors in 13 Midwestern states about what libraries do for local workers and businesses.</p></div>
+</section>
+
+<section class="project" id="zoning">
+<p class="threads"><b>housing</b>, <b>urban policy</b></p>
+<h2>When a city changes its zoning, who can stay?</h2>
+<p class="when">2025 to now, with Lucie Laurian and Siavash Karimi</p>
+{% include sketch.html src="zoning" alt="Pen sketch. A small house between taller buildings, with a dashed line around it that shows how high and how wide the zoning lets it grow." %}
+<div class="prose"><p>Buffalo replaced its old zoning with a form-based code, the Green Code. I study what happened to residential values between 2013 and 2024. The poster of that work won <a href="{{ '/2026/07/second-place-ucgis/' | relative_url }}">second place at UCGIS 2026</a>.</p>
+<p>A second paper, <i>Supply Without Security</i>, stays with historically disinvested neighborhoods. It asks whether new housing there also means housing people can keep.</p></div>
+</section>
+
+<section class="project" id="recovery">
+<p class="threads"><b>housing</b>, community engagement</p>
+<h2>After the earthquake</h2>
+<p class="when">2026 to 2027, with Siavash Karimi and Hadi Nazarnia</p>
+{% include sketch.html src="recovery" alt="Pen sketch. A brick house with carved windows, one half rebuilt and the other half held up by beams, and a family beside it." %}
+<div class="prose"><p>The Gorkha earthquake hit Nepal in 2015. We study why households in the same wards of Bhaktapur recovered so differently. We will present it in New York in April 2027.</p></div>
+</section>
+
+<section class="project" id="corridors">
+<p class="threads"><b>global change</b>, <b>urban policy</b>, digital twins and GIS</p>
+<h2>Climate-Ready Corridors</h2>
+<p class="when">2026 to now, with Mohamed Aly Etman, Lauren Ames Fischer and Siavash Karimi</p>
+{% include sketch.html src="corridors" alt="Pen sketch. A street with two trees, one drawn with leaves and one as laser points, and the woman in black scanning between them." %}
+<div class="prose"><p>Where should a city plant, shade or rebuild a street so that people can walk it in a heat wave? The Building and Environment Visualization Lab is writing street design guidelines for extreme heat, supported by the New York State Department of Environmental Conservation.</p>
+<p>My part is to read the streets as they are. I built an open workflow that turns free laser scans into 3D streets, with every tree and roof at its measured height, so that a small city with no tree inventory can use it too. In North Tonawanda alone, one run found 45,668 trees and 13,812 buildings.</p></div>
+<details class="look"><summary>See how a laser scan becomes a street, in three steps</summary>
+<figure class="apart" data-src="{{ '/assets/data/mcmaster.bin' | relative_url }}">
+  <div class="steps" role="radiogroup" aria-label="Steps of the workflow">
+    <label><input type="radio" name="step" value="0" checked><span>1. What the laser returns</span></label>
+    <label><input type="radio" name="step" value="1"><span>2. Find the ground</span></label>
+    <label><input type="radio" name="step" value="2"><span>3. Measure up from it</span></label>
+  </div>
+  <div class="plot" role="img" aria-label="Laser points of houses and trees on McMaster Street, Owego, shown in three steps"><canvas></canvas><div class="gridlabels" aria-hidden="true"></div></div>
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+<div class="prose"><p>After that a person checks the result against aerial photos, Street View and a walk down the street, because the machine does make mistakes. On UB North Campus the workflow found about nine in ten of the real trees, and about three in four of the trees it marked were real.</p></div>
+</details>
+<div class="pair">
+<div><div class="nywrap">{% include ny-map.svg %}</div><p class="cap">Places in New York where I have run the workflow or parts of it.</p>
+<p>You can walk around the lab’s <a href="https://bevl-lab.github.io/nt-heat-sandbox/">heat sandbox of North Tonawanda</a>, or see the whole workflow on <a href="{{ '/2026/09/two-posters-in-st-louis/' | relative_url }}">the poster from CaGIS 2026</a>.</p></div>
+{% include fig.html src="north-tonawanda-trees.webp" w="1400" h="1955" alt="Map of part of North Tonawanda made only of green circles for 19,259 trees, red squares for 5,862 buildings, and gray streets." cap="North Tonawanda, New York: 19,259 trees, each drawn at its measured crown size, and 5,862 buildings. Darker green is taller." %}
+</div>
+</section>
+
+<section class="project" id="campus">
+<p class="threads"><b>global change</b>, digital twins and GIS</p>
+<h2>A campus in July and in January</h2>
+<p class="when">2026, with Siavash Karimi and Mohamed Aly Etman</p>
+<div class="prose"><p>UB North Campus is hot in July and windy in January. Siavash leads this digital twin of outdoor comfort through the seasons, and I prepared the model of trees and buildings under it. The paper won the <a href="{{ '/2026/11/best-paper-award-dtrue/' | relative_url }}">Best Paper Award at DTRUE 2026</a>.</p></div>
+{% include fig.html src="campus-july-october.webp" w="1890" h="816" alt="Two campus maps: trees reduce heat stress in July and add cold stress in October." cap="The same trees help in July and cost some comfort in October." %}
+</section>
+
+<section class="project" id="heat">
+<p class="threads"><b>global change</b>, digital twins and GIS</p>
+<h2>Same city, different answers</h2>
+<p class="when">2026, with Mohamed Aly Etman and Siavash Karimi</p>
+{% include sketch.html src="heat" alt="Pen sketch. The outline of a city with the air temperature rising over its towers, and beside it a person in the sun with heat coming up from the ground." %}
+<div class="prose"><p>There is more than one way to say that a city is hot. The urban heat island compares the city with the countryside. The Universal Thermal Climate Index (UTCI) describes what a person feels, with sun, wind and humidity in it. In a paper now under review, I compare the two with open data for Buffalo.</p></div>
+</section>
+
+<section class="project" id="lockport">
+<p class="threads">community engagement, digital twins and GIS</p>
+<h2>Reading the ground in Lockport</h2>
+<p class="when">2026, with Siavash Karimi and Mohamed Aly Etman</p>
+<div class="prose"><p>Small cities often can’t pay for a site survey, so design starts from a flat map and guesswork. With Siavash Karimi and Mohamed Aly Etman, I rebuilt Upson Park on the Erie Canal from public LiDAR: the ground, seven sheds and 178 tree tops. When we checked newer photos, almost half of the trees had been cut. <a href="{{ '/2026/10/reading-the-ground/' | relative_url }}">The story of that paper</a></p></div>
+{% include fig.html src="lockport-axonometric.webp" w="1860" h="870" alt="Upson Park drawn as a tilted block of land with trees, sheds, creek and canal." cap="Upson Park as the 2019 flight recorded it. Dashed trees are gone." %}
+</section>
+
+<section class="project" id="before">
+<p class="threads"><b>urban policy</b>, <b>housing</b>, community engagement</p>
+<h2>Where the question started</h2>
+<p class="when">2014 to 2022</p>
+{% include sketch.html src="before" alt="Pen sketch. The woman in black and an older neighbor sit at a table with a stack of five books, under a map on the wall." %}
+<div class="prose"><p>Before I modeled households I sat in rooms with them. I compiled and laid out Parviz Piran’s five books on participatory regeneration, and then I went to work in the kind of neighborhoods they were about. <a href="{{ '/projects/#mashhad' | relative_url }}">Those years in Mashhad</a> are the reason people sit in the middle of the drawing above.</p></div>
+</section>

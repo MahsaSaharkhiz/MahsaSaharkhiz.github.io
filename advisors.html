@@ -1,0 +1,22 @@
+---
+title: Advisors
+heading: A room for my advisors
+permalink: /advisors/
+tab: advisors
+noindex: true
+description: The room where the people who advise Mahsa Saharkhiz read and comment on drafts.
+scripts: [/assets/js/room.js]
+---
+<div class="prose room-intro"><p class="lead">Thank you for reading my drafts. The papers we are writing together wait for you here, and only you and I can see them. I sent you a personal link, or a username and a password.</p></div>
+<div id="room" data-api="{{ site.room_api }}" data-lib="{{ '/assets/js/lib/' | relative_url }}">
+<form class="door" method="post" action="#">
+<label>Username<input name="user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label>Password<input name="pass" type="password" autocomplete="current-password"></label>
+<label class="stay"><input name="stay" type="checkbox" checked> Keep me signed in on this device for 30 days</label>
+<button type="submit">Open my room</button>
+<p class="msg" role="alert"></p>
+<p class="lost">Lost your password? <a href="mailto:{{ site.email }}?subject=A%20new%20password%20for%20the%20room">Write to me</a> and I will make you a new one.</p>
+</form>
+<noscript><p>This room needs JavaScript. Please turn it on, or <a href="mailto:{{ site.email }}">write to me</a> and I will send you the draft.</p></noscript>
+<div class="inside" hidden></div>
+</div>

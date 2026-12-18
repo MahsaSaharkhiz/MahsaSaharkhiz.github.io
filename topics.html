@@ -1,0 +1,7 @@
+---
+title: Topics
+permalink: /topics/
+---
+{% assign tags = site.tags | sort %}
+<div class="prose">{% for t in tags %}<h2 id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
+<ul class="plain">{% for p in t[1] %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="when">{{ p.date | date: "%B %Y" }}</span></li>{% endfor %}</ul>{% endfor %}</div>

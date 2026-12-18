@@ -1,0 +1,13 @@
+<aside class="side">
+  <div class="me"><img src="{{ '/assets/img/mahsa-saharkhiz.webp' | relative_url }}" alt="Mahsa Saharkhiz" width="936" height="884">
+  <p>I read cities through the people in them. Planning, landscape, housing and GIS are the four ways I learned to do it. <a href="{{ '/about/' | relative_url }}">More about me</a></p></div>
+  <h2>Find me</h2>
+  <ul><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li><li><a href="{{ site.linkedin }}">LinkedIn</a></li><li><a href="{{ site.github }}">GitHub</a></li><li><a href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">CV (PDF, December 2026)</a></li></ul>
+  <h2>Things to try</h2>
+  <ul><li><a href="{{ '/app-design/' | relative_url }}">Dispute a tax bill</a> in my app prototype</li><li><a href="{{ '/research/' | relative_url }}">Pull a thread</a> in the net of my projects</li><li><a href="{{ '/research/#homes' | relative_url }}">Give one house in Buffalo an electric car</a> and watch the neighbors</li><li><a href="{{ '/research/#stella' | relative_url }}">Run my electric-car model</a> of Buffalo</li></ul>
+  <h2>Topics</h2>
+  <ul class="topics">{% assign tags = site.tags | sort %}{% for t in tags %}<li><a href="{{ '/topics/' | relative_url }}#{{ t[0] | slugify }}">{{ t[0] }}</a> {{ t[1].size }}</li>{% endfor %}</ul>
+  <h2>Archive</h2>
+  {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in years %}<details{% if forloop.first %} open{% endif %}><summary>{{ y.name }}</summary><ul>{% for p in y.items %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul></details>{% endfor %}
+</aside>

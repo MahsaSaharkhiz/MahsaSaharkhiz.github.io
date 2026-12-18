@@ -1,0 +1,14 @@
+# People named on the Projects page. Wherever a name below appears in a project's text or as its instructor,
+# it becomes a link that opens their page in place (or in a new tab where pages cannot open in place).
+# ub: their University at Buffalo profile. web: their own website. In the instructor line the name goes to ub;
+# in the text it goes to web when there is one (Andrew Crooks), otherwise to ub.
+- { name: Andrew Crooks, ub: "https://www.buffalo.edu/cas/geography/faculty/directory/andrew-crooks.html", web: "https://www.gisagents.org/" }
+- { name: Sara Metcalf, ub: "https://www.buffalo.edu/cas/geography/faculty/directory/sara-metcalf.html" }
+- { name: Ling Bian, ub: "https://www.buffalo.edu/cas/geography/faculty/directory/ling-bian.html" }
+- { name: Adam Wilson, ub: "https://www.buffalo.edu/cas/geography/faculty/directory/Adam-Wilson.html" }
+- { name: Matthew Roland, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/roland-matthew.html" }
+- { name: Connor M. Kenney, ub: "https://archplan.buffalo.edu/academics/graduate-degrees/ms-real-estate-development/msred---meet-our-professional-advisors.host.html/content/shared/ap/students-faculty-alumni/red-instructors-and-advisors/kenney.detail.html" }
+- { name: JiYoung Park, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/park-jiyoung.html" }
+- { name: Ernest Sternberg, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/sternberg-ernest.html" }
+- { name: Conrad Kickert, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/kickert-conrad.detail.html" }
+- { name: Parviz Piran, web: "https://en.wikipedia.org/wiki/Parviz_Piran" }

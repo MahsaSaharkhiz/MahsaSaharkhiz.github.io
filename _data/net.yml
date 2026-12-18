@@ -1,0 +1,175 @@
+# The drawing on the Research page is made from this file. Every line in it has a reason, written here:
+#   subjects  the six large rounds, in a ring around the people; each is joined to the people by its "say"
+#   ties      a project joined to a subject, and why
+#   links     a project joined to the project it led to, and why (a thinner, dotted line)
+#   pairs     why two subjects belong together; two subjects side by side on the ring are joined by it
+# Order: newest first. New work goes to the top of the list and finds its own place between its subjects.
+# Its year sets how far back it sits: the oldest work is farthest from you. Bold subjects are drawn largest.
+# at, near: no longer used by the drawing; they can stay or go.
+subjects:
+  - { id: agents, at: 263, name: Agent-based models, say: "Many small households, each deciding for itself, and what adds up from that." }
+  - { id: housing, at: 301, name: Housing, bold: true, say: "Who owns, who rents, and what a home lets you do." }
+  - { id: policy, at: 43, name: Urban policy, bold: true, say: "Zoning, taxes, regeneration programs and public services, once they reach a street." }
+  - { id: community, at: 104, name: Community engagement, say: "Residents in the room before the plan is finished." }
+  - { id: global, at: 160, name: Global change, bold: true, say: "Heat, cold, floods and the energy transition, as they arrive in a neighborhood." }
+  - { id: environment, at: 228, name: Digital twins and GIS, say: "Measuring a real place closely enough to test an idea on it." }
+# why two subjects belong together
+pairs:
+  housing-policy: "Rules and public money decide what gets built, and who can afford to stay in it."
+  policy-global: "Heat and cold reach everyone. Policy decides who has somewhere to go."
+  housing-global: "The weather and the energy bill arrive at home. Who owns the home decides what can be done about it."
+  agents-housing: "A household can only choose what its home allows."
+  agents-policy: "In a model, a policy can be tried before anyone has to live with it."
+  agents-global: "The energy transition is made of household decisions."
+  policy-community: "A policy works, or not, by how people respond to it."
+  housing-community: "People know their own homes and neighbors better than a plan does."
+  community-global: "Shade and shelter only help if people know them and use them."
+  global-environment: "To plan for heat you first have to measure the street."
+  policy-environment: "A guideline is only as good as the street it was measured on."
+  community-environment: "Open data lets a small place start from its real ground."
+links:
+  - { a: supply, b: green, why: "One paper asks what the new zoning did to home values. The next asks who can stay." }
+  - { a: green, b: app, why: "Zoning moves the value of a home, and the value comes back as a tax bill." }
+  - { a: green, b: redline, why: "Two maps that sorted the same city: old lending and new zoning." }
+  - { a: supply, b: ellicott, why: "From one affordable lot to the supply of a whole city." }
+  - { a: nepal, b: mashhad, why: "Homes and earthquakes: neighborhoods on a fault line, and a city after the shaking." }
+  - { a: mashhad, b: piran, why: "First the books about participation, then the neighborhoods they were about." }
+  - { a: jobs, b: shelters, why: "From what libraries do for local jobs to what they do in a heat wave." }
+  - { a: corridors, b: lockport, why: "The same open workflow, tried on one small site." }
+  - { a: corridors, b: twin, why: "The same way of turning laser scans into trees and buildings." }
+  - { a: corridors, b: trees, why: "Shade, once in a guideline and once in the ground." }
+  - { a: twin, b: utci, why: "Both describe heat as a person feels it." }
+  - { a: utci, b: review, why: "What urban heat does, and how we say how hot it is." }
+  - { a: flood, b: shandiz, why: "Two places shaped by their water." }
+projects:
+  - id: ev
+    name: "Electric cars and home energy"
+    near: 281
+    when: "2026 to now"
+    say: "Why two Buffalo households with the same income may not make the same choice."
+    url: "#homes"
+    ties: { agents: "Every household decides for itself and listens to its neighbors.", housing: "A driveway, a landlord, an upstairs apartment: the home sets the options.", policy: "Tax credits and street chargers can be switched on and off.", global: "Cars and home heating are where the energy transition meets a family." }
+  - id: corridors
+    name: "Climate-Ready Corridors"
+    when: "2026 to now"
+    say: "Street design guidelines for extreme heat, with the New York State Department of Environmental Conservation."
+    url: "#corridors"
+    ties: { policy: "It ends in guidelines that a city can use.", global: "Streets have to stay walkable in a heat wave.", environment: "Laser scans give every tree and roof its measured height." }
+  - id: shelters
+    name: "Libraries as shelters"
+    when: "2026 to now"
+    say: "How public libraries open their doors in heat waves and cold snaps."
+    url: "#libraries"
+    ties: { policy: "A public service is asked to do one more job.", community: "The library is a public room that many neighborhoods already have.", global: "Heat waves, cold snaps and disasters send people there." }
+  - id: supply
+    name: "Supply without security"
+    when: "2026 to now"
+    say: "Zoning reform, new housing and affordability in historically disinvested neighborhoods."
+    url: "#zoning"
+    ties: { housing: "A new unit is not always a home that people can keep.", policy: "It follows what Buffalo’s zoning reform did on the ground." }
+  - id: trees
+    name: "Buffalo Street Trees"
+    when: "2026 to now"
+    say: "Planting and shade, explained with residents in underserved neighborhoods."
+    url: "/projects/#trees"
+    ties: { community: "Thermal images and short videos show residents what shade does.", global: "Trees for hotter summers." }
+  - id: lockport
+    name: "Upson Park, Lockport"
+    when: "2026"
+    say: "A derelict waterfront rebuilt from free data."
+    url: "#lockport"
+    ties: { community: "A small city can start its design without paying for a survey.", environment: "Public LiDAR gave us the ground, seven sheds and 178 tree tops." }
+  - id: twin
+    name: "Campus digital twin"
+    when: "2026"
+    say: "Outdoor comfort on UB North Campus through the seasons. Best Paper Award at DTRUE 2026."
+    url: "#campus"
+    ties: { global: "Hot in July, windy in January, for the same people.", environment: "Trees and buildings are modeled first, then comfort, season by season." }
+  - id: utci
+    name: "Same city, different answers"
+    when: "2026"
+    say: "Two ways to say how hot Buffalo is, side by side."
+    url: "#heat"
+    ties: { global: "How hot a city is depends on what you compare.", environment: "Open data for Buffalo, put through both methods." }
+  - id: nepal
+    name: "Recovery in Bhaktapur"
+    when: "2026 to 2027"
+    say: "Why households in the same wards recovered so differently after the 2015 earthquake in Nepal."
+    url: "#recovery"
+    ties: { housing: "Recovery is counted house by house.", community: "Neighbors in the same ward, with very different years behind them." }
+  - id: redline
+    name: "Is redlining over?"
+    when: "2026"
+    say: "A spatial analysis of Buffalo, from a course in GIS for environmental modeling."
+    ties: { housing: "Redlining was about who could get a home loan.", policy: "It asks whether a rule that ended on paper ended on the map." }
+  - id: review
+    name: "Heat islands, a review"
+    when: "2026"
+    say: "The ecological and social effects of urban heat, under review at the Journal of Urban Ecology."
+    url: "/publications/#review"
+    ties: { global: "What urban heat does to people and to living things." }
+  - id: green
+    name: "Buffalo’s Green Code"
+    when: "2025 to now"
+    say: "What happened to home values when Buffalo changed its zoning code."
+    url: "#zoning"
+    ties: { housing: "Residential values, 2013 to 2024.", policy: "A form-based code replaced the old zoning." }
+  - id: jobs
+    name: "Libraries and local jobs"
+    when: "2025 to 2026"
+    say: "A survey of 415 library directors in 13 Midwestern states."
+    url: "#libraries"
+    ties: { policy: "What a public service does for local workers and businesses.", community: "We asked the people who run the libraries." }
+  - id: app
+    name: "DwellFair app"
+    when: "2025"
+    say: "A prototype that helps residents read, question and pay a property tax bill."
+    url: "/app-design/"
+    ties: { housing: "The tax bill is part of what a home costs.", policy: "It puts the assessment rules in plain words.", community: "Residents can question the number, not only pay it." }
+  - id: roots
+    name: "Roots, Cobblestone District"
+    when: "2023 to 2024"
+    say: "A plan for an inclusive district in Buffalo."
+    url: "/projects/#roots"
+    ties: { housing: "What to build, and for whom.", community: "A lively district with room for everyone, and a greenway through the middle." }
+  - id: ellicott
+    name: "903 Ellicott"
+    when: "2023 to 2024"
+    say: "A proposal for affordable housing on a site in Buffalo."
+    url: "/projects/#ellicott"
+    ties: { housing: "Affordable homes on one real lot.", policy: "Affordable housing stands on public funding rules." }
+  - id: flood
+    name: "Flood risk, Newfane"
+    when: "2023 to 2024"
+    say: "A flood vulnerability report for a town on Lake Ontario."
+    url: "/projects/#newfane"
+    ties: { global: "High water on the Lake Ontario shore.", environment: "Vulnerability, mapped." }
+  - id: mashhad
+    name: "Regeneration, Mashhad"
+    when: "2018 to 2022"
+    say: "Four years and five local offices in neighborhoods where residents fought to hold onto their homes."
+    url: "/projects/#mashhad"
+    ties: { housing: "Residents fought to hold onto their homes.", policy: "A city program, carried by five local offices.", community: "Meetings where residents told us what they wanted." }
+  - id: bikes
+    name: "Bicycle network"
+    when: "2018"
+    say: "A bicycling system for the whole central district of Mashhad."
+    ties: { policy: "Mobility planned for a whole district." }
+  - id: shandiz
+    name: "Shandiz River"
+    when: "2017"
+    say: "My master’s thesis: bringing a river landscape back to life."
+    url: "/projects/#shandiz"
+    ties: { environment: "A river read through sections and planting plans." }
+  - id: piran
+    name: "Piran’s five books"
+    when: "2014 to 2017"
+    say: "A series by Parviz Piran on participatory regeneration. I was its compiling editor and page designer."
+    url: "/projects/#books"
+    ties: { policy: "Made for the national regeneration program.", community: "Regeneration as something residents take part in." }
+  - id: toos
+    name: "Plan for Toos"
+    when: "2014"
+    say: "A comprehensive plan, mapped parcel by parcel."
+    url: "/projects/#toos"
+    ties: { policy: "My first plan for a whole town." }

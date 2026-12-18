@@ -1,0 +1,7 @@
+{% assign post = include.post %}<article class="post">
+  <h{{ include.h }}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h{{ include.h }}>
+  <p class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+  {{ post.excerpt }}
+  {% if post.content contains "<!--more-->" %}<p class="more"><a href="{{ post.url | relative_url }}">Read the rest</a></p>{% endif %}
+  {% include refs.html refs=post.refs %}
+</article>

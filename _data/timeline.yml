@@ -1,0 +1,151 @@
+# The timeline on the About page is made from this file. Newest first, top to bottom.
+# kind: study, honor or writing (left side); work, teaching or community (right side).
+# "url" is optional.
+
+- id: "2026"
+  drawing: "Pen drawing of a Buffalo street with frame houses and porches, the clock tower of Hayes Hall at the end of the street, City Hall, the Liberty Building and the Electric Tower behind the roofs, and a woman in black scanning a tree that turns into laser points."
+  place: Buffalo, New York
+  about: Reading the environment, modeling the people
+  when: 2026 to now
+  years:
+    - year: 2027
+      left:
+        - { kind: writing, name: "From LiDAR Error to Simulation Error", where: "Building Simulation 2027, Vienna", when: "August, accepted" }
+        - { kind: study, name: "MS in Geographic Information Science, expected", where: "University at Buffalo, advised by Andrew Crooks", when: "August" }
+        - { kind: writing, name: "The Inherited Heat Island, and Cold by Design?", where: "Livable Towns, Cities, Regions, Dublin", when: "June, accepted" }
+        - { kind: writing, name: "Two papers: recovery in Bhaktapur, and libraries in heat and cold waves", where: "International Conference on Urban Affairs, New York City", when: "April, accepted" }
+        - { kind: writing, name: "Where the Camera Does Not Go", where: "AAG Annual Meeting, New York City", when: "February, accepted" }
+      right: []
+    - year: 2026
+      left:
+        - { kind: honor, name: "Best Paper Award", where: "DTRUE 2026, Jacksonville, with S. Karimi and M. Aly Etman", when: "November", url: /2026/11/best-paper-award-dtrue/ }
+        - { kind: writing, name: "Reading the Ground", where: "ACSA Intersections, New York City", when: "October", url: /2026/10/reading-the-ground/ }
+        - { kind: writing, name: "Two posters", where: "CaGIS 2026 and Geo-Resolution 2026, St. Louis", when: "September", url: /2026/09/two-posters-in-st-louis/ }
+        - { kind: honor, name: "Student Poster Award, second place", where: "UCGIS 2026 Symposium, College Park, Maryland", when: "June", url: /2026/07/second-place-ucgis/ }
+        - { kind: writing, name: "Public Libraries’ Contributions to Local Economic Development", where: "Public Library Quarterly, with L. Laurian, S. Karimi, I. Vamanu and K. Logsden", when: "May", url: /2026/05/public-libraries/ }
+        - { kind: study, name: "MS in Geographic Information Science begins", where: "University at Buffalo, Department of Geography", when: "Spring" }
+      right:
+        - { kind: work, name: "Research Assistant, Building and Environment Visualization Lab", where: "University at Buffalo, Climate-Ready Corridors", when: "since January" }
+        - { kind: community, name: "Buffalo Street Trees", where: "Volunteer, leadership team", when: "2026 to now" }
+        - { kind: teaching, name: "Course development, END 212", where: "With Lucie Laurian", when: "2026" }
+        - { kind: teaching, name: "Academic Assistant, Project Management", where: "With Natalie Simpson, School of Management", when: "January to July" }
+        - { kind: teaching, name: "Teaching Assistant, GEO 100 and GEO 334", where: "Department of Geography", when: "January to April" }
+
+- id: "2023"
+  drawing: "Pen drawing of the Buffalo River with a long row of grain elevators, the Central Terminal and the Richardson Olmsted towers, houses for rent and for sale, and a woman in black pushing a cart of books toward two children who read."
+  place: Buffalo, New York
+  about: Housing, land and who pays for them
+  when: 2023 to 2025
+  years:
+    - year: 2025
+      left:
+        - { kind: study, name: "Introduction to Data Science in Python", where: "University of Michigan, certificate", when: "November" }
+        - { kind: study, name: "UX Design Professional Certificate", where: "Google", when: "October" }
+        - { kind: honor, name: "Foerster Fund for Affordable Housing", where: "University at Buffalo", when: "June" }
+        - { kind: honor, name: "School of Architecture and Planning Service Award", where: "University at Buffalo", when: "April" }
+        - { kind: honor, name: "Tau Sigma Delta Honor Society", where: "Architecture and allied arts", when: "Spring" }
+        - { kind: study, name: "A.CRE Accelerator", where: "Adventures in CRE, real estate finance", when: "January" }
+        - { kind: writing, name: "Public Libraries and Economic Development", where: "ACSP Conference, Minneapolis", when: "2025" }
+      right:
+        - { kind: work, name: "DwellFair, a property tax app", where: "Design and prototype in Figma", when: "May", url: /app-design/ }
+        - { kind: community, name: "Spring into Reading", where: "3,728 books collected for students and families in Buffalo, and again in 2026", when: "Spring", url: /2025/05/spring-into-reading/ }
+    - year: 2024
+      left:
+        - { kind: study, name: "MS in Real Estate Development, and an Advanced Graduate Certificate in Affordable Housing", where: "University at Buffalo, 2023–2024", when: "December" }
+        - { kind: honor, name: "Career Design Center Internship Equity Fund", where: "University at Buffalo", when: "September" }
+        - { kind: honor, name: "Real Estate Development Scholarship Fund", where: "University at Buffalo", when: "June" }
+        - { kind: honor, name: "Western New York Kevin Hays Scholarship", where: "Urban Land Institute", when: "May" }
+        - { kind: study, name: "Foundations of Real Estate", where: "Urban Land Institute, certificate", when: "March" }
+      right:
+        - { kind: work, name: "The Weave, downtown Seattle", where: "ULI Hines Student Competition, real estate developer on the team", when: "January", url: "/projects/#weave" }
+    - year: 2023
+      left: []
+      right:
+        - { kind: work, name: "Graduate Research Assistant in housing and planning", where: "University at Buffalo: multifamily housing in Cincinnati, the affordable housing certificate, the Rudy Bruner Center catalog", when: "October 2023 to December 2025" }
+
+- id: "2018"
+  drawing: "Pen drawing of Mashhad under the Binalud mountains: the Paj and Armitaj towers among many high-rises, the statue of Ferdowsi, and low houses in front, one of them under repair. A woman in black shows a plan to residents."
+  place: Mashhad
+  about: Regeneration, street by street, with the people who live there
+  when: 2018 to 2022
+  years:
+    - year: 2019
+      left:
+        - { kind: writing, name: "Three essays on urban regeneration", where: "Shahrara News, in Persian", when: "2019", url: "/publications/#online" }
+      right:
+        - { kind: work, name: "Design of Rah-Bagh-e Naeem, selected design", where: "City of Mashhad competition, with Diba Consulting Engineers and Manzar Architect Group", when: "December" }
+        - { kind: teaching, name: "Course Instructor", where: "Azad University of Mashhad: Urban Spatial Analysis; Human-Nature-Architecture Relationships", when: "2019 to 2022" }
+    - year: 2018
+      left:
+        - { kind: writing, name: "Landscape Architecture; Endless Variety", where: "Journal of Architectural Thought, with M. Zandieh", when: "2018", url: "/publications/#articles" }
+        - { kind: writing, name: "Sustainable Urban Regeneration in Deteriorated Urban Areas and Neighborhoods", where: "Book, contributor", when: "2018" }
+      right:
+        - { kind: work, name: "Urban Regeneration Project Manager", where: "City of Mashhad, leading five local development offices in target neighborhoods", when: "July 2018 to September 2022", url: "/projects/#mashhad" }
+        - { kind: work, name: "Urban Mobility Planner", where: "City of Mashhad, a district-wide bicycling system", when: "March to July" }
+
+- id: "2014"
+  drawing: "Pen drawing of Tehran under the Alborz mountains and Mount Damavand: the Milad Tower, the Azadi Tower, the International Tower and other high-rises, and on the left the nine floors of the Ministry of Roads and Urban Development. A woman in black walks toward it with a book."
+  place: Tehran
+  about: The national program for old neighborhoods
+  when: 2014 to 2018
+  years:
+    - year: 2017
+      left:
+        - { kind: writing, name: "Five books on participatory regeneration by Parviz Piran", where: "Compiling editor and page designer", when: "2017", url: "/projects/#books" }
+        - { kind: writing, name: "Lessons from Urban Regeneration: Riverside", where: "Book, research associate and contributor", when: "2017" }
+      right:
+        - { kind: work, name: "Urban Research Specialist, Assistant to the Director General of the CEO Office", where: "National Sustainable Urban Regeneration Corporation, including the Horizon 2021 national program report", when: "October 2017 to March 2018" }
+    - year: 2015
+      left: []
+      right:
+        - { kind: work, name: "Research Assistant", where: "A typology of historical squares; historic preservation plan for the city of Ardakan", when: "2015" }
+    - year: 2014
+      left: []
+      right:
+        - { kind: work, name: "Public Engagement and Urban Research Specialist", where: "National Sustainable Urban Regeneration Corporation", when: "August 2014 to October 2017" }
+
+- id: "qazvin"
+  drawing: "Pen drawing of Qazvin under the Alborz mountains: the Trade Tower and the twin Farhangian towers behind the Chehel Sotoun pavilion and the Grand Hotel, rows of vines, and a woman in black measuring the land."
+  place: Qazvin
+  about: Landscape architecture, from the studio to the site
+  when: 2014 to 2017
+  years:
+    - year: 2017
+      left:
+        - { kind: study, name: "MA in Landscape Architecture", where: "Imam Khomeini International University, 2014–2017. Thesis on reviving the Shandiz River landscape", when: "2017" }
+        - { kind: honor, name: "Top student of the master’s program", where: "Imam Khomeini International University", when: "May" }
+      right:
+        - { kind: work, name: "Landscape Architect", where: "Feiz Architectural Group, Mashhad Nations Bazaar", when: "2017" }
+    - year: 2016
+      left:
+        - { kind: writing, name: "Moscow’s beating heart", where: "Haft Shahr", when: "2016", url: "/publications/#articles" }
+      right: []
+    - year: 2015
+      left:
+        - { kind: writing, name: "Quiddity of Landscape", where: "Taq Monthly", when: "2015", url: "/publications/#articles" }
+        - { kind: writing, name: "The Role of Fruit Trees and Herbs in Urban Green Spaces", where: "Conference talk", when: "2015" }
+      right:
+        - { kind: community, name: "Landscaper Group", where: "Research coordinator and scientific secretary of translation", when: "2015 to 2017" }
+        - { kind: community, name: "Nazar Research Institute", where: "Representative with the Mashhad planning institute", when: "2015" }
+    - year: 2014
+      left:
+        - { kind: honor, name: "9th in theory and 34th in design among about 5,000", where: "National entrance exam for the master’s in landscape architecture", when: "2014" }
+      right: []
+
+- id: "2010"
+  drawing: "Pen drawing of the campus of Ferdowsi University of Mashhad: the main gate with two tall walls like an open book and a split arch with a round hole, the seated statue of the poet Ferdowsi with a book on his knee, the main building with its mast, and the Faculty of Architecture and Urbanism. Students walk, cycle and talk; two of them, one in black, carry a drawing board and a book."
+  place: Ferdowsi University of Mashhad
+  about: Learning to read a city
+  when: 2010 to 2015
+  years:
+    - year: 2014
+      left:
+        - { kind: study, name: "BA in Urbanism Engineering", where: "Ferdowsi University of Mashhad, 2010–2014. Thesis on fruit trees in the city", when: "2014" }
+        - { kind: honor, name: "Third-ranked student of the bachelor’s program", where: "Ferdowsi University of Mashhad", when: "May" }
+        - { kind: writing, name: "Temporal Ownership", where: "Conference talk on tourism, with M. Erfanian Salim", when: "2014" }
+      right:
+        - { kind: teaching, name: "Teaching Assistant, voluntary", where: "Ferdowsi University of Mashhad", when: "2014–2015" }
+    - year: 2010
+      left: []
+      right:
+        - { kind: community, name: "Young Consultants Group, Mashhad Municipality", where: "Facades of abandoned buildings, urban squares, murals", when: "2010 to 2013" }

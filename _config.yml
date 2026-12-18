@@ -1,0 +1,35 @@
+title: Mahsa Saharkhiz
+description: Mahsa Saharkhiz studies where housing, global change and urban policy meet, and what that does to the people who live there. University at Buffalo, Department of Geography.
+url: "https://mahsasaharkhiz.github.io"
+baseurl: ""
+author: Mahsa Saharkhiz
+email: mahsasah@buffalo.edu
+linkedin: https://www.linkedin.com/in/mahsa-saharkhiz/
+github: https://github.com/MahsaSaharkhiz
+cv: /assets/Mahsa-Saharkhiz-CV.pdf
+timezone: America/New_York
+permalink: /:year/:month/:title/
+markdown: kramdown
+excerpt_separator: "<!--more-->"
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+exclude: [README.md, Gemfile, Gemfile.lock]
+
+# The live Figma prototype on the App design page. It shows while the Figma file is shared as
+# "Anyone, can view". Set figma_live to false to show only the clickable copy.
+figma_live: true
+figma_link: "https://www.figma.com/proto/gQZHllgPFvwgdlTUFQJQTC/Property-Taxes--All-in-one?node-id=3-5&page-id=0%3A1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=3%3A5"
+figma_embed: "https://embed.figma.com/proto/gQZHllgPFvwgdlTUFQJQTC/Property-Taxes--All-in-one?node-id=3-5&page-id=0%3A1&starting-point-node-id=3%3A5&content-scaling=fixed&scaling=scale-down-width&hide-ui=1&footer=false&device-frame=0&embed-host=mahsasaharkhiz"
+
+# My Stella interface on the Home, post and Research pages. A click on its picture runs it right there.
+# Set stella_live to false to let the picture lead to the Stella page instead.
+stella_live: true
+# Other things that open in their own place (the video and the UB news pages). Set to false to make them plain links.
+embeds_live: true
+stella: https://exchange.iseesystems.com/public/mhs/ev-adoption-buffalo-twin
+
+# The advisors' room. This is the address of the small program in my Google account that checks passwords and gives drafts.
+room_api: "https://script.google.com/macros/s/AKfycbwovri0ggW3X-3C1XTlchSsegrfZyL_tO2d0SOkSvvYcKEsJ9QmmjmErOpnxN2zbVZn9A/exec"

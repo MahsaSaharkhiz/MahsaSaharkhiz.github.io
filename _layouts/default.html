@@ -1,0 +1,55 @@
+{% assign tab = page.tab | default: "posts" %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}Mahsa Saharkhiz: housing, global change and urban policy{% else %}{{ page.title }}, {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
+<meta property="og:image" content="{{ page.image | default: '/assets/img/share.png' | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/overpass-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="tab-{{ tab }}{% if page.url == '/' %} home{% endif %}">
+<script>document.documentElement.className="js"</script>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap bar">
+    {% if page.url == "/" %}<h1 class="name">Mahsa Saharkhiz</h1>{% else %}<p class="name"><a href="{{ '/' | relative_url }}">Mahsa Saharkhiz</a></p>{% endif %}
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Main" id="nav">
+      <ul>{% for n in site.data.nav %}{% assign here = false %}{% if n.url == page.url %}{% assign here = true %}{% endif %}{% if n.url == "/" and page.layout == "post" %}{% assign here = true %}{% endif %}
+        <li><a href="{{ n.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ n.name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+  </div>
+  {% if page.url == "/" %}
+  <div class="wrap say-it"><p class="claim">Housing, global change and urban policy, seen from the street.</p>
+  <p>From urban planning to geographic information science at the University at Buffalo.</p></div>
+  {% else %}
+  {% include hang.html tab=tab %}
+  {% endif %}
+</header>
+{% if page.url == "/" %}{% include home-banner.html %}{% endif %}<main id="main">
+{{ content }}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Mahsa Saharkhiz, <a href="https://www.buffalo.edu/cas/geography.html">Department of Geography</a> and <a href="https://archplan.buffalo.edu/research/research-centers/bevl.html">Building and Environment Visualization Lab</a>, University at Buffalo.</p>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a> <a href="{{ site.linkedin }}">LinkedIn</a> <a href="{{ site.github }}">GitHub</a> <a href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a></p>
+    <p class="small">The person in black at the top of every page is me.</p>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.menu');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.getElementById('nav').classList.toggle('open',o)})})()</script>
+<script src="{{ '/assets/js/look.js' | relative_url }}" defer></script>
+{% if page.scripts %}{% for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>
+{% endfor %}{% endif %}</body>
+</html>

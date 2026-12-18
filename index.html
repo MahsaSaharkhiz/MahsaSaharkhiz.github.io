@@ -1,0 +1,25 @@
+---
+layout: default
+tab: home
+---
+<div class="wrap">
+<section class="three" aria-label="What I ask about">
+<div><h2>Housing</h2><p>Who owns, who rents and who has a driveway shapes what a household can do next, from staying in the neighborhood to buying an electric car.</p>
+<ul><li><a href="{{ '/research/#homes' | relative_url }}">Electric cars and home energy</a></li><li><a href="{{ '/research/#zoning' | relative_url }}">Buffalo’s Green Code</a></li><li><a href="{{ '/app-design/' | relative_url }}">An app for an unfair tax bill</a></li></ul></div>
+<div><h2>Global change</h2><p>Heat waves, cold snaps and the energy transition reach every neighborhood, but a shaded street and a bare one feel them differently.</p>
+<ul><li><a href="{{ '/research/#corridors' | relative_url }}">Climate-Ready Corridors</a></li><li><a href="{{ '/research/#campus' | relative_url }}">A campus in July and in January</a></li><li><a href="{{ '/research/#libraries' | relative_url }}">Libraries as shelters</a></li></ul></div>
+<div><h2>Urban policy</h2><p>For four years I managed regeneration projects for a city. A policy needs a good design, but it also depends on how people respond, adapt and organize.</p>
+<ul><li><a href="{{ '/research/#zoning' | relative_url }}">Supply without security</a></li><li><a href="{{ '/projects/#mashhad' | relative_url }}">Neighborhood regeneration, Mashhad</a></li><li><a href="{{ '/projects/#books' | relative_url }}">Five books with Parviz Piran</a></li></ul></div>
+</section>
+<p class="cross">Many of my projects sit on two of these threads. My MS project sits on all three. <a href="{{ '/research/' | relative_url }}">See how they cross</a></p>
+</div>
+<div class="wrap cols">
+<div class="feed">
+{% comment %}Newest first. A post with "home_spot: 2" is shown second, whatever its date. Posts with "community: true" close the page.{% endcomment %}
+{% assign flow = site.posts | where_exp: "p", "p.community != true" | where_exp: "p", "p.home_spot != 2" %}{% assign second = site.posts | where: "home_spot", 2 | first %}{% assign community = site.posts | where: "community", true %}
+{% for p in flow %}{% include feed-post.html post=p h=2 %}{% if forloop.first and second %}{% include feed-post.html post=second h=2 %}{% endif %}{% endfor %}
+<section class="community" aria-labelledby="community"><h2 id="community">Community work</h2>
+{% for p in community %}{% include feed-post.html post=p h=3 %}{% endfor %}</section>
+</div>
+{% include sidebar.html %}
+</div>

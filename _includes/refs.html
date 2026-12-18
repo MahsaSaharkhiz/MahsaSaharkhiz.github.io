@@ -1,0 +1,2 @@
+{% if include.refs %}<div class="ref"><h3>Full reference{% if include.refs.size > 1 %}s{% endif %}</h3>
+{% for r in include.refs %}<p>{{ r.cite | replace: "Saharkhiz, M.", "<b>Saharkhiz, M.</b>" }}{% if r.link %} <a href="{{ r.link | relative_url }}">{{ r.linktext | default: "Read it" }}</a>{% endif %}{% if r.link2 %} <a href="{{ r.link2 | relative_url }}">{{ r.linktext2 }}</a>{% endif %}</p>{% endfor %}</div>{% endif %}

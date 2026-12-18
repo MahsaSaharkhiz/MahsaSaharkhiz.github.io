@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<div class="wrap page {{ page.name | split: '.' | first }}">
+<h1>{{ page.heading | default: page.title }}</h1>
+{{ content }}
+</div>

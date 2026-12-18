@@ -1,0 +1,80 @@
+# The drawing at the top of each tab and the handwritten words that hang on the red string under it.
+# Every string starts on the left and ends on the right: from the first to the newest, or from the first step to the last.
+# alt: what the drawing shows, for screen readers.  t: the word.  x: where it hangs, 0 (left) to 1600 (right).  to: where it leads (leave it out for a plain word).
+about:
+  alt: "Pen drawing of nine jobs, side by side, from left to right in time. The same woman in solid black does each of them. She explains a street section to students. She writes between shelves of reports on the seventh of nine floors of the Ministry of Roads and Urban Development. She checks the as-built drawing of a square: the ground is cut open to show paving, sand, gravel, the footing of a lamp and soil, with measurements. She sets out a bicycle lane. She shows a neighborhood plan to residents next to a house under repair. She teaches a course in front of a map of streets and blocks. She stands at a street crossing under four overlapping circles: policy, environment, housing and justice. She scans a street tree that turns into points. She points at a screen of small agents who influence each other."
+  label: My roles, from 2014 to now
+  walk: true
+  items:
+    - { t: "teaching|assistant", y: 2014, x: 89, to: "#y2010" }
+    - { t: "urban|researcher", y: 2014, x: 267, to: "#y2014" }
+    - { t: "landscape|architect", y: 2017, x: 444, to: "#yqazvin" }
+    - { t: "mobility|planner", y: 2018, x: 622, to: "#y2018" }
+    - { t: "regeneration|manager", y: 2018, x: 800, to: "#y2018" }
+    - { t: "course|instructor", y: 2019, x: 978, to: "#y2018" }
+    - { t: "housing policy|researcher", y: 2023, x: 1156, to: "#y2023" }
+    - { t: "LiDAR|researcher", y: 2026, x: 1333, to: "#y2026" }
+    - { t: "agent-based|modeler", y: 2026, x: 1511, to: "#y2026" }
+research:
+  alt: "Pen drawing of one street. A campus building is half wall and half laser points; people walk to a library in the heat; a woman in black scans a tree with a tripod; a house is cut open to show the owner below and the renter above; a dashed box on an empty lot shows what the zoning allows. Around each person, faint red rings spread on the ground. Where the rings of two people meet, the ground glows light red and small red glints shine."
+  label: Projects on this page
+  items:
+    - { t: a campus twin, x: 140, to: "#campus" }
+    - { t: libraries as shelter, x: 404, to: "#libraries" }
+    - { t: "streets, measured", x: 884, to: "#corridors" }
+    - { t: "who owns, who rents", x: 1166, to: "#homes" }
+    - { t: what zoning allows, x: 1446, to: "#zoning" }
+publications:
+  alt: "Pen drawing of a library reading room with two floors of books, ladders and tall windows. The woman in black writes at the front table; two children read on the floor."
+  label: On this page
+  items:
+    - { t: books, x: 122, to: "#books" }
+    - { t: essays, x: 330, to: "#online" }
+    - { t: articles, x: 546, to: "#articles" }
+    - { t: talks and posters, x: 790, to: "#talks" }
+    - { t: in preparation, x: 1040, to: "#progress" }
+    - { t: under review, x: 1270, to: "#review" }
+    - { t: coming up, x: 1476, to: "#upcoming" }
+projects:
+  alt: "Pen drawing of six projects side by side, the first on the left and the newest on the right: the mausoleum of Ferdowsi stands in Toos; a river park has a bridge, fruit trees and market stalls; residents look at a plan in a hillside neighborhood; a new district stands over rail lines; apartments go up under a crane; neighbors plant street trees."
+  label: On this page
+  items:
+    - { t: Toos, x: 112, to: "#toos" }
+    - { t: a river park, x: 338, to: "#shandiz" }
+    - { t: regeneration, x: 738, to: "#mashhad" }
+    - { t: The Weave, x: 1014, to: "#weave" }
+    - { t: affordable homes, x: 1262, to: "#ellicott" }
+    - { t: street trees, x: 1476, to: "#trees" }
+app:
+  alt: "Pen drawing of a testing room. Five large phone screens hang on the wall with arrows from one to the next. An older woman listens to her phone, a man in a cap taps his, and the woman in black takes notes."
+  label: What the app does
+  items:
+    - { t: find your house, x: 466 }
+    - { t: read the bill, x: 800 }
+    - { t: question it, x: 1014 }
+    - { t: pay it, x: 1190 }
+advisors:
+  alt: "Pen drawing of a meeting room. Five people talk over drafts at a long table, more drafts hang on a line with red marks on them, and the woman in black comes in through the open door with the next one."
+  label: How it works
+  items:
+    - { t: the draft, x: 480 }
+    - { t: your comments, x: 800 }
+    - { t: the next draft, x: 1172 }
+contact:
+  alt: "Pen drawing of the UB North Campus: old columns stand by the lake, the Ellicott Complex rises behind the trees, and the woman in black sits on a long bench with free places next to her. There is a mailbox, a coffee stand and a row of bicycles."
+  label: Ways to reach me
+  items:
+    - { t: email, x: 200, mail: true }
+    - { t: LinkedIn, x: 600, link: linkedin }
+    - { t: GitHub, x: 1000, link: github }
+    - { t: CV, x: 1400, link: cv }
+posts:
+  alt: "Pen drawing of a long street wall covered with posted pages: a house, a map, a tree made of points, a prize ribbon, a book. A red string goes from one page to the next, people stop to read, and the woman in black pins a new one."
+  label: Topics
+  items:
+    - { t: LiDAR, x: 150, page: "/topics/#lidar" }
+    - { t: urban heat, x: 400, page: "/topics/#urban-heat" }
+    - { t: housing, x: 660, page: "/topics/#housing" }
+    - { t: public libraries, x: 930, page: "/topics/#public-libraries" }
+    - { t: community work, x: 1216, page: "/topics/#community-work" }
+    - { t: Buffalo, x: 1470, page: "/topics/#buffalo" }

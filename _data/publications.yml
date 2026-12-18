@@ -1,0 +1,143 @@
+# One entry per item. "theme" is heat, housing or community (it sets the mark beside the entry).
+# "link" is optional. Newest first inside each group.
+
+articles:
+  - theme: community
+    cite: "Laurian, L., Saharkhiz, M., Karimi, S., Vamanu, I., & Logsden, K. (2026). Public Libraries’ Contributions to Local Economic Development: Evidence from the Midwest. <i>Public Library Quarterly</i>. Advance online publication."
+    link: https://www.tandfonline.com/doi/full/10.1080/01616846.2026.2668981
+    post: /2026/05/public-libraries/
+  - theme: heat
+    cite: "Saharkhiz, M., & Zandieh, M. (2018). Landscape Architecture; Endless Variety. <i>Journal of Architectural Thought</i>, 2(3), 29–43."
+    link: https://at.journals.ikiu.ac.ir/article_1423.html?lang=en
+    lang: in Persian
+  - theme: community
+    cite: "Saharkhiz, M. (2016). Moscow’s beating heart; Insights from an Academic Field Study Trip to Russia. <i>Haft Shahr</i>, 4(55 and 56), 212–220."
+    link: https://haftshahrjournal.udrc.ir/article_26606.html
+    lang: in Persian
+  - theme: heat
+    cite: "Saharkhiz, M. (2015). Quiddity of Landscape and the Role of Landscape Architecture in the Design Process of Cities. <i>Taq Monthly</i>, Construction Engineering Organization of Khorasan Razavi."
+
+review:
+  - theme: heat
+    cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2026). An Open-Source LiDAR-to-3D Workflow for Streetscape Modeling and Heat-Resilience Planning in Small- and Mid-Sized Cities. Under review at <i>Environmental Research: Infrastructure and Sustainability</i>."
+  - theme: heat
+    cite: "Saharkhiz, M., Aly Etman, M., & Karimi, S. (2026). Same City, Different Answers: Comparing Urban Heat Island and Universal Thermal Climate Index Formulations with Open Data. Under review at <i>Buildings</i>."
+  - theme: heat
+    cite: "Saharkhiz, M. (2026). Urban Heat Islands: Ecological and Social Impacts in a Warming World. Under review at the <i>Journal of Urban Ecology</i>."
+
+progress:
+  - theme: housing
+    cite: "Saharkhiz, M., .... Modeling How Housing Shapes Household Adoption of Electric Vehicles and Home Energy Upgrades in Buffalo, New York."
+    post: /2026/11/electric-car-model/
+  - theme: housing
+    cite: "Saharkhiz, M., Laurian, L., & Karimi, S. The Impact of Form-Based Zoning on Residential Values: Lessons from Buffalo’s Green Code (2013–2024)."
+  - theme: community
+    cite: "Saharkhiz, M., Laurian, L., & Karimi, S. Public Libraries and Climate Resilience: Cooling and Warming Shelters across the United States."
+  - theme: heat
+    cite: "Saharkhiz, M. Seeing the Street in Three Dimensions: Fusing Airborne LiDAR and Street-View Artificial Intelligence for Heat-Resilient Urban Planning."
+  - theme: housing
+    cite: "Saharkhiz, M., Karimi, S., & Laurian, L. Supply Without Security: Zoning Reform, Housing Production, and Affordability in Historically Disinvested Neighborhoods."
+  - theme: community
+    cite: "Laurian, L., Karimi, S., & Saharkhiz, M. Public libraries: Spaces and institutions of resilience across US states and territories."
+  - theme: community
+    cite: "Saharkhiz, M., Laurian, L., & Vamanu, I. Public libraries in natural disasters: shelters, information hubs, and recovery assets."
+  - theme: housing
+    cite: "Gregg, K., Nelischer, K., & Saharkhiz, M. Evaluating the Impact of Urban Trails on Community Connectivity and Property Values: A Case Study of Cincinnati, Ohio."
+  - theme: community
+    cite: "Karimi, S., Simpson, N., & Saharkhiz, M. Assessing Food Supply Chain Vulnerability Using Inventory and Road Network Connectivity."
+
+upcoming:
+  - theme: heat
+    cite: "Saharkhiz, M., Aly Etman, M., & Karimi, S. (2027, August). From LiDAR Error to Simulation Error: Sensitivity of Pedestrian Microclimate to 3D Geometry Reconstruction. Abstract accepted for <i>Building Simulation 2027</i> (IBPSA), Vienna, Austria."
+  - theme: heat
+    cite: "Saharkhiz, M., & Aly Etman, M. (2027, June). The Inherited Heat Island: Adapting Existing Urban Fabric for Equitable Climate Resilience. Abstract accepted for <i>Livable Towns, Cities, Regions</i>, AMPS and University College Dublin, Dublin, Ireland."
+  - theme: heat
+    cite: "Karimi, S., Aly Etman, M., & Saharkhiz, M. (2027, June). Cold by Design? Spatial Layout, Winter Microclimate, and the Livability of an Inherited Modernist Campus. Abstract accepted for <i>Livable Towns, Cities, Regions</i>, AMPS and University College Dublin, Dublin, Ireland."
+  - theme: community
+    cite: "Karimi, S., Saharkhiz, M., & Nazarnia, H. (2027, April). Uneven Household Recovery within Bhaktapur Wards after the Gorkha Earthquake in Nepal. Accepted for the <i>International Conference on Urban Affairs</i>, New York, NY."
+  - theme: community
+    cite: "Laurian, L., Saharkhiz, M., Karimi, S., Vamanu, I., & Logsden, K. (2027, April). Resilience to Urban Heat and Cold Waves: The Underestimated Role of Public Libraries. Accepted for the <i>International Conference on Urban Affairs</i>, New York, NY."
+  - theme: heat
+    cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2027, February). Where the Camera Does Not Go: Measuring and Correcting Street-View Coverage Bias in Urban Heat Mapping with Public LiDAR. Accepted for the GeoAI Symposium, <i>2027 Annual Meeting of the American Association of Geographers</i>, New York, NY."
+
+talks:
+  - theme: heat
+    cite: "Karimi, S., Aly Etman, M., & Saharkhiz, M. (2026, November). Toward a Campus Geospatial Digital Twin from Public LiDAR: Seasonal Outdoor Comfort and Tree Planting. Paper presented at <i>DTRUE 2026, International Conference on Digital Twins for Resilient Urban Environments</i>, Jacksonville, FL."
+    link: https://resiliencesymposium.com/schedule-2026/
+    linktext: Conference schedule
+    note: Best Paper Award
+    post: /2026/11/best-paper-award-dtrue/
+  - theme: heat
+    cite: "Saharkhiz, M., Karimi, S., & Aly Etman, M. (2026, October). Reading the Ground: Public LiDAR, Open Tools, and Equitable Urban Design Practices in Post-Industrial Small Cities. Paper presented at the <i>2026 ACSA Intersections Research Conference: Urban Design Matters</i>, New York, NY."
+    link: https://www.acsa-arch.org/conference/2026-intersections-research-conference-urban-design-matters/saturday/
+    linktext: Conference schedule
+    post: /2026/10/reading-the-ground/
+  - theme: heat
+    cite: "Saharkhiz, M. (2026, September). Making Open LiDAR Usable: Reliable 3D Feature Extraction for Under-Resourced Communities. Poster presented at <i>Geo-Resolution 2026</i>, Saint Louis University and the National Geospatial-Intelligence Agency, St. Louis, MO."
+    link: /assets/img/georesolution-2026-poster.webp
+    linktext: See the poster
+    post: /2026/09/two-posters-in-st-louis/
+  - theme: heat
+    cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2026, September). An Open-Source LiDAR-to-3D Workflow for Heat-Resilient Streetscape Planning. Poster presented at <i>CaGIS 2026, Cartography and Geographic Information Society Conference</i>, St. Louis, MO."
+    link: /assets/img/cagis-2026-poster.webp
+    linktext: See the poster
+    link2: https://cartogis.org/docs/conferences/CaGIS_2026/abstracts/poster/Saharkhiz_et_al_poster_abstract_CaGIS_2026.pdf
+    linktext2: Read the abstract
+    post: /2026/09/two-posters-in-st-louis/
+  - theme: housing
+    cite: "Saharkhiz, M. (2026, June). The Impact of Form-Based Zoning on Residential Values: A Geospatial Analysis of Buffalo’s Green Code (2013–2024). Poster presented at the <i>UCGIS 2026 Symposium</i>, University of Maryland, College Park, MD."
+    link: https://www.ucgis.org/site/symposium-2026
+    linktext: Award list
+    note: Student Poster Award, second place
+    post: /2026/07/second-place-ucgis/
+  - theme: community
+    cite: "Laurian, L., Saharkhiz, M., Karimi, S., Vamanu, I., & Logsden, K. (2025). Public Libraries and Economic Development: Evidence from the Midwest. Presented at the <i>Association of Collegiate Schools of Planning Conference</i>, Minneapolis, MN."
+  - theme: heat
+    cite: "Saharkhiz, M. (2015). The Role of Fruit Trees and Herbs in Urban Green Spaces. Presented at the <i>First National Conference on Sustainable Urban Green Space Development</i>."
+  - theme: community
+    cite: "Saharkhiz, M., & Erfanian Salim, M. (2014). Temporal Ownership: A Contemporary Approach to the Tourism Industry. Presented at <i>National Conference on Tourism, Geography, and Sustainable Environment</i>."
+
+books:
+  - theme: community
+    cite: "National Sustainable Urban Regeneration Corporation (2018). <i>Sustainable Urban Regeneration in Deteriorated Urban Areas and Neighborhoods: As a Source for the National Entrance Exam for the Engineering Profession</i>. ISBN 978-600-301-038-3."
+    note: Contributor
+  - theme: community
+    cite: "Khabiri, S., & Alvandipour, N. (2017). <i>Lessons from Urban Regeneration: Riverside</i>. National Sustainable Urban Regeneration Corporation. ISBN 978-964-8921-30-4."
+    note: Research associate and contributor
+  - theme: community
+    cite: "Piran, P. (2017). <i>Sustainable Urban Regeneration Doctrines: Participatory Community Regeneration Project (Mahhaleyary)</i>. National Sustainable Urban Regeneration Corporation. Five books: Education and Learning (978-964-8921-31-1); From ‘Quarter’ to Community (978-964-8921-32-8); Stakeholders (978-964-8921-24-2); Active Participation (978-964-8921-33-5); Participatory-Based Planning (978-964-8921-35-9)."
+    note: Compiling editor and page layout designer
+
+online:
+  - theme: housing
+    cite: "Saharkhiz, M. (2019). Urban regeneration: a solution to urban issues and problems. <i>Shahrara News</i>."
+    link: https://shrr.ir/00048D
+    lang: in Persian
+  - theme: housing
+    cite: "Saharkhiz, M. (2019). From Physical Upgrading to Community Empowerment: An Integrated Framework for Urban Regeneration in Underserved Neighborhoods. <i>Shahrara News</i>."
+    link: https://shrr.ir/0004UD
+    lang: in Persian
+  - theme: housing
+    cite: "Saharkhiz, M. (2019). Stakeholder Dynamics and Social Vulnerability in Regenerating Underserved Urban Contexts: Insights from Neighborhood-Level Practice. <i>Shahrara News</i>."
+    link: https://shrr.ir/0004pQ
+    lang: in Persian
+  - theme: community
+    cite: "Saharkhiz, M. (2017). Lovely Mashhad. <i>Landscaper</i>."
+    link: https://landscaper.ir/12116/lovely-mashhad-exhibition
+    lang: in Persian
+  - theme: heat
+    cite: "Saharkhiz, M. (2017). Travel: An Introduction to Familiarizing with the Cultural Landscape. <i>Landscaper</i>."
+    link: https://landscaper.ir/12632/travelling-an-introduction-to-cultural-landscape
+    lang: in Persian
+  - theme: community
+    cite: "Saharkhiz, M., & Ebrahimi, S. (2017). Qaleh-dokhtar, a Ritual or Military Space? <i>Landscaper</i>."
+    link: https://landscaper.ir/15602/qaleh-dokhtar-ritual-or-military-space
+    lang: in Persian
+  - theme: community
+    cite: "Saharkhiz, M. (2016). Being in Moscow’s Red Square. <i>Landscaper</i>."
+    link: https://landscaper.ir/9651/the-experience-of-attendance-in-red-square-moscow
+    lang: in Persian
+  - theme: community
+    cite: "Saharkhiz, M. (2016). Horamanat Travel Tips from fellow travelers. <i>Landscaper</i>."
+    link: https://landscaper.ir/7537/tips-of-hawraman-trip-
+    lang: in Persian

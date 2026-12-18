@@ -1,0 +1,15 @@
+---
+title: Publications
+tab: publications
+permalink: /publications/
+description: Journal articles, work under review, talks and posters, book contributions and essays by Mahsa Saharkhiz.
+scripts: [/assets/js/filter.js]
+---
+<div class="filter" hidden><span>Show</span>
+<button type="button" data-t="all" aria-pressed="true">everything</button>
+{% assign T = "housing,heat,community" | split: "," %}{% for t in T %}<button type="button" data-t="{{ t }}" aria-pressed="false">{% include mark.html t=t %}{% include themes.html t=t %}</button>{% endfor %}</div>
+{% assign G = "upcoming|Coming up in 2027,progress|In preparation,review|Under review,articles|Journal articles,talks|Conference papers and posters,online|Essays and commentary,books|Book contributions" | split: "," %}
+{% for g in G %}{% assign k = g | split: "|" %}{% assign key = k[0] %}{% assign items = site.data.publications[key] %}
+<section class="pubs" id="{{ key }}"><h2>{{ k[1] }}</h2>
+<ul>{% for p in items %}<li data-t="{{ p.theme }}">{% include mark.html t=p.theme %}<p>{{ p.cite | replace: "Saharkhiz, M.", "<b>Saharkhiz, M.</b>" }}{% if p.note %} <em class="note">{{ p.note }}.</em>{% endif %}{% if p.lang %} ({{ p.lang }}){% endif %}{% if p.link %} <a href="{{ p.link | relative_url }}">{{ p.linktext | default: "Read it" }}</a>{% endif %}{% if p.link2 %} <a href="{{ p.link2 | relative_url }}">{{ p.linktext2 }}</a>{% endif %}{% if p.post %} <a href="{{ p.post | relative_url }}">The story</a>{% endif %}</p></li>{% endfor %}</ul></section>
+{% endfor %}

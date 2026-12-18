@@ -1,0 +1,55 @@
+---
+title: App design
+heading: DwellFair, an app for an unfair tax bill
+permalink: /app-design/
+tab: app
+description: DwellFair is a clickable prototype that helps city residents read their property assessment, dispute it and pay. Try it here.
+scripts: [/assets/js/dwellfair.js]
+---
+<div class="prose"><p class="lead">A property tax bill is where housing and urban policy arrive in the mail. Many people cannot tell how the number was made, or what to do if it looks wrong. In 2025 I designed DwellFair to put the three steps in one place: read the assessment, question it, pay it.</p></div>
+
+<div class="try" id="try">
+<div class="stage">
+{% if site.figma_live %}<div class="phone live" id="live"><iframe title="The DwellFair prototype, live from Figma" src="{{ site.figma_embed }}" allowfullscreen></iframe></div>
+{% endif %}<div class="phone" id="phone" data-src="{{ '/assets/img/dwellfair/' | relative_url }}"{% if site.figma_live %} hidden{% endif %}>
+  <div class="screen" tabindex="0" role="group" aria-label="DwellFair prototype"><img src="{{ '/assets/img/dwellfair/home.webp' | relative_url }}" width="521" height="1131" alt="Prototype screen: Home"><div class="spots"></div></div>
+</div>
+</div>
+<div class="tasks">
+  <h2>Try it</h2>
+  <p>Pick one of these three tasks, and the prototype walks you through it: a red ring shows what to click next. There is nothing to sign in to or install.</p>
+  <div class="tasklist">
+    <button type="button" data-task="look" aria-pressed="false"><b>See what my house was assessed at</b><span>Three steps</span></button>
+    <button type="button" data-task="dispute" aria-pressed="false"><b>Dispute a value that looks wrong</b><span>From an informal review to the Board of Assessment Review</span></button>
+    <button type="button" data-task="pay" aria-pressed="false"><b>Pay in installments</b><span>And keep the receipt</span></button>
+  </div>
+  <div id="guide"{% if site.figma_live %} hidden{% endif %}>
+  <p id="task-note" aria-live="polite"></p>
+  <p class="now">On screen: <b id="screen-name">Home</b></p>
+  <p class="tools"><label><input type="checkbox" id="show-spots"> Show everything you can click</label> <button type="button" id="restart">{% if site.figma_live %}Back to the live prototype{% else %}Start over{% endif %}</button></p>
+  </div>
+  {% if site.figma_live %}<p>Or click around the prototype on your own, like the real thing. It is live from Figma, and in gray boxes on purpose, so that people test the steps and not the colors. <a href="{{ site.figma_link }}">Open it in Figma</a></p>{% else %}<p>Or click around the prototype on your own, like the real thing: 28 screens from my Figma file. They are in gray boxes on purpose, so that people test the steps and not the colors.</p>{% endif %}
+  <p class="small">The property in the record is a real one, so I covered its owner, address, photo and map.</p>
+</div>
+</div>
+
+<section class="band">
+<h2>Who it is for</h2>
+<div class="prose"><p>I designed around two people. Both are invented, and both are easy to leave out.</p></div>
+<div class="people">
+  <div class="who"><img src="{{ '/assets/scenes/emma.webp' | relative_url }}" width="840" height="912" alt="Pen drawing of Emma on a chair in front of her porch, listening to her phone, her cane beside her." loading="lazy"><div><h3>Emma, 75</h3><p>A retired postal worker in Columbus, Ohio. She uses a screen reader, so a button without a name does not exist for her.</p></div></div>
+  <div class="who"><img src="{{ '/assets/scenes/jack.webp' | relative_url }}" width="840" height="912" alt="Pen drawing of Jack at his mailbox, with a letter sticking out and his phone in his hand." loading="lazy"><div><h3>Jack, 33</h3><p>A part-time cleaner in Austin, Texas, with his first property. He is not used to doing things online, and he prefers Spanish or plain language.</p></div></div>
+</div>
+</section>
+
+<section>
+<h2>How I got there</h2>
+<ol class="steps-made" reversed>
+<li>{% include sketch.html src="test" alt="" %}<div><b>Planned a usability test, May 2025.</b> A remote study that people could do in their own time, with tasks for understanding, disputing and paying. I planned it for participants aged 20 to 75, including people who use assistive technology and someone who is not fluent in English.</div></li>
+<li>{% include sketch.html src="screens" alt="" %}<div><b>Built the screens in Figma.</b> Language and hearing help sit at the top of every page, and a question button sits at the bottom.</div></li>
+<li>{% include sketch.html src="path" alt="" %}<div><b>Drew the path.</b> Find your house, read the last assessment, then choose: pay, or dispute. A dispute starts with an informal review and evidence, can be tracked, and only then becomes a formal appeal.</div></li>
+<li>{% include sketch.html src="compare" alt="" %}<div><b>Looked at what exists.</b> I compared four tools, from the City of Buffalo’s property portal to Zillow. None of them had a dispute built in.</div></li>
+</ol>
+{% include fig.html src="dwellfair-flow-figma.webp" w="2831" h="2012" alt="My Figma file: three photos of paper sketches on the left, and 32 gray app screens on the right, joined by blue arrows that show where each button leads." cap="Paper sketches on the left, connected screens on the right." %}
+<p>I made it for the Google UX Design Certificate. <a href="{{ '/2025/05/can-property-taxes-be-simple/' | relative_url }}">The post about it</a> has the short story.</p>
+</section>

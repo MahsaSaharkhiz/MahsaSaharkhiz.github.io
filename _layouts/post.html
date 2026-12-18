@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="wrap cols">
+<article class="post full">
+  <h1>{{ page.title }}</h1>
+  <p class="date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+  {{ content }}
+  {% include refs.html refs=page.refs %}
+  <p class="after">{% if page.linkedin %}<a href="{{ page.linkedin }}">This post on LinkedIn</a>{% endif %} <span>Topics: {% for t in page.tags %}<a href="{{ '/topics/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span></p>
+  <nav class="nextprev" aria-label="Other posts">{% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">Older: {{ page.previous.title }}</a>{% endif %}{% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">Newer: {{ page.next.title }}</a>{% endif %}</nav>
+</article>
+{% include sidebar.html %}
+</div>
