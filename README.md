@@ -76,9 +76,13 @@ The puzzle is cut for eighteen pieces (`_includes/puzzle` and `assets/scenes/puz
 
 The words under the drawing are in `_data/words.yml`, under `about`. `y` is the year in which the job began and `to` is the part of the timeline that opens with a click. The sign `|` breaks a word into two lines. The order is the order of the drawing.
 
+## Put a change online
+
+The website lives at https://mahsasaharkhiz.github.io, in the repository MahsaSaharkhiz/MahsaSaharkhiz.github.io. The branch `source` holds these files. The branch `main` holds the finished pages that GitHub shows: build them with `jekyll build` (Jekyll 4.3, no plugins), copy the result into `main` with an empty `.nojekyll` file beside it, and push. GitHub puts it online a minute or two later (Settings, Pages: Deploy from a branch, `main`, root).
+
 ## The advisors' room
 
-The Advisors page holds only a door: a username and a password. Behind it works a small program in my own Google account. It checks the password, opens the one Drive folder that belongs to that person, and keeps the comments in a private spreadsheet. Nobody needs a Google account, and no draft, title or password is ever in this repository.
+The Advisors page holds only a door: a username and a password. Behind it works a small program in my own Google account (the Apps Script project **Advisors room for mahsasah.github.io** in mhs.saharkhizofficial@gmail.com; its address is `room_api` in `_config.yml`). It checks the password, opens the one Drive folder that belongs to that person, and keeps the comments in a private spreadsheet. Nobody needs a Google account, and no draft, title or password is ever in this repository.
 
 The drafts are in Google Drive, in the folder **Website: drafts for my advisors**, with one folder for each person.
 
