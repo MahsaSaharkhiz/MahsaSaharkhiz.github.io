@@ -91,6 +91,9 @@ The drafts are in Google Drive, in the folder **Website: drafts for my advisors*
 - To answer a comment: sign in, open the draft, and choose **Answer**. An email arrives for every new comment.
 - To replace a password: sign in, choose the person, and open **Make a new password for this room**. The password you send works once: at the first sign-in the person chooses their own.
 - The room keeps no record of visits. You see each comment with its date.
+- To open fast, the room keeps a reading copy of each draft in the folder **Room: reading copies (made by the room, safe to delete)**, next to the spreadsheet. It makes one in the background the first time someone sees a draft in the list, and a new one when the draft changes. Everything in that folder can be deleted; the room makes it again. After adding many drafts at once, you can run **makeReadingCopiesNow** in the Apps Script project to make them all right away.
+- The room keeps the spreadsheet's rows for five minutes, so a change you type into the sheet by hand (a watermark, a stage) can take up to five minutes to show. A new person can sign in at once.
+- In a browser where someone chose to stay signed in, a draft they opened is kept in that browser and opens at once next time; signing out empties it.
 - Each person's personal link (in your private passwords file) opens their room once and asks them to choose their own password. A new password you make in the room comes with its own personal link.
 - People can stay signed in on their own computer or phone for 30 days. Signing out, or a new password, ends it.
 - To send someone straight to one draft: open their room, press **Copy a link to this draft** and paste it into your email.
