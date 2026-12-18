@@ -10,7 +10,7 @@ scripts: [/assets/js/room.js]
 <div class="prose room-intro"><p class="lead">Thank you for reading my drafts. The papers we are writing together wait for you here, and only you and I can see them. I sent you a personal link, or a username and a password.</p></div>
 <div id="room" data-api="{{ site.room_api }}" data-lib="{{ '/assets/js/lib/' | relative_url }}">
 <form class="door" method="post" action="#">
-<label>Username<input name="user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label>Username<input name="user" type="text" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your first and last name"></label>
 <label>Password<input name="pass" type="password" autocomplete="current-password"></label>
 <label class="stay"><input name="stay" type="checkbox" checked> Keep me signed in on this device for 30 days</label>
 <button type="submit">Open my room</button>

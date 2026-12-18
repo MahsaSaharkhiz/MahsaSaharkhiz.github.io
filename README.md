@@ -97,7 +97,8 @@ The drafts are in Google Drive, in the folder **Website: drafts for my advisors*
 - Each person's personal link (in your private passwords file) opens their room once and asks them to choose their own password. A new password you make in the room comes with its own personal link.
 - People can stay signed in on their own computer or phone for 30 days. Signing out, or a new password, ends it.
 - To send someone straight to one draft: open their room, press **Copy a link to this draft** and paste it into your email.
-- To add a person: make a folder for them, and add a row to the sheet **People** in the spreadsheet **Advisors room: people, notes and comments** (username, name, the word advisor, and the folder's id from its address). Then make a password for them in the room.
+- To add a person: make a folder for them, and add a row to the sheet **People** in the spreadsheet **Advisors room: people, notes and comments**: in `user` their first name in small letters (for example mohamed), then their name as the room greets them, the word advisor, the folder's id from its address, and in `login` their first and last name (for example Mohamed Aly Etman). Then make a password for them in the room.
+- People sign in with their first and last name (the `login` column). Capital letters and extra spaces do not matter, and the short name in `user` still works too.
 - To take a person out: delete their row in the same sheet.
 - To lay words across every page of a draft in the room (a watermark): in the sheet **Papers**, write them in the column `mark` of that draft's row. Words before the first comma are drawn large, the rest small under them. Put the same words in the Word file itself (in Word: Design, Watermark, Custom watermark) so they stay on a downloaded or printed copy.
 - A person's name can start with Professor or Dr.: the room then greets them as Professor and their last name, not by first name.
