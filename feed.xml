@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Mahsa Saharkhiz</title><link href="https://mahsasaharkhiz.github.io/feed.xml" rel="self"/><link href="https://mahsasaharkhiz.github.io/"/><updated>2026-12-16T00:00:00-05:00</updated><id>https://mahsasaharkhiz.github.io/</id><author><name>Mahsa Saharkhiz</name></author>
+<entry><title>From the field to the desk</title><link href="https://mahsasaharkhiz.github.io/2026/12/from-the-field-to-the-desk/"/><id>https://mahsasaharkhiz.github.io/2026/12/from-the-field-to-the-desk/</id><updated>2026-12-16T00:00:00-05:00</updated><content type="html">&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/then-and-now.webp&quot;&gt;&lt;img src=&quot;/assets/img/then-and-now.webp&quot; alt=&quot;Left, a hand-drawn map with colored lines showing how people and traffic moved around a market street and a park. Right, part of North Tonawanda drawn as green circles for trees and red squares for buildings.&quot; width=&quot;1600&quot; height=&quot;800&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;Left: how people and traffic moved around a market street and a park in Mashhad, drawn by hand. Right: trees and buildings in North Tonawanda, New York. Each green circle is one tree, drawn at its measured crown size.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;Left: one of my first data collections, when I was an undergrad planning student. My classmates and I went street by street, noted the façade material of each building, took photos, and drew by hand how people and traffic moved. Then, with lots of walking, we turned simple AutoCAD maps into the basis for planning decisions.&lt;/p&gt;
+
+&lt;p&gt;Right: what I work on now. We get the trees and building heights from LiDAR, and then model how hot a July afternoon feels on the street. We still go out with sensors, but most of the time I’m at my desk.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;It’s a very long way from the left side to the right side. Not that many years, though, so please don’t do the math.&lt;/p&gt;
+
+&lt;p&gt;19,259 trees, and nobody had to count them on foot. That still amazes me. The model is a work in progress and will keep getting more accurate.&lt;/p&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/facade-materials-sheet.webp&quot;&gt;&lt;img src=&quot;/assets/img/facade-materials-sheet.webp&quot; alt=&quot;A studio sheet in Persian with a map of façade materials by parcel, a pie chart, and street photographs.&quot; width=&quot;1100&quot; height=&quot;619&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;The façade sheet from that studio. Every parcel was checked from the sidewalk.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;I’m glad I started on foot. It taught me what to look for behind the desk.&lt;/p&gt;
+
+&lt;p&gt;You can walk around the North Tonawanda model yourself in the lab’s &lt;a href=&quot;https://bevl-lab.github.io/nt-heat-sandbox/&quot;&gt;heat sandbox&lt;/a&gt;. It belongs to the Climate-Ready Corridors project at the Building and Environment Visualization Lab, supported by the New York State Department of Environmental Conservation.&lt;/p&gt;
+</content></entry><entry><title>An electric-car model of Buffalo you can play with</title><link href="https://mahsasaharkhiz.github.io/2026/11/electric-car-model/"/><id>https://mahsasaharkhiz.github.io/2026/11/electric-car-model/</id><updated>2026-11-28T00:00:00-05:00</updated><content type="html">&lt;p&gt;Two Buffalo households have the same income. One owns a house with a driveway. The other rents the upper floor of a two-family house and parks on the street. Will they make the same decision about an electric vehicle?&lt;/p&gt;
+
+&lt;p&gt;Income is part of the answer, but I don’t think it is the whole answer. For my MS project I am building an agent-based model of how housing shapes these decisions across real Buffalo neighborhoods. Andrew Crooks is my advisor.&lt;/p&gt;
+
+&lt;figure class=&quot;model &quot; data-live=&quot;true&quot; data-src=&quot;https://exchange.iseesystems.com/public/mhs/ev-adoption-buffalo-twin&quot; data-title=&quot;EV adoption in Buffalo, 2017 to 2041: my model in Stella&quot; data-hint=&quot;Press Run once. After that, every slider you move runs the model again.&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://exchange.iseesystems.com/public/mhs/ev-adoption-buffalo-twin&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/ev-model-stella.webp&quot; width=&quot;1012&quot; height=&quot;497&quot; alt=&quot;My Stella model after one run: five sliders on the left, and two line graphs of electric vehicle adoption on the right.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.2 2.6Q11 6 16.9 9.7Q11 13.6 5 17.2Q5.5 10 5.2 2.6z&quot; /&gt;&lt;/svg&gt;Run the model here&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;The stock-flow version after one run, with the sliders at their starting values.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;This is a small piece of it that you can &lt;a href=&quot;https://exchange.iseesystems.com/public/mhs/ev-adoption-buffalo-twin&quot;&gt;try in your browser&lt;/a&gt;.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;In Sara Metcalf’s dynamic modeling class in the UB Department of Geography, I rebuilt my agent-based model as a simpler stock-flow version in Stella Architect. It sorts Buffalo’s 119,630 households by whether they own or rent, have a car, and can charge at home.&lt;/p&gt;
+
+&lt;figure class=&quot;diagram&quot;&gt;&lt;svg viewBox=&quot;0 0 720 300&quot; role=&quot;img&quot; aria-label=&quot;How the model sorts households: by owning or renting, by having a car, and by home charging. Media and word of mouth push households toward an electric car.&quot;&gt;
+&lt;g class=&quot;ln&quot;&gt;&lt;path d=&quot;M150 150H190M190 78V222M190 78H214M190 222H214&quot; /&gt;&lt;path d=&quot;M314 78H352M314 222H352&quot; /&gt;&lt;path d=&quot;M452 78H474M474 52V104M474 52H496M474 104H496M452 222H474M474 196V248M474 196H496M474 248H496&quot; /&gt;&lt;/g&gt;
+&lt;g class=&quot;bx&quot;&gt;&lt;rect x=&quot;10&quot; y=&quot;118&quot; width=&quot;140&quot; height=&quot;64&quot; /&gt;&lt;rect x=&quot;214&quot; y=&quot;56&quot; width=&quot;100&quot; height=&quot;44&quot; /&gt;&lt;rect x=&quot;214&quot; y=&quot;200&quot; width=&quot;100&quot; height=&quot;44&quot; /&gt;&lt;rect x=&quot;352&quot; y=&quot;56&quot; width=&quot;100&quot; height=&quot;44&quot; /&gt;&lt;rect x=&quot;352&quot; y=&quot;200&quot; width=&quot;100&quot; height=&quot;44&quot; /&gt;&lt;/g&gt;
+&lt;g class=&quot;tx&quot;&gt;&lt;text x=&quot;80&quot; y=&quot;145&quot;&gt;119,630&lt;/text&gt;&lt;text x=&quot;80&quot; y=&quot;165&quot; class=&quot;s&quot;&gt;households in Buffalo&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;83&quot;&gt;own&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;227&quot;&gt;rent&lt;/text&gt;&lt;text x=&quot;402&quot; y=&quot;83&quot;&gt;have a car&lt;/text&gt;&lt;text x=&quot;402&quot; y=&quot;227&quot;&gt;have a car&lt;/text&gt;&lt;/g&gt;
+&lt;g class=&quot;tx l&quot;&gt;&lt;text x=&quot;502&quot; y=&quot;57&quot;&gt;can charge at home&lt;/text&gt;&lt;text x=&quot;502&quot; y=&quot;109&quot;&gt;cannot&lt;/text&gt;&lt;text x=&quot;502&quot; y=&quot;201&quot;&gt;can charge at home&lt;/text&gt;&lt;text x=&quot;502&quot; y=&quot;253&quot;&gt;cannot&lt;/text&gt;&lt;/g&gt;
+&lt;g class=&quot;fl&quot;&gt;&lt;path d=&quot;M648 52H668V150M552 104H668M648 196H668V150M552 248H668V150&quot; /&gt;&lt;/g&gt;
+&lt;rect class=&quot;ev&quot; x=&quot;642&quot; y=&quot;128&quot; width=&quot;68&quot; height=&quot;44&quot; /&gt;&lt;text class=&quot;evt&quot; x=&quot;676&quot; y=&quot;155&quot;&gt;EV&lt;/text&gt;
+&lt;g class=&quot;tx s in&quot;&gt;&lt;text x=&quot;662&quot; y=&quot;22&quot;&gt;media, neighbors&lt;/text&gt;&lt;text x=&quot;662&quot; y=&quot;290&quot;&gt;next car, cost&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;figcaption&gt;How the model sorts households before anyone buys a car. Two households with the same income can sit on different lines.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;You can move five sliders:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;how quickly people hear about EVs from the media&lt;/li&gt;
+  &lt;li&gt;how quickly they hear about them from each other&lt;/li&gt;
+  &lt;li&gt;how long a household waits before its next car decision&lt;/li&gt;
+  &lt;li&gt;how much harder it is to buy an EV without home charging&lt;/li&gt;
+  &lt;li&gt;how much buying changes after October 2025, when the federal EV tax credit ended&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Then watch two graphs: adoption since 2017 next to Buffalo’s rebate records, and the share of car-owning owners and renters with an EV out to 2041.&lt;/p&gt;
+
+&lt;p&gt;It’s a tool for exploring how these pieces interact, not a forecast.&lt;/p&gt;
+
+&lt;p&gt;If you work on EV adoption, housing and energy equity, or if you plan charging access for renters in your city, I’d love to hear what you think.&lt;/p&gt;
+</content></entry><entry><title>Best Paper Award at DTRUE 2026</title><link href="https://mahsasaharkhiz.github.io/2026/11/best-paper-award-dtrue/"/><id>https://mahsasaharkhiz.github.io/2026/11/best-paper-award-dtrue/</id><updated>2026-11-23T00:00:00-05:00</updated><content type="html">&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/dtrue-2026-slide.webp&quot;&gt;&lt;img src=&quot;/assets/img/dtrue-2026-slide.webp&quot; alt=&quot;Slide titled From public data to decision support. Four pictures of UB North Campus, joined by arrows: 1, LiDAR scan; 2, 3D campus with buildings, trees and ground; 3, simulation of heat, cold and wind by season; 4, interactive viewer, one model with live weather.&quot; width=&quot;2000&quot; height=&quot;1127&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;From our DTRUE 2026 talk: how free public data becomes something a campus can use to decide.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;Our paper on UB North Campus received the Best Paper Award at &lt;a href=&quot;https://resiliencesymposium.com/&quot;&gt;Digital Twins for Resilient Urban Environments (DTRUE 2026)&lt;/a&gt; in Jacksonville, Florida. Siavash Karimi presented it, and Mohamed Aly Etman and I are his co-authors.&lt;/p&gt;
+
+&lt;p&gt;We rebuilt the campus in 3D from free public LiDAR and then asked how comfortable it is to be outside, season by season.&lt;/p&gt;
+
+&lt;p&gt;The paper was part of Paper Track 2, Digital Twin Applications for Resilience:&lt;/p&gt;
+
+&lt;figure class=&quot;model page-in wide&quot; data-live=&quot;true&quot; data-src=&quot;https://resiliencesymposium.com/schedule-2026/&quot; data-title=&quot;DTRUE 2026 schedule&quot; data-hint=&quot;Scroll down to Paper Track 2. Our paper is the fourth one.&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://resiliencesymposium.com/schedule-2026/#:~:text=Toward%20a%20campus%20geospatial%20digital%20twin&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/conference-dtrue-2026.webp&quot; width=&quot;1084&quot; height=&quot;693&quot; alt=&quot;The DTRUE 2026 schedule for Thursday, November 19, 2026, Paper Track 2. The marked line says: Toward a campus geospatial digital twin from public LiDAR: seasonal outdoor comfort and tree planting.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;See it on their website&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;The schedule on the DTRUE website. Our paper is marked in red.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;Two UB websites shared the news:&lt;/p&gt;
+
+&lt;div class=&quot;news&quot;&gt;
+&lt;figure class=&quot;model page-in&quot; data-live=&quot;true&quot; data-src=&quot;https://archplan.buffalo.edu/news/2026/best-paper-digital-twins-symposium-2026.html&quot; data-title=&quot;BEVL Study of North Campus Comfort Wins Best Paper at Digital Twins Symposium, on the website of the School of Architecture and Planning&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://archplan.buffalo.edu/news/2026/best-paper-digital-twins-symposium-2026.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/ub-architecture-dtrue.webp&quot; width=&quot;1084&quot; height=&quot;906&quot; alt=&quot;News page of the School of Architecture and Planning: BEVL Study of North Campus Comfort Wins Best Paper at Digital Twins Symposium. Four people stand in front of a screen that shows the certificate.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;Read it here&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;School of Architecture and Planning, December 8, 2026&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;figure class=&quot;model page-in&quot; data-live=&quot;true&quot; data-src=&quot;https://www.buffalo.edu/cas/geography/news-events/news/best-paper-at-digital-twin-symposium.html&quot; data-title=&quot;Geography MS student co-authors Best Paper at digital twin symposium, on the website of the Department of Geography&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://www.buffalo.edu/cas/geography/news-events/news/best-paper-at-digital-twin-symposium.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/ub-geography-dtrue.webp&quot; width=&quot;1084&quot; height=&quot;906&quot; alt=&quot;News page of the Department of Geography: Geography MS student co-authors Best Paper at digital twin symposium. The same four people stand in front of the screen.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;Read it here&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;Department of Geography, December 4, 2026&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;/div&gt;
+
+&lt;!--more--&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/certificate-best-paper.webp&quot;&gt;&lt;img src=&quot;/assets/img/certificate-best-paper.webp&quot; alt=&quot;Certificate, Best Paper, at the Digital Twins for Resilient Urban Environments 2026, for Siavash Karimi, Mahsa Saharkhiz and Mohamed Aly Etman: Toward a campus geospatial digital twin from public LiDAR: seasonal outdoor comfort and tree planting.&quot; width=&quot;1400&quot; height=&quot;1086&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;The certificate from DTRUE 2026.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;One thing I keep coming back to in this work: the places on campus that feel worst in summer aren’t always the ones that feel worst in winter. The same trees that help in July can make an October afternoon colder.&lt;/p&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/campus-july-october.webp&quot;&gt;&lt;img src=&quot;/assets/img/campus-july-october.webp&quot; alt=&quot;Two maps of the campus. In July the trees lower heat stress, shown in blue. In October the same trees add cold stress, shown in red.&quot; width=&quot;1890&quot; height=&quot;816&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;What the trees change: less heat stress in July, more cold stress in October. From the DTRUE 2026 talk.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;And comfort doesn’t stay on a map. Each person walking across campus makes small choices, like which path to take, where to stop, and when to go around. Those choices add up to how a campus actually gets used.&lt;/p&gt;
+
+&lt;p&gt;I enjoyed seeing the different ways people approach digital twins, from AI and 3D city modeling to BIM and planning practice. I was also glad to jump into the Q&amp;amp;A and talk a bit about our LiDAR-to-3D workflow. Thank you to Karla Saldaña Ochoa, Jeff Carney and the organizing team.&lt;/p&gt;
+</content></entry><entry><title>Reading the Ground, in New York City</title><link href="https://mahsasaharkhiz.github.io/2026/10/reading-the-ground/"/><id>https://mahsasaharkhiz.github.io/2026/10/reading-the-ground/</id><updated>2026-10-05T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/lockport-section.webp&quot;&gt;&lt;img src=&quot;/assets/img/lockport-section.webp&quot; alt=&quot;A section through Upson Park drawn from laser points: the street, a wooded ravine with trees in two greens, the canal yard with a garage, and the Erie Canal.&quot; width=&quot;1560&quot; height=&quot;680&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;Upson Park in section, as the January 2019 flight recorded it. The light green trees were cut after July 2024.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;We did it! We presented “Reading the Ground” at the ACSA Intersections Research Conference in New York City.&lt;/p&gt;
+
+&lt;p&gt;The idea came from a simple problem. Small cities often can’t pay for a site survey, so design starts from a flat map and a lot of guesswork. We wanted to see how far free public data could go. So we took Upson Park in the city of Lockport, right on the Erie Canal, and rebuilt it in 3D with public LiDAR and QGIS: the ground, the buildings, and 178 trees, each with its own height and crown.&lt;/p&gt;
+
+&lt;p&gt;Then came the surprise.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;When we checked newer imagery, almost half of those trees were gone, cleared for the Superfund cleanup. Our model turned into a record of what used to stand there, and we hope it can be useful as the city plans this waterfront.&lt;/p&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/lockport-axonometric.webp&quot;&gt;&lt;img src=&quot;/assets/img/lockport-axonometric.webp&quot; alt=&quot;A drawing of the park as a tilted block of land, with trees, sheds, Eighteenmile Creek and the Erie Canal labeled.&quot; width=&quot;1860&quot; height=&quot;870&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;The same site put back together. Dashed trees are the ones that were cut.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;This year’s theme was “Urban Design Matters,” and the conference ran together with the AIA Regional and Urban Design Symposium, so researchers and practicing designers were in the same rooms for three days. Our session was “Designing for Urban Transformation,” moderated by Dongsei Kim (NYIT).&lt;/p&gt;
+
+&lt;p&gt;Some talks I keep thinking about:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Ming Hu and Siavash Ghorbany (University of Notre Dame) studied 200,000 buildings per city in Baltimore, Miami, and Las Vegas. A small number of building types is behind most of the carbon and cost.&lt;/li&gt;
+  &lt;li&gt;Daniel Inocente said “typology is a climate technology.” A courtyard, a slab, and a tower each behave differently for daylight, cooling, and public life.&lt;/li&gt;
+  &lt;li&gt;Tithi Sanyal (University of Virginia) showed Detroit’s network of urban farms, and Sherry Aine Te (Columbia University) showed how small housing changes can add up in Jamaica, Queens.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Most of all, thank you to my co-authors, Mohamed Aly Etman and Siavash Karimi. I could not have done this without you two.&lt;/p&gt;
+</content></entry><entry><title>UB wrote about our lab</title><link href="https://mahsasaharkhiz.github.io/2026/09/ub-wrote-about-our-lab/"/><id>https://mahsasaharkhiz.github.io/2026/09/ub-wrote-about-our-lab/</id><updated>2026-09-11T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/ub-article-bevl.webp&quot;&gt;&lt;img src=&quot;/assets/img/ub-article-bevl.webp&quot; alt=&quot;The article on the website of the University at Buffalo School of Architecture and Planning, titled Making the invisible visible: BEVL links data to design. Two pictures from it: heat maps of a year of Buffalo weather, and a courtyard with a tree as laser points.&quot; width=&quot;1538&quot; height=&quot;883&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;Two pictures from the article: the lab’s climate and weather tool, and a laser scan of UB North Campus by Siavash Karimi.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;The School of Architecture and Planning published a feature on our lab, &lt;a href=&quot;https://archplan.buffalo.edu/news/2026/bevl-visualizing-resilience.html&quot;&gt;Making the invisible visible: BEVL links data to design&lt;/a&gt;. One of my LiDAR sections of Owego is in it.&lt;/p&gt;
+
+&lt;p&gt;It also has my short version of this year. I started by reading about LiDAR, and now I write the scripts that turn the raw points into a model of a city.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/mcmaster-street.webp&quot;&gt;&lt;img src=&quot;/assets/img/mcmaster-street.webp&quot; alt=&quot;A street in section, drawn only with laser points: tall trees, roofs and the ground line.&quot; width=&quot;2000&quot; height=&quot;406&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;My section in the article: a street in Owego, New York, cut open in the laser points.&lt;/figcaption&gt;&lt;/figure&gt;
+
+</content></entry><entry><title>Two posters in St. Louis</title><link href="https://mahsasaharkhiz.github.io/2026/09/two-posters-in-st-louis/"/><id>https://mahsasaharkhiz.github.io/2026/09/two-posters-in-st-louis/</id><updated>2026-09-09T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;portrait&quot;&gt;&lt;img src=&quot;/assets/img/cagis-2026-poster-session.webp&quot; alt=&quot;Mahsa standing beside her poster at the CaGIS 2026 conference.&quot; width=&quot;896&quot; height=&quot;942&quot; loading=&quot;lazy&quot; /&gt;&lt;figcaption&gt;At CaGIS 2026, next to the poster.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;One week, two posters. At CaGIS 2026, “An Open-Source LiDAR-to-3D Workflow for Heat-Resilient Streetscape Planning”: free national LiDAR and free software become 3D street geometry that designers can use. At Geo-Resolution 2026, “Making Open LiDAR Usable”: how to make public LiDAR trustworthy for a small city, with no GPU, no training labels, and no license.&lt;/p&gt;
+
+&lt;p&gt;Presenting was the smaller part of the day.&lt;/p&gt;
+
+&lt;div class=&quot;posters&quot;&gt;
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/cagis-2026-poster.webp&quot;&gt;&lt;img src=&quot;/assets/img/cagis-2026-poster.webp&quot; alt=&quot;The full CaGIS 2026 poster, with the workflow diagram, maps of Owego, and the validation results.&quot; width=&quot;2160&quot; height=&quot;1600&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;The CaGIS 2026 poster. The worked example is McMaster Street in Owego.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;a href=&quot;/assets/img/georesolution-2026-poster.webp&quot;&gt;&lt;img src=&quot;/assets/img/georesolution-2026-poster.webp&quot; alt=&quot;The full Geo-Resolution 2026 poster, Making Open LiDAR Usable: a workflow with two branches and a review loop, maps of the results, four accuracy checks, and related approaches.&quot; width=&quot;2700&quot; height=&quot;2025&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;figcaption&gt;The Geo-Resolution 2026 poster. Five communities in New York State, one script.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;The CaGIS poster is in the conference program, together with its &lt;a href=&quot;https://cartogis.org/docs/conferences/CaGIS_2026/abstracts/poster/Saharkhiz_et_al_poster_abstract_CaGIS_2026.pdf&quot;&gt;abstract&lt;/a&gt;.&lt;/p&gt;
+
+&lt;figure class=&quot;model page-in wide right&quot; data-live=&quot;true&quot; data-src=&quot;https://cartogis.org/conferences/cagis2026/program/&quot; data-title=&quot;CaGIS 2026 Conference Program&quot; data-hint=&quot;On Tuesday, go to Reception &amp;amp; Poster Session and open the details. The last row is mine.&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://cartogis.org/conferences/cagis2026/program/#:~:text=Mahsa%20Saharkhiz&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/conference-cagis-2026.webp&quot; width=&quot;1084&quot; height=&quot;543&quot; alt=&quot;The CaGIS 2026 Conference Program, Reception and Poster Session. The marked row says: Mahsa Saharkhiz, The Cartographer in the Loop: An Open-Source LiDAR-to-3D Workflow for Heat-Resilient Streetscape Planning.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;See it on their website&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;The program on the CaGIS website. My row is marked in red.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;The bigger part was standing next to the poster and talking with cartographers, federal data producers, planners, and students, each of whom looks at the same LiDAR tile and sees something different. A few of those conversations changed how I plan to explain this work.&lt;/p&gt;
+
+&lt;p&gt;It is a good feeling when people who spend their careers on elevation data lean in, ask where a number came from, and then tell you what they would try next.&lt;/p&gt;
+
+&lt;p&gt;Grateful to Mohamed Aly Etman, Lauren Ames Fischer, and Siavash Karimi, and to the Building and Environment Visualization Lab and the Rudy Bruner Center for Urban Excellence for backing this work.&lt;/p&gt;
+</content></entry><entry><title>Second place at UCGIS</title><link href="https://mahsasaharkhiz.github.io/2026/07/second-place-ucgis/"/><id>https://mahsasaharkhiz.github.io/2026/07/second-place-ucgis/</id><updated>2026-07-01T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;portrait&quot;&gt;&lt;img src=&quot;/assets/img/ucgis-2026-award.webp&quot; alt=&quot;Mahsa holding the Student Poster Award certificate, second place, UCGIS Symposium 2026.&quot; width=&quot;896&quot; height=&quot;1192&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+
+&lt;p&gt;My poster on Buffalo’s Green Code received second place in the student poster competition at the UCGIS Symposium 2026 at the University of Maryland.&lt;/p&gt;
+
+&lt;p&gt;This was my first time presenting at a symposium. The poster asks what happened to the value of homes after Buffalo moved to a form-based zoning code, using data from 2013 to 2024. I’m grateful to UCGIS and to the UB Department of Geography for supporting early-career researchers like me.&lt;/p&gt;
+
+&lt;figure class=&quot;model page-in wide right&quot; data-live=&quot;true&quot; data-src=&quot;https://www.ucgis.org/site/symposium-2026&quot; data-title=&quot;UCGIS Symposium 2026, with the student poster awards&quot; data-hint=&quot;Scroll down to Student Poster Awards. I am on the second line.&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://www.ucgis.org/site/symposium-2026#:~:text=Mahsa%20Saharkhiz&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/conference-ucgis-2026.webp&quot; width=&quot;1084&quot; height=&quot;563&quot; alt=&quot;The UCGIS Symposium 2026 page, Student Poster Awards. Second place: Mahsa Saharkhiz, University at Buffalo, The Impact of Form-Based Zoning on Residential Values: A Geospatial Analysis of Buffalo’s Green Code, 2013 to 2024.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;See it on their website&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;The award list on the UCGIS website. My line is marked in red.&lt;/figcaption&gt;&lt;/figure&gt;
+
+</content></entry><entry><title>What public libraries do for local economies</title><link href="https://mahsasaharkhiz.github.io/2026/05/public-libraries/"/><id>https://mahsasaharkhiz.github.io/2026/05/public-libraries/</id><updated>2026-05-12T00:00:00-04:00</updated><content type="html">&lt;p&gt;What if one of the most overlooked engines of local economic development is already part of everyday life?&lt;/p&gt;
+
+&lt;p&gt;Our new article surveyed 415 library directors in 13 Midwestern states. Public libraries help people look for work and help small businesses get started, and they play a far bigger role in local economic life than most people realize. If you care about planning, policy, or community development, this one is worth reading.&lt;/p&gt;
+
+&lt;p&gt;It is joint work with Lucie Laurian, Siavash Karimi, Iulian Vamanu and Kara Logsden.&lt;/p&gt;
+</content></entry><entry><title>3,728 books</title><link href="https://mahsasaharkhiz.github.io/2025/05/spring-into-reading/"/><id>https://mahsasaharkhiz.github.io/2025/05/spring-into-reading/</id><updated>2025-05-21T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;model film portrait&quot; data-live=&quot;true&quot; data-src=&quot;https://drive.google.com/file/d/1hxcoI18gkfOUMBTC2zQdEvPtTfnWi_k6/preview&quot; data-title=&quot;Recap video of the Spring into Reading book drive, 2025&quot;&gt;&lt;a class=&quot;model-start&quot; href=&quot;https://drive.google.com/file/d/1hxcoI18gkfOUMBTC2zQdEvPtTfnWi_k6/view&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;/assets/img/spring-into-reading-2025.webp&quot; width=&quot;783&quot; height=&quot;992&quot; alt=&quot;First picture of the recap video: the poster of the Spring into Reading book drive, April 1 to May 9, with a stack of colorful books and the drop-off places.&quot; loading=&quot;lazy&quot; /&gt;&lt;span class=&quot;model-go&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.2 2.6Q11 6 16.9 9.7Q11 13.6 5 17.2Q5.5 10 5.2 2.6z&quot; /&gt;&lt;/svg&gt;Play the video&lt;/span&gt;&lt;/a&gt;&lt;figcaption&gt;The recap video I made for Spring into Reading 2025.&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;p&gt;I’m so proud to have played a small part in Spring into Reading 2025, which brought 3,728 books to students and families across Buffalo, through Buffalo Public Schools, Say Yes Buffalo and Black Boys Read Too.&lt;/p&gt;
+
+&lt;p&gt;I helped collect books and made the recap video. Mirna Cadet and Allison B. Merchan Barzallo are the ones whose dedication truly made it happen. We did it again in 2026.&lt;/p&gt;
+</content></entry><entry><title>Can property taxes be simple?</title><link href="https://mahsasaharkhiz.github.io/2025/05/can-property-taxes-be-simple/"/><id>https://mahsasaharkhiz.github.io/2025/05/can-property-taxes-be-simple/</id><updated>2025-05-15T00:00:00-04:00</updated><content type="html">&lt;figure class=&quot;portrait&quot;&gt;&lt;a href=&quot;/app-design/&quot;&gt;&lt;img src=&quot;/assets/img/dwellfair-prototype.webp&quot; alt=&quot;Phone mock-up of the DwellFair prototype with the line: Can property taxes be simple?&quot; width=&quot;510&quot; height=&quot;592&quot; loading=&quot;lazy&quot; /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+&lt;p&gt;As part of the Google UX Design Certificate, I designed a clickable prototype called DwellFair. It helps city residents see and understand their property assessment, dispute a value that looks wrong, and find a way to pay.&lt;/p&gt;
+
+&lt;p&gt;It is a rough first draft, in gray boxes and on purpose. I planned it for homeowners, for renters, and for people who use screen readers or only a keyboard.&lt;/p&gt;
+
+&lt;p class=&quot;go&quot;&gt;&lt;span&gt;Imagine the number on your tax bill looks wrong. How far would you get?&lt;/span&gt; &lt;a href=&quot;/app-design/&quot;&gt;Try it in the App design tab&lt;/a&gt;&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;figure class=&quot;&quot;&gt;&lt;img src=&quot;/assets/img/dwellfair-flow.webp&quot; alt=&quot;Paper sketches on the left, and dozens of small app screens joined by blue arrows.&quot; width=&quot;886&quot; height=&quot;502&quot; loading=&quot;lazy&quot; /&gt;&lt;figcaption&gt;From paper sketches to connected screens, in Figma.&lt;/figcaption&gt;&lt;/figure&gt;
+
+</content></entry>
+</feed>
