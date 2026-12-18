@@ -9,9 +9,13 @@
   var bare = function (n) { return n.replace(/\.(docx?|pdf)$/i, ''); };
   function seenHere(u) { var k = 'room-last:' + u, t = ''; try { t = localStorage.getItem(k) || ''; localStorage.setItem(k, new Date().toISOString()); } catch (e) {} return t; } /* kept only in this browser, to show what is new; nothing is sent */
   var keep = { get: function () { try { return JSON.parse(localStorage.getItem('room') || sessionStorage.getItem('room')); } catch (e) { return null; } }, set: function (v) { try { localStorage.removeItem('room'); sessionStorage.removeItem('room'); if (v) (v.stay ? localStorage : sessionStorage).setItem('room', JSON.stringify(v)); } catch (e) {} } }; /* signed in for this tab only, or on this computer for 30 days */
-  function ask(q) {
+  /* every question goes to the program in my account; onup and ondown hear how many bytes have gone up or come down */
+  function post(body, onup, ondown) { return new Promise(function (ok, no) { var x = new XMLHttpRequest(); x.open('POST', API); x.responseType = 'text';
+    if (onup && x.upload) x.upload.onprogress = function (e) { onup(e.loaded, e.total); }; if (ondown) x.onprogress = function (e) { ondown(e.loaded); };
+    x.onload = function () { if (x.status !== 200) return no(0); try { ok(JSON.parse(x.responseText)); } catch (e) { no(0); } }; x.onerror = x.ontimeout = function () { no(0); }; x.send(body); }); }
+  function ask(q, onup, ondown) {
     if (ses) q.token = ses.token; if (room) q.room = q.room || room;
-    var go = window.ROOM_DEMO ? window.ROOM_DEMO(q) : fetch(API, { method: 'POST', body: JSON.stringify(q) }).then(function (r) { if (!r.ok) throw 0; return r.json(); }, function () { throw 0; });
+    var go = window.ROOM_DEMO ? window.ROOM_DEMO(q) : post(JSON.stringify(q), onup, ondown);
     return Promise.resolve(go).catch(function () { return { ok: false, why: 'The room is not answering. Please try again in a minute.' }; }).then(function (r) { if (!r.ok) { if (r.again) leave(true); if (r.must) { choose(); var q2 = new Error(''); q2.quiet = true; throw q2; } throw new Error(r.why || 'Something went wrong. Please try again.'); } return r; });
   }
   function fingerprint(user, pass) { var e = new TextEncoder(); return crypto.subtle.importKey('raw', e.encode(pass.trim()), 'PBKDF2', false, ['deriveBits']).then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('mahsasah-room:' + user.trim().toLowerCase()), iterations: 310000 }, k, 256); }).then(function (b) { return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
@@ -25,7 +29,7 @@
   function come(u, p, stay) {
     return (window.ROOM_DEMO ? ask({ do: 'enter', user: u, pass: p, stay: stay }) : fingerprint(u, p).then(function (k) { return ask({ do: 'enter', user: u, key: k, stay: stay }); })).then(function (r) { ses = { token: r.token, name: r.name, owner: r.owner, user: u.trim().toLowerCase(), stay: stay }; keep.set(ses); door.pass.value = ''; return r.must ? choose(p) : enter(); });
   }
-  function leave(quiet) { if (!quiet && ses) ask({ do: 'leave' }).catch(function () {}); ses = null; room = null; R = null; files = {}; cur = null; keep.set(null); document.body.classList.remove('reading'); inside.textContent = ''; inside.hidden = true; door.hidden = false; if (intro) intro.hidden = false; if (quiet) msg.textContent = 'Please sign in again.'; }
+  function leave(quiet) { if (!quiet && ses) ask({ do: 'leave' }).catch(function () {}); shelf.clear(); wanted = {}; ses = null; room = null; R = null; files = {}; cur = null; keep.set(null); document.body.classList.remove('reading'); inside.textContent = ''; inside.hidden = true; door.hidden = false; if (intro) intro.hidden = false; if (quiet) msg.textContent = 'Please sign in again.'; }
   /* the first time, the password I sent is swapped for one only they know */
   function choose(old) {
     door.hidden = true; if (intro) intro.hidden = true; inside.hidden = false; inside.textContent = '';
@@ -65,6 +69,10 @@
       var li = h('li', {}, [h('div', { 'class': 'sheet', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i', { 'class': C.length ? 'hot' : '' }), h('i'), h('i')]), h('div', { 'class': 'what' }, [h('h3', {}, [h('button', { type: 'button', text: bare(f.name), onclick: function () { read(f); } }), news ? h('span', { 'class': 'new', text: 'New since your last visit' }) : ans ? h('span', { 'class': 'new', text: ans + (ans === 1 ? ' new answer' : ' new answers') }) : null]), h('p', { 'class': 'meta', text: meta }), f.ask ? h('p', { 'class': 'ask' }, [h('b', { text: R.owner ? 'You asked' : 'What I would like to hear from you' }), f.ask]) : null, f.due ? h('p', { 'class': 'due', text: (f.due < today ? 'The date was ' : 'Please by ') + day(f.due) }) : null, R.owner ? edit(f) : null]),
         h('div', { 'class': 'acts' }, [h('button', { type: 'button', 'class': 'main', text: 'Read and comment', onclick: function () { read(f); } }), h('button', { type: 'button', 'class': 'quiet', text: 'Download', onclick: function (e) { save(f, e.target); } }), R.owner ? h('button', { type: 'button', 'class': 'quiet', text: 'Copy a link to this draft', onclick: function (e) { copy(here() + '#d=' + f.id, e.target); } }) : null])]); ul.append(li);
     }); inside.append(ul);
+    if (!window.ROOM_DEMO) { /* while the list is read: the first draft starts coming, and the room makes a quick reading copy of any draft that has none */
+      var here = R.room.user, todo = F.filter(function (x) { return !x.ready; });
+      setTimeout(function () { if (R && !cur && F[0]) bytes(F[0]).catch(function () {}); (function next() { var x = todo.shift(); if (!x || !R || R.room.user !== here) return; ask({ do: 'keep', id: x.id, room: here }).catch(function () {}).then(next); })(); }, 400);
+    }
     var up = h('input', { type: 'file', accept: '.doc,.docx,.pdf', id: 'back', 'class': 'file' }); up.addEventListener('change', function () { if (up.files[0]) send(up.files[0], lab); }); var lab = h('label', { 'for': 'back', text: R.owner ? 'Add a file' : 'Send a file back' });
     inside.append(h('div', { 'class': 'giveback' }, [h('p', {}, [h('b', { text: R.owner ? 'Add a file to this room. ' : 'Prefer Word and tracked changes? ' }), R.owner ? 'It goes into the same folder in your Drive.' : 'Download the draft, mark it up your way, and send it back here.']), up, lab]));
     if (R.owner) inside.append(password());
@@ -81,21 +89,40 @@
     } }), p]);
   }
   /* ---- files */
-  function bytes(f) { return files[f.id] ? Promise.resolve(files[f.id]) : ask({ do: 'file', id: f.id }).then(function (r) { var s = atob(r.data), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return (files[f.id] = { type: r.type, name: r.name, data: a }); }); }
+  /* a draft, once fetched, stays in memory while the room is open. On a device where the person chose to stay signed in,
+     it is also kept in this browser, so the next visit opens it at once; signing out empties that shelf. */
+  var shelf = {
+    key: function (f) { return location.origin + '/room-shelf/' + encodeURIComponent((ses && ses.user) + '/' + f.id + '/' + f.time); },
+    get: function (f) { if (!ses || !ses.stay || !window.caches) return Promise.resolve(null); return caches.open('room').then(function (c) { return c.match(shelf.key(f)); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; }); },
+    put: function (f, d) { if (!ses || !ses.stay || !window.caches) return; var mine = location.origin + '/room-shelf/' + encodeURIComponent((ses && ses.user) + '/' + f.id + '/'); caches.open('room').then(function (c) { return c.keys().then(function (ks) { ks.forEach(function (k) { if (k.url.indexOf(mine) === 0) c.delete(k); }); }).then(function () { return c.put(shelf.key(f), new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } })); }); }).catch(function () {}); },
+    clear: function () { try { if (window.caches) caches.delete('room'); } catch (e) {} }
+  };
+  var wanted = {};
+  function bytes(f, show) {
+    var w = wanted[f.id]; if (w) { if (show) w.show = show; return w.p; }
+    w = wanted[f.id] = { show: show }; var need = Math.ceil((f.size || 0) / 3) * 4;
+    var tell = function (t) { if (w.show) w.show(t); };
+    w.p = shelf.get(f).then(function (d) {
+      if (d) return d;
+      tell('Getting the draft ready.');
+      return ask({ do: 'file', id: f.id }, null, function (got) { if (need) tell('Getting the draft: ' + Math.min(99, Math.round(got / need * 100)) + '%'); }).then(function (r) { var d = { type: r.type, name: r.name, data: r.data }; shelf.put(f, d); return d; });
+    }).then(function (d) { var s = atob(d.data), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); tell('Opening the draft.'); return { type: d.type, name: d.name, data: a }; });
+    w.p.catch(function () { delete wanted[f.id]; }); return w.p;
+  }
   function save(f, b) { var t = b.textContent; b.disabled = true; b.textContent = 'Getting it'; bytes(f).then(function (d) { var u = URL.createObjectURL(new Blob([d.data], { type: d.type })), a = h('a', { href: u, download: /\.(docx?|pdf)$/i.test(d.name) ? d.name : d.name + (/pdf/.test(d.type) ? '.pdf' : '.docx') }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }).catch(err).then(function () { b.disabled = false; b.textContent = t; }); }
-  function send(file, lab) { if (file.size > 25e6) return note('This file is too large. Please keep it under 25 MB.', true); lab.textContent = 'Sending'; var r = new FileReader(); r.onload = function () { ask({ do: 'send', name: file.name, data: String(r.result).split(',')[1] }).then(function () { return enter(); }).then(function () { note(R.owner ? 'The file is in the room.' : 'Thank you, I have it.'); }).catch(function (x) { lab.textContent = R.owner ? 'Add a file' : 'Send a file back'; err(x); }); }; r.readAsDataURL(file); }
+  function send(file, lab) { if (file.size > 25e6) return note('This file is too large. Please keep it under 25 MB.', true); lab.textContent = 'Sending'; var r = new FileReader(); r.onload = function () { ask({ do: 'send', name: file.name, data: String(r.result).split(',')[1] }, function (a, b) { lab.textContent = a < b ? 'Sending: ' + Math.round(a / b * 100) + '%' : 'Saving it in the room'; }).then(function () { return enter(); }).then(function () { note(R.owner ? 'The file is in the room.' : 'Thank you, I have it.'); }).catch(function (x) { lab.textContent = R.owner ? 'Add a file' : 'Send a file back'; err(x); }); }; r.readAsDataURL(file); }
   var script = function (n) { return new Promise(function (ok, no) { if (document.querySelector('script[data-n="' + n + '"]')) return ok(); var s = document.createElement('script'); s.src = LIB + n; s.dataset.n = n; s.onload = ok; s.onerror = no; document.head.append(s); }); };
   /* ---- reading a draft, with comments beside it */
   function read(f) {
     inside.textContent = ''; document.body.classList.add('reading'); scrollTo(0, 0); var paper = h('div', { 'class': 'paper' + (f.mark ? ' marked' : '') }, h('p', { 'class': 'wait', text: 'Getting the draft.' })), side = h('aside', { 'class': 'talk', 'aria-label': 'Comments' }), dl = h('button', { type: 'button', 'class': 'quiet', text: 'Download', onclick: function () { save(f, dl); } }); cur = { f: f, paper: paper, side: side }; if (f.mark) mark(paper, f.mark);
     inside.append(h('div', { 'class': 'over' }, [h('button', { type: 'button', 'class': 'quiet', text: 'All drafts', onclick: function () { list(); } }), h('b', { text: bare(f.name) }), dl]), f.ask ? h('p', { 'class': 'ask' }, [h('b', { text: R.owner ? 'You asked' : 'What I would like to hear from you' }), f.ask]) : '', h('div', { 'class': 'desk' }, [paper, side])); talk();
-    bytes(f).then(function (d) { return /pdf/.test(d.type) ? pdf(d.data.slice(), paper) : /word/.test(d.type) || /\.docx$/i.test(d.name) ? word(d.data, paper) : Promise.reject(new Error('This kind of file can only be downloaded.')); }).then(function () { if (cur && cur.f === f) marks(); }).catch(function (x) { paper.textContent = ''; paper.append(h('p', { 'class': 'wait', text: x.message || 'This draft cannot be shown here. Please download it.' })); });
+    var wait = paper.querySelector('.wait'); bytes(f, function (t) { if (wait && cur && cur.f === f) wait.textContent = t; }).then(function (d) { return /pdf/.test(d.type) ? pdf(d.data.slice(), paper) : /word/.test(d.type) || /\.docx$/i.test(d.name) ? word(d.data, paper) : Promise.reject(new Error('This kind of file can only be downloaded.')); }).then(function () { if (cur && cur.f === f) marks(); }).catch(function (x) { paper.textContent = ''; paper.append(h('p', { 'class': 'wait', text: x.message || 'This draft cannot be shown here. Please download it.' })); });
   }
   /* words laid across every page of a draft, when the note for it asks for them */
   function mark(el, t) { var e = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, i = t.indexOf(','), a = i > 0 ? t.slice(0, i) : t, b = i > 0 ? t.slice(i + 1).trim() : '', bb = b ? b[0].toUpperCase() + b.slice(1) : '';
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1056" viewBox="0 0 816 1056"><g transform="rotate(-45 408 528)" fill="#5f5f5f" fill-opacity=".3" font-family="Calibri,Arial,sans-serif" text-anchor="middle"><text x="408" y="512" font-size="96">' + e(a) + '</text><text x="408" y="580" font-size="31">' + e(bb) + '</text></g></svg>';
     el.style.setProperty('--mark', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); el.setAttribute('data-mark', t); }
-  function word(data, el) { return script('jszip.min.js').then(function () { return script('docx-preview.min.js'); }).then(function () { el.textContent = ''; var small = innerWidth < 900, wrap = h('div', { 'class': 'doc' + (small ? ' flow' : '') }); el.append(wrap); return window.docx.renderAsync(data, wrap, null, { className: 'dx', inWrapper: false, ignoreWidth: small, ignoreHeight: true, ignoreLastRenderedPageBreak: true, useBase64URL: true, renderComments: false }).then(function () { if (!small) { var s = wrap.querySelector('section'), w = s ? s.offsetWidth : 0; if (w) wrap.style.zoom = Math.min(1.12, (el.clientWidth - 2) / w); } }); }); }
+  function word(data, el) { return script('jszip.min.js').then(function () { return script('docx-preview.min.js'); }).then(function () { el.textContent = ''; var small = innerWidth < 900, wrap = h('div', { 'class': 'doc' + (small ? ' flow' : '') }); el.append(wrap); return window.docx.renderAsync(data, wrap, null, { className: 'dx', inWrapper: false, ignoreWidth: small, ignoreHeight: true, ignoreLastRenderedPageBreak: true, useBase64URL: false, renderComments: false }).then(function () { if (!small) { var s = wrap.querySelector('section'), w = s ? s.offsetWidth : 0; if (w) wrap.style.zoom = Math.min(1.12, (el.clientWidth - 2) / w); } }); }); }
   function pdf(data, el) {
     return import(new URL(LIB + 'pdf.min.js', location.href).href).then(function (m) {
       m.GlobalWorkerOptions.workerSrc = new URL(LIB + 'pdf.worker.min.js', location.href).href; return m.getDocument({ data: data }).promise.then(function (doc) {
