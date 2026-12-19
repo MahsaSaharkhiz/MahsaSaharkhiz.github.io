@@ -79,7 +79,7 @@ nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;margin:0;pa
 .kept .roll{width:var(--rw);transform:translateX(var(--x)) scale(var(--s));background:linear-gradient(var(--tint) calc(var(--b)/var(--s)),transparent 0)}
 .kept .street,.kept .part{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--m)),#000 3.5%,#000 96.5%,rgba(0,0,0,var(--m)));mask-image:linear-gradient(90deg,rgba(0,0,0,var(--m)),#000 3.5%,#000 96.5%,rgba(0,0,0,var(--m)))}
 .kept::after{content:"";position:absolute;left:0;right:0;top:var(--h);height:1.1rem;background:linear-gradient(#fff,rgba(255,255,255,0));opacity:var(--k)}
-.when{display:none}
+ol.when{display:none} /* only the years under the Home banner wait hidden until the banner is ready; the date and team lines elsewhere show */
 .kept .when{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;left:0;right:0;top:calc(100% - .2rem/var(--s));margin:0;padding:0;list-style:none;text-align:center;color:var(--thread);font-family:Kalam,"Segoe Print","Bradley Hand",cursive;font-size:calc(1.0625rem/var(--s));line-height:calc(1.5rem/var(--s));opacity:var(--k)}
 .roll{min-width:80rem}
 .street{display:block;width:100%;height:auto;mix-blend-mode:multiply}
@@ -431,6 +431,7 @@ main a[href$=".webp"],main a[href$=".jpg"],main a[href$=".png"]{cursor:zoom-in}
 button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;border:2px solid #a9b0ba;padding:.55rem 1rem .43rem;cursor:pointer;min-height:2.75rem}button.quiet:hover{border-color:var(--accent)}
 .hello{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}.page .hello h2{margin:0;font-size:1.75rem}
 .rooms-of{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}.rooms-of button{font:inherit;font-weight:650;color:var(--accent);background:var(--wash);border:0;padding:.6rem 1.1rem .48rem;cursor:pointer;min-height:2.75rem}.rooms-of button:hover{background:var(--tint)}.rooms-of [aria-pressed=true]{background:var(--accent);color:#fff}
+.room-note{background:var(--wash);padding:.95rem 1.25rem .45rem;margin:0 0 1.6rem;max-width:46rem;font-size:.9688rem}.room-note b{display:block;margin-bottom:.35rem}.room-note p{margin:0 0 .55rem}
 .wait{font-size:1.125rem;color:var(--soft);padding:2rem 0}.inside .note{background:#e2ece4;padding:.7rem 1rem .55rem;font-weight:650;margin:0 0 1rem}.inside .note.bad,.inside .bad{background:#f6e1dc;color:#7c2a1f}
 .drafts{list-style:none;margin:0 0 1.5rem;padding:0}
 .drafts>li{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:1.5rem;align-items:start;padding:1.5rem 0 1.4rem;border-top:1px solid var(--line)}.drafts>li:last-child{border-bottom:1px solid var(--line)}

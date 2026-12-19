@@ -22,7 +22,7 @@ scripts: [/assets/js/metro.js]
 <div class="phead"><h3>{{ o.org }}</h3><p>{{ o.where }}</p></div>
 <div class="roles">
 {% for r in o.roles %}<div class="role" id="{{ r.id }}">
-{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
+{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}{% assign ru = r.unit %}{% for pp in site.data.people %}{% if ru contains pp.name %}{% capture pa %}<a class="person" href="{{ pp.ub | default: pp.web }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ pp.name }}">{{ pp.name }}</a>{% endcapture %}{% assign ru = ru | replace: pp.name, pa %}{% endif %}{% endfor %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ ru }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
 <ol class="plist">
 {% for i in r.items %}{% include project-item.html i=i kind="professional" %}
 {% endfor %}</ol>
@@ -59,7 +59,7 @@ scripts: [/assets/js/metro.js]
 <div class="phead"><h3>{{ o.org }}</h3><p>{{ o.where }}</p></div>
 <div class="roles">
 {% for r in o.roles %}<div class="role" id="{{ r.id }}">
-{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
+{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}{% assign ru = r.unit %}{% for pp in site.data.people %}{% if ru contains pp.name %}{% capture pa %}<a class="person" href="{{ pp.ub | default: pp.web }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ pp.name }}">{{ pp.name }}</a>{% endcapture %}{% assign ru = ru | replace: pp.name, pa %}{% endif %}{% endfor %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ ru }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
 <ol class="plist">
 {% for i in r.items %}{% include project-item.html i=i kind="volunteer" %}
 {% endfor %}</ol>

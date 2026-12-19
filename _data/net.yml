@@ -52,7 +52,7 @@ projects:
   - id: corridors
     name: "Climate-Ready Corridors"
     when: "2026 to now"
-    say: "Street design guidelines for extreme heat, with the New York State Department of Environmental Conservation."
+    say: "A team project of three UB groups: a statewide street design guide for extreme heat, for the New York State Department of Environmental Conservation. My part is the LiDAR."
     url: "#corridors"
     ties: { policy: "It ends in guidelines that a city can use.", global: "Streets have to stay walkable in a heat wave.", environment: "Laser scans give every tree and roof its measured height." }
   - id: shelters
@@ -76,13 +76,13 @@ projects:
   - id: lockport
     name: "Upson Park, Lockport"
     when: "2026"
-    say: "A derelict waterfront rebuilt from free data."
+    say: "A derelict waterfront rebuilt from free data by a team of three from the lab."
     url: "#lockport"
     ties: { community: "A small city can start its design without paying for a survey.", environment: "Public LiDAR gave us the ground, seven sheds and 178 tree tops." }
   - id: twin
     name: "Campus digital twin"
     when: "2026"
-    say: "Outdoor comfort on UB North Campus through the seasons. Best Paper Award at DTRUE 2026."
+    say: "A lab study led by Siavash Karimi: outdoor comfort on UB North Campus through the seasons. Best Paper Award at DTRUE 2026."
     url: "#campus"
     ties: { global: "Hot in July, windy in January, for the same people.", environment: "Trees and buildings are modeled first, then comfort, season by season." }
   - id: utci

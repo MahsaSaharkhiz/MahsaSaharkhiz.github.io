@@ -220,7 +220,7 @@ professional:
       - id: bevl
         role: Research Assistant, Building and Environment Visualization Lab (BEVL)
         role_link: { t: Building and Environment Visualization Lab, to: "https://archplan.buffalo.edu/research/research-centers/bevl.html" }
-        unit: School of Architecture and Planning
+        unit: School of Architecture and Planning, on the lab team directed by Mohamed Aly Etman
         when: January 2026 to now
         label: Visualization Lab, UB
         from: 2026.0
@@ -229,18 +229,19 @@ professional:
           - id: corridors
             name: "Climate-Ready Corridors: free LiDAR made into 3D streets"
             short: LiDAR to 3D streets
-            text: For streetscape design guidelines for extreme heat, supported by the New York State Department of Environmental Conservation, I built an open-source QGIS and Python workflow that turns free USGS airborne LiDAR into 3D street models with each tree and every roof height. It has run on North Tonawanda (13,812 buildings and 45,668 trees in one run), Owego, Lockport, Plattsburgh and UB North Campus. I also wrote the lab’s guide to it and a workshop for architecture and geography students.
+            note: "Team project. My part: the LiDAR workflow"
+            text: The lab, the Rudy Bruner Center for Urban Excellence and the Design for Resilient Environments Lab are writing a statewide street design guide for extreme heat for the New York State Department of Environmental Conservation, with Mohamed Aly Etman, Lauren Ames Fischer and Kristine Stiphany as faculty. For this team I built an open-source QGIS and Python workflow that turns free USGS airborne LiDAR into 3D street models with each tree and every roof height. It has run on North Tonawanda (13,812 buildings and 45,668 trees in one run), Owego, Lockport, Plattsburgh and UB North Campus. I also wrote the lab’s guide to it and a workshop for architecture and geography students, and I am the first author of the papers and posters about it.
             link: { t: Read more on the Research page, to: "/research/#corridors" }
           - id: trees
             name: Buffalo Street Trees
             short: Buffalo Street Trees
-            text: A tree-planting and education effort in underserved Buffalo neighborhoods that grows out of the lab’s LiDAR tree detection. It connects to my research on Buffalo’s neighborhoods and redlining, which asks whether the neighborhoods marked down on the 1930s maps still carry the effects today. Tree cover is one place to look.
+            text: A tree-planting and education effort in underserved Buffalo neighborhoods. The lab’s team supports it with its LiDAR tree detection, and I am on its leadership team. It connects to my research on Buffalo’s neighborhoods and redlining, which asks whether the neighborhoods marked down on the 1930s maps still carry the effects today. Tree cover is one place to look.
             link: { t: See the redlining project, to: "/projects/#redlining" }
             sketch: { src: trees, alt: "Pen sketch. A neighbor plants a young tree between two stakes, the woman in black measures the shade of an old one, and a thermometer stands in the sun." }
           - id: site-models
             name: Site models for the lab’s studies and for design projects
             short: Site models
-            text: LiDAR site models for the lab’s seasonal study of outdoor thermal comfort on UB North Campus, and for UB design projects such as the Living Orchard at Medina, with Joyce Hwang, and the Kissing Bridge in Glenwood, New York.
+            text: LiDAR site models for the lab’s seasonal study of outdoor thermal comfort on UB North Campus, led by Siavash Karimi, and for UB design projects such as the Living Orchard at Medina, with Joyce Hwang, and the Kissing Bridge in Glenwood, New York.
           - id: lab-ai
             name: A local AI research assistant for the lab
             short: Local AI assistant

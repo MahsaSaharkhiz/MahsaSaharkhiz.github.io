@@ -25,7 +25,7 @@
         - { kind: writing, name: "Public Libraries’ Contributions to Local Economic Development", where: "Public Library Quarterly, with L. Laurian, S. Karimi, I. Vamanu and K. Logsden", when: "May", url: /2026/05/public-libraries/ }
         - { kind: study, name: "MS in Geographic Information Science begins", where: "University at Buffalo, Department of Geography", when: "Spring" }
       right:
-        - { kind: work, name: "Research Assistant, Building and Environment Visualization Lab", where: "University at Buffalo, Climate-Ready Corridors", when: "since January" }
+        - { kind: work, name: "Research Assistant, Building and Environment Visualization Lab", where: "University at Buffalo, on Mohamed Aly Etman’s team, building the LiDAR for Climate-Ready Corridors", who: [Mohamed Aly Etman], when: "since January" }
         - { kind: community, name: "Buffalo Street Trees", where: "Volunteer, leadership team", when: "2026 to now" }
         - { kind: teaching, name: "Course development, END 212", where: "With Lucie Laurian", who: [Lucie Laurian], when: "2026" }
         - { kind: teaching, name: "Academic Assistant, Project Management", where: "With Natalie Simpson, School of Management", when: "January to July" }

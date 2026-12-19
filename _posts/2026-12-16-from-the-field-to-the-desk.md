@@ -25,4 +25,4 @@ It's a very long way from the left side to the right side. Not that many years, 
 
 I'm glad I started on foot. It taught me what to look for behind the desk.
 
-You can walk around the North Tonawanda model yourself in the lab's [heat sandbox](https://bevl-lab.github.io/nt-heat-sandbox/). It belongs to the Climate-Ready Corridors project at the Building and Environment Visualization Lab, supported by the New York State Department of Environmental Conservation.
+You can walk around the North Tonawanda model yourself in the lab's [heat sandbox](https://bevl-lab.github.io/nt-heat-sandbox/). It belongs to Climate-Ready Corridors, a team project of the Building and Environment Visualization Lab with two other UB groups, the Rudy Bruner Center for Urban Excellence and the Design for Resilient Environments Lab, supported by the New York State Department of Environmental Conservation. My part on the team is the LiDAR.

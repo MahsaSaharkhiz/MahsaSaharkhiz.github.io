@@ -61,6 +61,13 @@
     cur = null; document.body.classList.remove('reading'); inside.textContent = ''; var first = short(ses.name), today = new Date().toISOString().slice(0, 10);
     inside.append(h('div', { 'class': 'hello' }, [h('h2', { text: R.owner ? short(R.room.name) + '’s room' : 'Hello, ' + first }), h('button', { type: 'button', 'class': 'quiet', text: 'Sign out', onclick: function () { leave(); } })]));
     if (R.owner) inside.append(h('div', { 'class': 'rooms-of' }, R.rooms.map(function (x) { return h('button', { type: 'button', 'aria-pressed': String(x.user === room), text: short(x.name), onclick: function () { room = x.user; files = {}; enter().catch(err); } }); })));
+    /* a short note from Mahsa at the top of every advisor's room; in her own view it shows as a preview */
+    inside.append(h('aside', { 'class': 'room-note' }, [
+      h('b', { text: R.owner ? 'What each advisor reads at the top of their room' : 'A note from me' }),
+      h('p', { text: 'This room is only for you. The drafts I share with you and the comments you write here are seen only by you and me, not by my other advisors.' }),
+      h('p', { text: 'It is built on Google Drive: your drafts sit in a Drive folder I made just for you, and your comments are saved in a Google spreadsheet. I made this system to manage my own work on my different ongoing research projects in one place.' }),
+      h('p', null, ['If anything could make it easier for you to use, I would be glad to hear it. Just write to me at ', h('a', { href: 'mailto:mahsasah@buffalo.edu?subject=' + encodeURIComponent('The advisors’ room'), text: 'mahsasah@buffalo.edu' }), '.'])
+    ]));
     var F = R.files.slice().sort(function (a, b) { return (a.due && a.due >= today ? a.due : '9') < (b.due && b.due >= today ? b.due : '9') ? -1 : (a.due || '9') === (b.due || '9') && a.time > b.time ? -1 : 1; });
     if (!F.length) inside.append(h('p', { 'class': 'lead', text: R.owner ? 'This room is empty. Put a Word or PDF file into the folder in your Drive and it shows up here.' : 'There is no draft for you right now. I will write to you when there is one.' }));
     var ul = h('ul', { 'class': 'drafts' }); F.forEach(function (f) {
