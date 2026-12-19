@@ -11,7 +11,7 @@
     - year: 2027
       left:
         - { kind: writing, name: "From LiDAR Error to Simulation Error", where: "Building Simulation 2027, Vienna", when: "August, accepted" }
-        - { kind: study, name: "MS in Geographic Information Science, expected", where: "University at Buffalo, advised by Andrew Crooks", when: "August" }
+        - { kind: study, name: "MS in Geographic Information Science, expected", where: "University at Buffalo, advised by Andrew Crooks", who: [Andrew Crooks], when: "August" }
         - { kind: writing, name: "The Inherited Heat Island, and Cold by Design?", where: "Livable Towns, Cities, Regions, Dublin", when: "June, accepted" }
         - { kind: writing, name: "Two papers: recovery in Bhaktapur, and libraries in heat and cold waves", where: "International Conference on Urban Affairs, New York City", when: "April, accepted" }
         - { kind: writing, name: "Where the Camera Does Not Go", where: "AAG Annual Meeting, New York City", when: "February, accepted" }
@@ -26,9 +26,8 @@
         - { kind: study, name: "MS in Geographic Information Science begins", where: "University at Buffalo, Department of Geography", when: "Spring" }
       right:
         - { kind: work, name: "Research Assistant, Building and Environment Visualization Lab", where: "University at Buffalo, on Mohamed Aly Etman’s team, building the LiDAR for Climate-Ready Corridors", who: [Mohamed Aly Etman], when: "since January" }
-        - { kind: community, name: "Buffalo Street Trees", where: "Volunteer, leadership team", when: "2026 to now" }
         - { kind: teaching, name: "Course development, END 212", where: "With Lucie Laurian", who: [Lucie Laurian], when: "2026" }
-        - { kind: teaching, name: "Academic Assistant, Project Management", where: "With Natalie Simpson, School of Management", when: "January to July" }
+        - { kind: teaching, name: "Academic Assistant, Project Management", where: "With Natalie Simpson, School of Management", who: [Natalie Simpson], when: "January to July" }
         - { kind: teaching, name: "Teaching Assistant, GEO 100 and GEO 334", where: "Department of Geography", when: "January to April" }
 
 - id: "2023"

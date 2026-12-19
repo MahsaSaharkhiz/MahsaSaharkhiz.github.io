@@ -9,7 +9,7 @@ refs:
 ---
 Two Buffalo households have the same income. One owns a house with a driveway. The other rents the upper floor of a two-family house and parks on the street. Will they make the same decision about an electric vehicle?
 
-Income is part of the answer, but I don't think it is the whole answer. For my MS project I am building an agent-based model of how housing shapes these decisions across real Buffalo neighborhoods. Andrew Crooks is my advisor.
+Income is part of the answer, but I don't think it is the whole answer. For my MS project I am building an agent-based model of how housing shapes these decisions across real Buffalo neighborhoods. {% include who.html n="Andrew Crooks" %} is my advisor.
 
 {% include stella.html cap="The stock-flow version after one run, with the sliders at their starting values." %}
 
@@ -17,7 +17,7 @@ This is a small piece of it that you can [try in your browser](https://exchange.
 
 <!--more-->
 
-In Sara Metcalf's dynamic modeling class in the UB Department of Geography, I rebuilt my agent-based model as a simpler stock-flow version in Stella Architect. It sorts Buffalo's 119,630 households by whether they own or rent, have a car, and can charge at home.
+In {% include who.html n="Sara Metcalf" %}'s dynamic modeling class in the UB Department of Geography, I rebuilt my agent-based model as a simpler stock-flow version in Stella Architect. It sorts Buffalo's 119,630 households by whether they own or rent, have a car, and can charge at home.
 
 {% include ev-diagram.svg %}
 
