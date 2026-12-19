@@ -37,7 +37,7 @@ links:
   - { a: jobs, b: shelters, why: "From what libraries do for local jobs to what they do in a heat wave." }
   - { a: corridors, b: lockport, why: "The same open workflow, tried on one small site." }
   - { a: corridors, b: twin, why: "The same way of turning laser scans into trees and buildings." }
-  - { a: corridors, b: trees, why: "Shade, once in a guideline and once in a neighborhood’s history." }
+  - { a: supply, b: buffalo3d, why: "The 3D model goes with this paper." }
   - { a: twin, b: utci, why: "Both describe heat as a person feels it." }
   - { a: utci, b: review, why: "What urban heat does, and how we say how hot it is." }
   - { a: flood, b: shandiz, why: "Two places shaped by their water." }
@@ -67,12 +67,12 @@ projects:
     say: "Zoning reform, new housing and affordability in historically disinvested neighborhoods."
     url: "#zoning"
     ties: { housing: "A new unit is not always a home that people can keep.", policy: "It follows what Buffalo’s zoning reform did on the ground." }
-  - id: trees
-    name: "Tree cover in Buffalo’s redlined neighborhoods"
+  - id: buffalo3d
+    name: "Modeling Buffalo in 3D"
     when: "2026 to now"
-    say: "Whether the neighborhoods marked down on the 1930s maps still have less shade today."
-    url: "/projects/#trees"
-    ties: { community: "Who has shade on their street, and who does not.", global: "Trees for hotter summers." }
+    say: "A 3D model of Buffalo, made on my own for my paper on development in Buffalo and how developers behave."
+    url: "/projects/#buffalo-3d"
+    ties: { housing: "New homes in Buffalo, and the developers who build them.", environment: "Buffalo measured closely enough to model in 3D." }
   - id: lockport
     name: "Upson Park, Lockport"
     when: "2026"

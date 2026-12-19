@@ -44,7 +44,7 @@ projects:
     - { t: regeneration, x: 738, to: "#mashhad" }
     - { t: The Weave, x: 1014, to: "#weave" }
     - { t: affordable homes, x: 1262, to: "#ellicott" }
-    - { t: street trees, x: 1476, to: "#trees" }
+    - { t: Buffalo in 3D, x: 1476, to: "#buffalo-3d" }
 app:
   alt: "Pen drawing of a testing room. Five large phone screens hang on the wall with arrows from one to the next. An older woman listens to her phone, a man in a cap taps his, and the woman in black takes notes."
   label: What the app does
