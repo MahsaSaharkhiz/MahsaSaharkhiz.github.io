@@ -1,0 +1,1 @@
+{% assign who_p = site.data.people | where: "name", include.n | first %}{% assign who_u = who_p.ub | default: who_p.web %}<a class="person" href="{{ who_u }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ who_p.name }}">{{ who_p.name }}</a>

@@ -218,7 +218,8 @@ professional:
     where: Buffalo, New York
     roles:
       - id: bevl
-        role: Research Assistant, Building and Environment Visualization Lab
+        role: Research Assistant, Building and Environment Visualization Lab (BEVL)
+        role_link: { t: Building and Environment Visualization Lab, to: "https://archplan.buffalo.edu/research/research-centers/bevl.html" }
         unit: School of Architecture and Planning
         when: January 2026 to now
         label: Visualization Lab, UB

@@ -31,4 +31,4 @@ Some talks I keep thinking about:
 - Daniel Inocente said "typology is a climate technology." A courtyard, a slab, and a tower each behave differently for daylight, cooling, and public life.
 - Tithi Sanyal (University of Virginia) showed Detroit's network of urban farms, and Sherry Aine Te (Columbia University) showed how small housing changes can add up in Jamaica, Queens.
 
-Most of all, thank you to my co-authors, Mohamed Aly Etman and Siavash Karimi. I could not have done this without you two.
+Most of all, thank you to my co-authors, {% include who.html n="Mohamed Aly Etman" %} and Siavash Karimi. I could not have done this without you two.

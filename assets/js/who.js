@@ -1,5 +1,5 @@
-/* Names on the Projects page open the person's page in place: a window over the page with the live site in it,
-   and buttons to close it or open it in its own tab. Without this file, or where pages cannot open in place, the names are plain links. */
+/* Names (and the lab on the Projects page) open their page in place, on every page of the site: a window over the page
+   with the live site in it, and buttons to close it or open it in its own tab. Without this file, or where pages cannot open in place, the names are plain links. */
 (function () {
   var links = document.querySelectorAll('a.person[data-live="true"]');
   if (!links.length || !window.HTMLDialogElement) return;

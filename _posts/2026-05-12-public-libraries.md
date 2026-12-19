@@ -11,4 +11,4 @@ What if one of the most overlooked engines of local economic development is alre
 
 Our new article surveyed 415 library directors in 13 Midwestern states. Public libraries help people look for work and help small businesses get started, and they play a far bigger role in local economic life than most people realize. If you care about planning, policy, or community development, this one is worth reading.
 
-It is joint work with Lucie Laurian, Siavash Karimi, Iulian Vamanu and Kara Logsden.
+It is joint work with {% include who.html n="Lucie Laurian" %}, Siavash Karimi, Iulian Vamanu and Kara Logsden.

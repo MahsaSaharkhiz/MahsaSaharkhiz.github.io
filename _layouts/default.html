@@ -50,6 +50,7 @@
 </footer>
 <script>(function(){var b=document.querySelector('.menu');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.getElementById('nav').classList.toggle('open',o)})})()</script>
 <script src="{{ '/assets/js/look.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/who.js' | relative_url }}" defer></script>
 {% if page.scripts %}{% for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>
 {% endfor %}{% endif %}</body>
 </html>

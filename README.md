@@ -59,10 +59,15 @@ Edit `_data/projects.yml`. The page has four lists, in this order: professional 
 - A professional project goes under its job in `professional`: the organization, then the role, then the project. A new job needs `from:` and `to:` (years with decimals) and a short `label:` for the map.
 - Volunteer work goes in `volunteer`, the same way as a job (organization, role, project), newest first. It is listed on the page but not drawn on the map.
 - Names in `_data/people.yml` (instructors, and Parviz Piran) become blue, underlined links wherever they appear in a project's text or instructor line. A click opens their page in a window over the page, with a Close button and a link to open it in its own tab. In the instructor line a name goes to the UB profile; in the text it goes to the person's own website when there is one (Andrew Crooks's gisagents.org).
+- A job can link a name inside its title: `role_link:` with `t:` (the words to link) and `to:` (the page). The Building and Environment Visualization Lab (BEVL) opens its UB page this way.
 - `collab: true` marks work I joined as a collaborator. It is shown in gray, with the words "As a collaborator", in the list and on the map.
 - Extras a project can carry: `figs` (pictures; a picture with `en:` gets an English line under each part of it, as under the five book covers), `embed` (a website shown as a picture that opens the live page in place, as for the Landscaper profile) and `chart` (a diagram kept in `_includes/`, as `roots-chart.html` with the numbers from the Roots pro forma, and `regen-steps.html`, the six steps into Darvi drawn as small pen pictures on the red thread: one row on wide screens, two rows on phones, with the details folded under "What each step involved").
 
 `short:` is the name on the map; keep it to about 24 letters. `id:` is the project's address on the page (`/projects/#id`); keep it once something links to it, because the drawing at the top and other pages use these addresses. On the map the stations are evenly spaced, like a transit map: the years show the order, not the length of time.
+
+## Names that open a person's page
+
+The same window works on every page and post. `_data/people.yml` holds each person's UB profile (and their own website, if any). Where a name should open it, write `{% include who.html n="Lucie Laurian" %}` in place of the name. Lucie Laurian and Mohamed Aly Etman open this way on About, Research and in the posts. In `_data/timeline.yml`, a moment with `who: [Lucie Laurian]` turns that name in its line into the same link. Names inside references and picture descriptions stay plain.
 
 ## The puzzle of certificates on the About page
 

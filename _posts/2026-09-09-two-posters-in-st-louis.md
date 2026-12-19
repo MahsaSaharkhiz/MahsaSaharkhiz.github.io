@@ -35,4 +35,4 @@ The bigger part was standing next to the poster and talking with cartographers, 
 
 It is a good feeling when people who spend their careers on elevation data lean in, ask where a number came from, and then tell you what they would try next.
 
-Grateful to Mohamed Aly Etman, Lauren Ames Fischer, and Siavash Karimi, and to the Building and Environment Visualization Lab and the Rudy Bruner Center for Urban Excellence for backing this work.
+Grateful to {% include who.html n="Mohamed Aly Etman" %}, Lauren Ames Fischer, and Siavash Karimi, and to the Building and Environment Visualization Lab and the Rudy Bruner Center for Urban Excellence for backing this work.

@@ -14,7 +14,7 @@ refs:
 ---
 {% include fig.html src="dtrue-2026-slide.webp" w="2000" h="1127" alt="Slide titled From public data to decision support. Four pictures of UB North Campus, joined by arrows: 1, LiDAR scan; 2, 3D campus with buildings, trees and ground; 3, simulation of heat, cold and wind by season; 4, interactive viewer, one model with live weather." cap="From our DTRUE 2026 talk: how free public data becomes something a campus can use to decide." %}
 
-Our paper on UB North Campus received the Best Paper Award at [Digital Twins for Resilient Urban Environments (DTRUE 2026)](https://resiliencesymposium.com/) in Jacksonville, Florida. Siavash Karimi presented it, and Mohamed Aly Etman and I are his co-authors.
+Our paper on UB North Campus received the Best Paper Award at [Digital Twins for Resilient Urban Environments (DTRUE 2026)](https://resiliencesymposium.com/) in Jacksonville, Florida. Siavash Karimi presented it, and {% include who.html n="Mohamed Aly Etman" %} and I are his co-authors.
 
 We rebuilt the campus in 3D from free public LiDAR and then asked how comfortable it is to be outside, season by season.
 

@@ -1,5 +1,6 @@
-# People named on the Projects page. Wherever a name below appears in a project's text or as its instructor,
-# it becomes a link that opens their page in place (or in a new tab where pages cannot open in place).
+# People whose names open their page in place: a window over the page, with a Close button and a link to open it in its own tab.
+# On the Projects page, a name below becomes a link wherever it appears in a project's text or as its instructor.
+# On any other page or post, write {% include who.html n="Lucie Laurian" %} where the name goes.
 # ub: their University at Buffalo profile. web: their own website. In the instructor line the name goes to ub;
 # in the text it goes to web when there is one (Andrew Crooks), otherwise to ub.
 - { name: Andrew Crooks, ub: "https://www.buffalo.edu/cas/geography/faculty/directory/andrew-crooks.html", web: "https://www.gisagents.org/" }
@@ -11,4 +12,6 @@
 - { name: JiYoung Park, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/park-jiyoung.html" }
 - { name: Ernest Sternberg, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/sternberg-ernest.html" }
 - { name: Conrad Kickert, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/kickert-conrad.detail.html" }
+- { name: Lucie Laurian, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/laurian-lucie.html" }
+- { name: Mohamed Aly Etman, ub: "https://archplan.buffalo.edu/People/faculty.host.html/content/shared/ap/profiles/alyetman-mohamed.html" }
 - { name: Parviz Piran, web: "https://en.wikipedia.org/wiki/Parviz_Piran" }

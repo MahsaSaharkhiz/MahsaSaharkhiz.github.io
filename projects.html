@@ -4,7 +4,7 @@ heading: Projects from work, study and volunteering
 permalink: /projects/
 tab: projects
 description: Projects from the jobs, degrees and volunteer work of Mahsa Saharkhiz, from a neighborhood park in Qazvin to 3D streets in Buffalo.
-scripts: [/assets/js/metro.js, /assets/js/who.js]
+scripts: [/assets/js/metro.js]
 ---
 {% assign P = site.data.projects %}{% assign na = 0 %}{% for g in P.academic %}{% assign na = na | plus: g.items.size %}{% endfor %}{% assign np = 0 %}{% for o in P.professional %}{% for r in o.roles %}{% assign np = np | plus: r.items.size %}{% endfor %}{% endfor %}{% assign nv = 0 %}{% for o in P.volunteer %}{% for r in o.roles %}{% assign nv = nv | plus: r.items.size %}{% endfor %}{% endfor %}
 <div class="prose"><p class="lead">The projects that came out of my jobs, academic projects from four degrees, two competitions and a workshop, and my volunteer work. On the map, time runs from left to right. In the lists below it, the newest comes first.</p></div>
@@ -22,7 +22,7 @@ scripts: [/assets/js/metro.js, /assets/js/who.js]
 <div class="phead"><h3>{{ o.org }}</h3><p>{{ o.where }}</p></div>
 <div class="roles">
 {% for r in o.roles %}<div class="role" id="{{ r.id }}">
-<p class="rname"><b>{{ r.role }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
+{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
 <ol class="plist">
 {% for i in r.items %}{% include project-item.html i=i kind="professional" %}
 {% endfor %}</ol>
@@ -59,7 +59,7 @@ scripts: [/assets/js/metro.js, /assets/js/who.js]
 <div class="phead"><h3>{{ o.org }}</h3><p>{{ o.where }}</p></div>
 <div class="roles">
 {% for r in o.roles %}<div class="role" id="{{ r.id }}">
-<p class="rname"><b>{{ r.role }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
+{% assign rl = r.role %}{% if r.role_link %}{% capture ra %}<a class="person" href="{{ r.role_link.to }}" target="_blank" rel="noopener" data-live="{{ site.embeds_live }}" data-who="{{ r.role_link.t }}">{{ r.role_link.t }}</a>{% endcapture %}{% assign rl = r.role | replace: r.role_link.t, ra %}{% endif %}<p class="rname"><b>{{ rl }}</b>{% if r.unit %}<br>{{ r.unit }}{% endif %}<br><span class="rwhen">{{ r.when }}</span></p>
 <ol class="plist">
 {% for i in r.items %}{% include project-item.html i=i kind="volunteer" %}
 {% endfor %}</ol>
