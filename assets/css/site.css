@@ -295,7 +295,7 @@ ul.spaced li{margin:.85rem 0;line-height:1.48}ul.drawn{max-width:52rem}ul.drawn 
 .net .el{opacity:var(--fog,1);transition:opacity .15s}.net .turning .el{transition:none}
 .net text{font-family:Kalam,"Segoe Print","Bradley Hand",cursive}
 .net .ball .pf{fill:#fff}.net .ball .shd{fill:url(#nh);fill-opacity:.55}
-.net .ball .edg{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.net .ball.sub .edg{stroke-width:2.3}.net .ball.sub.bold .edg{stroke-width:2.8}.net .ball.core .edg{stroke-width:2.6}
+.net .ball .edg{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.net .ball.sub .edg{stroke-width:2.3}.net .ball.sub.bold .edg{stroke-width:2.8}.net .ball.core .edg{stroke-width:2.6}.net .ball.method .edg{stroke-width:3.1}.net .ball.method .edg.in{stroke-width:1.5}
 .net .ball .rfl{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-opacity:.45}
 .net .ball .hl{fill:#fff;stroke:var(--ink);stroke-width:1;stroke-opacity:.55}
 .net .rod .rf{fill:#fff}.net .rod .re{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-linecap:round}.net .rod .rm{fill:none;stroke:var(--ink);stroke-width:.9;stroke-opacity:.35;stroke-linecap:round}
@@ -318,8 +318,8 @@ ul.spaced li{margin:.85rem 0;line-height:1.48}ul.drawn{max-width:52rem}ul.drawn 
 @media (min-width:84rem){.net{margin-left:-4rem!important;margin-right:-3rem!important}}
 /* the same net on a phone: one row for each project, newest first */
 .loom{display:none;--c:1.72rem;margin:1.4rem 0 2.6rem}
-.loom .head,.loom summary{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,var(--c))}
-.loom .head{height:10.9rem;align-items:end;position:relative}
+.loom .head,.loom summary{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,var(--c))}
+.loom .head{height:12.4rem;align-items:end;position:relative}
 .loom .head b{position:relative;height:100%;font-weight:600;font-size:.9063rem}
 .loom .head i{position:absolute;left:50%;bottom:.35rem;font-style:normal;white-space:nowrap;line-height:1;transform-origin:0 50%;transform:rotate(-90deg) translate(0,0);margin-bottom:-.45rem}
 .loom .head .bold{font-weight:820;font-size:1rem}
@@ -498,10 +498,32 @@ button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;bo
 .wide img{width:100%}
 
 /* publications */
-.filter{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:baseline;margin-bottom:1.1rem}
+/* the two methods at the top: a drawing from Home, the name in bold, one sentence, and a way into the list */
+.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:.4rem 0 2.6rem;max-width:64rem}
+.method{background:var(--tint);border-top:6px solid var(--ink);padding:1rem 1.35rem 1.3rem;scroll-margin-top:1rem}
+.method .pic svg{display:block;width:100%;max-width:23rem;height:auto;margin:0 auto .3rem;font-family:Kalam,"Segoe Print","Bradley Hand",cursive}
+.method .pic text{font-size:16px;fill:var(--ink);stroke:var(--ink);stroke-width:.2px}
+.page .method h2{font-size:clamp(1.75rem,2.7vw,2.3rem);font-weight:850;letter-spacing:-.015em;margin:.35rem 0 .55rem;line-height:1.08}
+.method h2::before{content:"";display:block;width:2.6rem;border-top:4px solid var(--thread);margin:0 0 .55rem}
+.method p{margin:0 0 1rem;line-height:1.5}
+.method .act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:0}
+.method .act button{font:inherit;font-weight:750;color:#fff;background:var(--ink);border:0;padding:.65rem 1.05rem .55rem;min-height:2.75rem;cursor:pointer}
+.method .act button:hover,.method .act button:focus-visible{background:var(--thread)}
+.method .act button[hidden]{display:none}
+.method .act a{font-weight:650}
+.filter{margin:0 0 1.4rem}
 .filter[hidden]{display:none}
-.filter button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:3px solid var(--line);padding:.35rem 0 .2rem;cursor:pointer}
+.filter .row{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:baseline;margin:0 0 .35rem}
+.filter .lab{flex:0 0 6.2rem;color:var(--soft)}
+.filter button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:3px solid var(--line);padding:.35rem 0 .2rem;cursor:pointer;min-height:2.5rem}
 .filter button[aria-pressed=true]{border-color:var(--accent);font-weight:650}
+.filter .by-method button{font-weight:800;font-size:1.125rem;border-bottom:4px solid var(--ink)}
+.filter .by-method button[aria-pressed=true]{border-color:var(--thread)}
+.pubs li[data-m] .mark{margin-top:calc(.42em + 1.42rem)}
+.pubs .kick{display:block;font-size:.875rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:0 0 .1rem}
+.pubs .kick::before{content:"";display:inline-block;width:1.4rem;border-top:3px solid var(--thread);vertical-align:.3em;margin-right:.5rem}
+@media (max-width:24rem){.loom{--c:1.5rem}}
+@media (max-width:44rem){.methods{grid-template-columns:minmax(0,1fr);gap:1.2rem}.method .pic svg{max-width:19rem}.filter .lab{flex-basis:100%;margin-bottom:-.2rem}}
 .pubs{scroll-margin-top:1rem}
 .pubs ul{list-style:none;margin:0;padding:0;max-width:54rem}
 .pubs li{display:flex;gap:.45rem;margin:0 0 1rem;line-height:1.5}
