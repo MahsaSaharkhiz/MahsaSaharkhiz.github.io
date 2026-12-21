@@ -92,8 +92,10 @@ ol.when{display:none} /* only the years under the Home banner wait hidden until 
 @keyframes write{from{clip-path:inset(-10% 100% -10% -4%)}to{clip-path:inset(-10% -4% -10% -4%)}}
 .stops{list-style:none;margin:0;padding:0 0 .4rem;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;font-family:Kalam,"Segoe Print","Bradley Hand",cursive;text-align:center}
 .stops li{padding:0 .45rem}
-.stops a{display:block;color:var(--ink);text-decoration:none;min-height:calc(2.32*clamp(1.22rem,1.74vw,2rem) + 1.25*clamp(1rem,1.18vw,1.3rem) + .75rem)}
+.stops a{display:block;color:var(--ink);text-decoration:none;min-height:calc(2.32*clamp(1.22rem,1.74vw,2rem) + 1.25*clamp(1rem,1.18vw,1.3rem) + 1.2*clamp(1.05rem,1.36vw,1.55rem) + .35rem)}
 .stops b{display:block;font-weight:400;font-size:clamp(1.22rem,1.74vw,2rem);line-height:1.16;white-space:nowrap;margin:0 auto;-webkit-text-stroke:.3px currentColor}
+/* the method under two of the titles: (remote sensing), (agent-based modeling) */
+.stops .how{display:block;font-size:clamp(1.05rem,1.36vw,1.55rem);line-height:1.2;white-space:nowrap}
 .since{display:block;color:var(--thread);font-size:clamp(1rem,1.18vw,1.3rem);line-height:1.25}
 .stops a:hover b,.stops a:focus-visible b,.stops .lit b{text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:2px;text-underline-offset:.18em}
 .stops svg{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
@@ -498,19 +500,6 @@ button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;bo
 .wide img{width:100%}
 
 /* publications */
-/* the two methods at the top: a drawing from Home, the name in bold, one sentence, and a way into the list */
-.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:.4rem 0 2.6rem;max-width:64rem}
-.method{background:var(--tint);border-top:6px solid var(--ink);padding:1rem 1.35rem 1.3rem;scroll-margin-top:1rem}
-.method .pic svg{display:block;width:100%;max-width:23rem;height:auto;margin:0 auto .3rem;font-family:Kalam,"Segoe Print","Bradley Hand",cursive}
-.method .pic text{font-size:16px;fill:var(--ink);stroke:var(--ink);stroke-width:.2px}
-.page .method h2{font-size:clamp(1.75rem,2.7vw,2.3rem);font-weight:850;letter-spacing:-.015em;margin:.35rem 0 .55rem;line-height:1.08}
-.method h2::before{content:"";display:block;width:2.6rem;border-top:4px solid var(--thread);margin:0 0 .55rem}
-.method p{margin:0 0 1rem;line-height:1.5}
-.method .act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:0}
-.method .act button{font:inherit;font-weight:750;color:#fff;background:var(--ink);border:0;padding:.65rem 1.05rem .55rem;min-height:2.75rem;cursor:pointer}
-.method .act button:hover,.method .act button:focus-visible{background:var(--thread)}
-.method .act button[hidden]{display:none}
-.method .act a{font-weight:650}
 .filter{margin:0 0 1.4rem}
 .filter[hidden]{display:none}
 .filter .row{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:baseline;margin:0 0 .35rem}
@@ -523,7 +512,7 @@ button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;bo
 .pubs .kick{display:block;font-size:.875rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:0 0 .1rem}
 .pubs .kick::before{content:"";display:inline-block;width:1.4rem;border-top:3px solid var(--thread);vertical-align:.3em;margin-right:.5rem}
 @media (max-width:24rem){.loom{--c:1.5rem}}
-@media (max-width:44rem){.methods{grid-template-columns:minmax(0,1fr);gap:1.2rem}.method .pic svg{max-width:19rem}.filter .lab{flex-basis:100%;margin-bottom:-.2rem}}
+@media (max-width:44rem){.filter .lab{flex-basis:100%;margin-bottom:-.2rem}}
 .pubs{scroll-margin-top:1rem}
 .pubs ul{list-style:none;margin:0;padding:0;max-width:54rem}
 .pubs li{display:flex;gap:.45rem;margin:0 0 1rem;line-height:1.5}

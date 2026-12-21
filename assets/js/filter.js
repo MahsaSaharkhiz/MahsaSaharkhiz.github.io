@@ -9,9 +9,4 @@
     });
   }
   f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.t, b.dataset.m); });
-  /* the buttons under the two methods at the top: the same choice, then down to the list */
-  document.querySelectorAll('.method button[data-m]').forEach(function (b) {
-    b.hidden = false;
-    b.addEventListener('click', function () { show(null, b.dataset.m); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); f.querySelector('button[data-m="' + b.dataset.m + '"]').focus({ preventScroll: true }); });
-  });
 })();
