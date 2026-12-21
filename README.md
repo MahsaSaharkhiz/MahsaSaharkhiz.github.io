@@ -40,7 +40,7 @@ A picture that is 1000 pixels wide or more opens large on the same page when som
 
 ## Add a publication or a talk
 
-Edit `_data/publications.yml`. Copy an entry, change it, and keep the spaces at the start of the lines. Add `method: rs` to a remote sensing entry or `method: abm` to an agent-based modeling entry: the method is then written in bold above it, and the entry is counted and shown under that method at the top of the page.
+Edit `_data/publications.yml`. Copy an entry, change it, and keep the spaces at the start of the lines. Add `method: rs` to a remote sensing entry or `method: abm` to an agent-based modeling entry: the method is then written in bold above it, and the entry shows when a visitor picks that method in the "By method" row.
 
 ## Update the timeline on the About page
 
@@ -142,7 +142,7 @@ The style is the same everywhere: pen on paper, no straight lines, no color exce
 
 The red string always runs from left to right: from the first to the newest, or from the first step to the last. Small arrows show the direction. The strings are drawn files (`_includes/cord-about.svg` and so on), so a word that moves to a new place needs a new drawing of its string.
 
-The home page has its own banner (`assets/scenes/home-1920.webp` and `home-3840.webp`). The string, the keywords and the small diagrams under it are in `_includes/home-banner.html`: the years and titles are plain text there, and `--at` is the moment the string reaches each one, from 0 to 1. The light red shadows behind the five parts of the drawing are `assets/scenes/part-1.webp` to `part-5.webp`; each one passes when the string reaches its stage, and comes back when somebody points at that part or at the stage under it. `--T:9s` in `site.css` and `T = 9000` in `home.js` are the length of the run and must match. While the page scrolls, the drawing and its string stay at the top and the right column stays at the side. `assets/js/home.js` does this: `.42` is the largest part of the window that the banner may take on a computer, and `.25` on a phone.
+The home page has its own banner (`assets/scenes/home-1920.webp` and `home-3840.webp`). The string, the keywords and the small diagrams under it are in `_includes/home-banner.html`: the years and titles are plain text there (the line in parentheses under two of the titles, "(remote sensing)" and "(agent-based modeling)", is `<span class="how">`), and `--at` is the moment the string reaches each one, from 0 to 1. The light red shadows behind the five parts of the drawing are `assets/scenes/part-1.webp` to `part-5.webp`; each one passes when the string reaches its stage, and comes back when somebody points at that part or at the stage under it. `--T:9s` in `site.css` and `T = 9000` in `home.js` are the length of the run and must match. While the page scrolls, the drawing and its string stay at the top and the right column stays at the side. `assets/js/home.js` does this: `.42` is the largest part of the window that the banner may take on a computer, and `.25` on a phone.
 
 ## Where things are from
 
