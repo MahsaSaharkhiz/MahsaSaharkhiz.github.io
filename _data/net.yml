@@ -4,15 +4,18 @@
 #   links     a project joined to the project it led to, and why (a thinner, dotted line)
 #   pairs     why two subjects belong together; two subjects side by side on the ring are joined by it
 # Order: newest first. New work goes to the top of the list and finds its own place between its subjects.
-# Its year sets how far back it sits: the oldest work is farthest from you. Bold subjects are drawn largest.
+# Its year sets how far back it sits: the oldest work is farthest from you.
+# bold: the three subjects I study (housing, global change, urban policy). method: the two ways I study them
+# (remote sensing, agent-based modeling). Both are drawn largest. A project is bigger when it belongs to more of the bold ones.
 # at, near: no longer used by the drawing; they can stay or go.
 subjects:
-  - { id: agents, at: 263, name: Agent-based models, say: "Many small households, each deciding for itself, and what adds up from that." }
-  - { id: housing, at: 301, name: Housing, bold: true, say: "Who owns, who rents, and what a home lets you do." }
-  - { id: policy, at: 43, name: Urban policy, bold: true, say: "Zoning, taxes, regeneration programs and public services, once they reach a street." }
-  - { id: community, at: 104, name: Community engagement, say: "Residents in the room before the plan is finished." }
-  - { id: global, at: 160, name: Global change, bold: true, say: "Heat, cold, floods and the energy transition, as they arrive in a neighborhood." }
-  - { id: environment, at: 228, name: Digital twins and GIS, say: "Measuring a real place closely enough to test an idea on it." }
+  - { id: agents, name: Agent-based modeling, method: true, say: "Many small households, each deciding for itself, and what adds up from that." }
+  - { id: housing, name: Housing, bold: true, say: "Who owns, who rents, and what a home lets you do." }
+  - { id: policy, name: Urban policy, bold: true, say: "Zoning, taxes, regeneration programs and public services, once they reach a street." }
+  - { id: global, name: Global change, bold: true, say: "Heat, cold, floods and the energy transition, as they arrive in a neighborhood." }
+  - { id: community, name: Community engagement, say: "Residents in the room before the plan is finished." }
+  - { id: environment, name: Digital twins and GIS, say: "Measuring a real place closely enough to test an idea on it." }
+  - { id: rs, name: Remote sensing, method: true, say: "The streets people walk, measured from the air, tree by tree and roof by roof." }
 # why two subjects belong together
 pairs:
   housing-policy: "Rules and public money decide what gets built, and who can afford to stay in it."
@@ -27,6 +30,10 @@ pairs:
   global-environment: "To plan for heat you first have to measure the street."
   policy-environment: "A guideline is only as good as the street it was measured on."
   community-environment: "Open data lets a small place start from its real ground."
+  rs-environment: "The laser scans are the measured ground that a digital twin is built on."
+  community-rs: "Free scans from the air reach places that could never pay for a survey."
+  global-rs: "Heat does not land evenly on a street. The scans show where the shade is and where it is missing."
+  policy-rs: "A street guideline can rest on every measured tree instead of a guess."
 links:
   - { a: supply, b: green, why: "One paper asks what the new zoning did to home values. The next asks who can stay." }
   - { a: green, b: app, why: "Zoning moves the value of a home, and the value comes back as a tax bill." }
@@ -37,24 +44,39 @@ links:
   - { a: jobs, b: shelters, why: "From what libraries do for local jobs to what they do in a heat wave." }
   - { a: corridors, b: lockport, why: "The same open workflow, tried on one small site." }
   - { a: corridors, b: twin, why: "The same way of turning laser scans into trees and buildings." }
+  - { a: corridors, b: camera, why: "The same LiDAR workflow, set against street-view photos." }
+  - { a: corridors, b: lidarerror, why: "It asks how much the workflow’s mistakes matter for heat on the sidewalk." }
+  - { a: bass, b: ev, why: "From a new product spreading in a class model to electric cars spreading through Buffalo." }
   - { a: supply, b: buffalo3d, why: "The 3D model goes with this paper." }
   - { a: twin, b: utci, why: "Both describe heat as a person feels it." }
   - { a: utci, b: review, why: "What urban heat does, and how we say how hot it is." }
   - { a: flood, b: shandiz, why: "Two places shaped by their water." }
 projects:
+  - id: camera
+    name: "Where the camera does not go"
+    when: "2026 to 2027"
+    say: "Street-view photos cover some streets better than others. Public LiDAR measures them all, so a map of street heat can be corrected. With Siavash Karimi, Mohamed Aly Etman and Lauren Ames Fischer, for AAG 2027 in New York."
+    url: "/publications/#upcoming"
+    ties: { rs: "Airborne LiDAR covers the streets that the camera skipped.", global: "It corrects maps of heat on the street.", environment: "Every street is checked for whether the camera has been there." }
+  - id: lidarerror
+    name: "From LiDAR error to simulation error"
+    when: "2026 to 2027"
+    say: "How much the mistakes in a 3D model built from LiDAR change what a simulation says about heat on the sidewalk. With Mohamed Aly Etman and Siavash Karimi, for Building Simulation 2027 in Vienna."
+    url: "/publications/#upcoming"
+    ties: { rs: "It starts from the errors a laser scan leaves behind.", global: "Heat on the sidewalk, as a simulation tells it.", environment: "The 3D model is changed on purpose to see what moves." }
   - id: ev
     name: "Electric cars and home energy"
     near: 281
     when: "2026 to now"
     say: "Why two Buffalo households with the same income may not make the same choice."
     url: "#homes"
-    ties: { agents: "Every household decides for itself and listens to its neighbors.", housing: "A driveway, a landlord, an upstairs apartment: the home sets the options.", policy: "Tax credits and street chargers can be switched on and off.", global: "Cars and home heating are where the energy transition meets a family." }
+    ties: { agents: "Every household is an agent: it looks at its own home, listens to its neighbors, and decides.", housing: "A driveway, a landlord, an upstairs apartment: the home sets the options.", policy: "Tax credits and street chargers can be switched on and off.", global: "Cars and home heating are where the energy transition meets a family." }
   - id: corridors
     name: "Climate-Ready Corridors"
     when: "2026 to now"
     say: "A team project of three UB groups: a statewide street design guide for extreme heat, for the New York State Department of Environmental Conservation. My part is the LiDAR."
     url: "#corridors"
-    ties: { policy: "It ends in guidelines that a city can use.", global: "Streets have to stay walkable in a heat wave.", environment: "Laser scans give every tree and roof its measured height." }
+    ties: { policy: "It ends in guidelines that a city can use.", global: "Streets have to stay walkable in a heat wave.", rs: "Free airborne LiDAR from the USGS gives every tree and roof its measured height.", environment: "The scans become 3D streets that the rest of the team builds on." }
   - id: shelters
     name: "Libraries as shelters"
     when: "2026 to now"
@@ -78,13 +100,13 @@ projects:
     when: "2026"
     say: "A derelict waterfront rebuilt from free data by a team of three from the lab."
     url: "#lockport"
-    ties: { community: "A small city can start its design without paying for a survey.", environment: "Public LiDAR gave us the ground, seven sheds and 178 tree tops." }
+    ties: { community: "A small city can start its design without paying for a survey.", rs: "Public LiDAR from a 2019 flight gave us the ground, seven sheds and 178 tree tops.", environment: "Open GIS tools put the whole site together in 3D." }
   - id: twin
     name: "Campus digital twin"
     when: "2026"
     say: "A lab study led by Siavash Karimi: outdoor comfort on UB North Campus through the seasons. Best Paper Award at DTRUE 2026."
     url: "#campus"
-    ties: { global: "Hot in July, windy in January, for the same people.", environment: "Trees and buildings are modeled first, then comfort, season by season." }
+    ties: { global: "Hot in July, windy in January, for the same people.", rs: "The trees and buildings under the twin come from public LiDAR.", environment: "Trees and buildings are modeled first, then comfort, season by season." }
   - id: utci
     name: "Same city, different answers"
     when: "2026"
@@ -108,6 +130,12 @@ projects:
     say: "The ecological and social effects of urban heat, under review at the Journal of Urban Ecology."
     url: "/publications/#review"
     ties: { global: "What urban heat does to people and to living things." }
+  - id: bass
+    name: "Bass diffusion, built two ways"
+    when: "2026"
+    say: "How a new product spreads, built as a stock-and-flow model and again as an agent-based model in AnyLogic, for Sara Metcalf’s Dynamic Modeling course."
+    url: "/projects/#bass"
+    ties: { agents: "Each person in it hears about the product from ads and from others, then decides." }
   - id: green
     name: "Buffalo’s Green Code"
     when: "2025 to now"

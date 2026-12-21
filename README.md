@@ -40,7 +40,7 @@ A picture that is 1000 pixels wide or more opens large on the same page when som
 
 ## Add a publication or a talk
 
-Edit `_data/publications.yml`. Copy an entry, change it, and keep the spaces at the start of the lines.
+Edit `_data/publications.yml`. Copy an entry, change it, and keep the spaces at the start of the lines. Add `method: rs` to a remote sensing entry or `method: abm` to an agent-based modeling entry: the method is then written in bold above it, and the entry is counted and shown under that method at the top of the page.
 
 ## Update the timeline on the About page
 
@@ -48,7 +48,7 @@ Edit `_data/timeline.yml`. Newest first. Copy an entry, change it, and keep the 
 
 ## Add a project to the drawing on the Research page
 
-Edit `_data/net.yml`. Copy a project, put it at the top, and change it. `when` sets how far back the project sits: the oldest work is farthest from you, the newest is closest. `ties` holds the subjects it belongs to, each with a short reason; every tie becomes a line from the project to that subject, and the drawing places the project between its subjects by itself. `links` at the bottom joins two projects when one uses the data, the place or the method of the other, and says why. `pairs` says why two subjects belong together. No line is drawn without a reason, and pointing at a line shows it. On a phone the same subjects run down the screen as a list.
+Edit `_data/net.yml`. Copy a project, put it at the top, and change it. `when` sets how far back the project sits: the oldest work is farthest from you, the newest is closest. `ties` holds the subjects it belongs to, each with a short reason; every tie becomes a line from the project to that subject, and the drawing places the project between its subjects by itself. `links` at the bottom joins two projects when one uses the data, the place or the method of the other, and says why. `pairs` says why two subjects belong together. `bold: true` marks the three subjects I study (housing, global change, urban policy) and `method: true` the two ways I study them (remote sensing, agent-based modeling); all five are drawn largest, and the two methods get a second rim. A project grows with the number of bold subjects it belongs to. No line is drawn without a reason, and pointing at a line shows it. On a phone the same subjects run down the screen as a list.
 
 ## Add a project to the Projects page
 

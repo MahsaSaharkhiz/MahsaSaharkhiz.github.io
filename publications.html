@@ -2,14 +2,31 @@
 title: Publications
 tab: publications
 permalink: /publications/
-description: Journal articles, work under review, talks and posters, book contributions and essays by Mahsa Saharkhiz.
+description: Journal articles, work under review, talks and posters, book contributions and essays by Mahsa Saharkhiz, with remote sensing and agent-based modeling as the two methods behind much of the newest work.
 scripts: [/assets/js/filter.js]
 ---
-<div class="filter" hidden><span>Show</span>
-<button type="button" data-t="all" aria-pressed="true">everything</button>
-{% assign T = "housing,heat,community" | split: "," %}{% for t in T %}<button type="button" data-t="{{ t }}" aria-pressed="false">{% include mark.html t=t %}{% include themes.html t=t %}</button>{% endfor %}</div>
 {% assign G = "upcoming|Coming up in 2027,progress|In preparation,review|Under review,articles|Journal articles,talks|Conference papers and posters,online|Essays and commentary,books|Book contributions" | split: "," %}
+{% assign n_rs = 0 %}{% assign n_abm = 0 %}{% for g in G %}{% assign key = g | split: "|" | first %}{% for p in site.data.publications[key] %}{% if p.method == "rs" %}{% assign n_rs = n_rs | plus: 1 %}{% elsif p.method == "abm" %}{% assign n_abm = n_abm | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+<div class="methods">
+<section class="method" id="remote-sensing">
+<div class="pic">{% include method-rs.svg %}</div>
+<h2>Remote sensing</h2>
+<p>I turn free airborne laser scans (LiDAR) into 3D streets, with every tree and every roof at its measured height, and use them to see where heat and shade fall on the people who walk there.</p>
+<p class="act"><button type="button" data-m="rs" hidden>{% if n_rs == 1 %}Show it in the list{% else %}Show these {{ n_rs }} in the list{% endif %}</button><a href="{{ '/research/#corridors' | relative_url }}">How the workflow works</a></p>
+</section>
+<section class="method" id="agent-based-modeling">
+<div class="pic">{% include method-abm.svg %}</div>
+<h2>Agent-based modeling</h2>
+<p>I build models in which every household is an agent: it looks at its own home, listens to its neighbors, and decides. My MS project asks how housing shapes who in Buffalo buys an electric car or upgrades a home.</p>
+<p class="act"><button type="button" data-m="abm" hidden>{% if n_abm == 1 %}Show it in the list{% else %}Show these {{ n_abm }} in the list{% endif %}</button><a href="{{ '/research/#homes' | relative_url }}">Play with a small version</a></p>
+</section>
+</div>
+
+<div class="filter" id="show" hidden>
+<p class="row"><span class="lab">Show</span><button type="button" data-t="all" aria-pressed="true">everything</button></p>
+<p class="row by-method"><span class="lab">By method</span><button type="button" data-m="rs" aria-pressed="false">Remote sensing</button><button type="button" data-m="abm" aria-pressed="false">Agent-based modeling</button></p>
+<p class="row"><span class="lab">By subject</span>{% assign T = "housing,heat,community" | split: "," %}{% for t in T %}<button type="button" data-t="{{ t }}" aria-pressed="false">{% include mark.html t=t %}{% include themes.html t=t %}</button>{% endfor %}</p></div>
 {% for g in G %}{% assign k = g | split: "|" %}{% assign key = k[0] %}{% assign items = site.data.publications[key] %}
 <section class="pubs" id="{{ key }}"><h2>{{ k[1] }}</h2>
-<ul>{% for p in items %}<li data-t="{{ p.theme }}">{% include mark.html t=p.theme %}<p>{{ p.cite | replace: "Saharkhiz, M.", "<b>Saharkhiz, M.</b>" }}{% if p.note %} <em class="note">{{ p.note }}.</em>{% endif %}{% if p.lang %} ({{ p.lang }}){% endif %}{% if p.link %} <a href="{{ p.link | relative_url }}">{{ p.linktext | default: "Read it" }}</a>{% endif %}{% if p.link2 %} <a href="{{ p.link2 | relative_url }}">{{ p.linktext2 }}</a>{% endif %}{% if p.post %} <a href="{{ p.post | relative_url }}">The story</a>{% endif %}</p></li>{% endfor %}</ul></section>
+<ul>{% for p in items %}<li data-t="{{ p.theme }}"{% if p.method %} data-m="{{ p.method }}"{% endif %}>{% include mark.html t=p.theme %}<p>{% if p.method %}<b class="kick">{% if p.method == "rs" %}Remote sensing{% else %}Agent-based modeling{% endif %}</b>{% endif %}{{ p.cite | replace: "Saharkhiz, M.", "<b>Saharkhiz, M.</b>" }}{% if p.note %} <em class="note">{{ p.note }}.</em>{% endif %}{% if p.lang %} ({{ p.lang }}){% endif %}{% if p.link %} <a href="{{ p.link | relative_url }}">{{ p.linktext | default: "Read it" }}</a>{% endif %}{% if p.link2 %} <a href="{{ p.link2 | relative_url }}">{{ p.linktext2 }}</a>{% endif %}{% if p.post %} <a href="{{ p.post | relative_url }}">The story</a>{% endif %}</p></li>{% endfor %}</ul></section>
 {% endfor %}

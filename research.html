@@ -3,7 +3,7 @@ title: Research
 heading: My research interests
 permalink: /research/
 tab: research
-description: Housing, global change and urban policy, studied with digital twins, agent-based models and the people who live there. Research by Mahsa Saharkhiz.
+description: Housing, global change and urban policy, studied with remote sensing, agent-based modeling and the people who live there. Research by Mahsa Saharkhiz.
 scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
 ---
 <div class="prose"><p class="lead">Housing, global change and urban policy are usually studied apart. In a neighborhood they arrive together: a heat wave reaches a rented upstairs apartment under a zoning code. I work where they cross, and I keep asking what the crossing does to people.</p>
@@ -12,19 +12,19 @@ scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
 <figure class="net" id="net" data-base="{{ site.baseurl }}">
 <div class="stage"></div>
 <div class="say" aria-live="polite"></div>
-<div class="start" hidden><b class="ti">How to read it</b><p>The people the work is for are in the middle. The six large rounds are my subjects, and the smaller rounds are projects. Every line between two rounds has a reason. Nothing is here for decoration.</p><ul><li><b>Point at a round</b><span>to bring it to the front and read what it is.</span></li><li><b>Point at a line</b><span>to read why the two rounds are joined.</span></li><li><b>Click one or two subjects</b><span>to see what joins them.</span></li><li><b>Drag the drawing</b><span>to turn it.</span></li><li><b>The slider</b><span>takes it back in time. The drawing grows the way the work did, year by year: older work sits farther back, and the newest is closest to you.</span></li></ul><p>Housing, global change and urban policy are the largest subjects. A project is bigger when it belongs to more of them.</p></div>
+<div class="start" hidden><b class="ti">How to read it</b><p>The people the work is for are in the middle. The seven large rounds are my subjects, and the smaller rounds are projects. Every line between two rounds has a reason. Nothing is here for decoration.</p><ul><li><b>Point at a round</b><span>to bring it to the front and read what it is.</span></li><li><b>Point at a line</b><span>to read why the two rounds are joined.</span></li><li><b>Click one or two subjects</b><span>to see what joins them.</span></li><li><b>Drag the drawing</b><span>to turn it.</span></li><li><b>The slider</b><span>takes it back in time. The drawing grows the way the work did, year by year: older work sits farther back, and the newest is closest to you.</span></li></ul><p>Housing, global change and urban policy are what I study. Remote sensing and agent-based modeling are how I study them, so they are drawn just as large, with a second rim. A project is bigger when it belongs to more of the first three.</p></div>
 <template id="net-people"><svg>{% include web-people.svg %}</svg></template>
 </figure>
 <script type="application/json" id="net-data">{{ site.data.net | jsonify }}</script>
 
 <div class="loom" id="loom">
-<div class="head" aria-hidden="true"><span></span>{% for s in site.data.net.subjects %}<b{% if s.bold %} class="bold"{% endif %}><i>{{ s.name }}</i></b>{% endfor %}</div>
-{% for p in site.data.net.projects %}<details><summary><span class="t">{{ p.name }}<small>{{ p.when }}</small></span>{% assign first = -1 %}{% assign last = 0 %}{% for s in site.data.net.subjects %}{% if p.ties[s.id] %}{% if first == -1 %}{% assign first = forloop.index0 %}{% endif %}{% assign last = forloop.index0 %}{% endif %}{% endfor %}{% for s in site.data.net.subjects %}<span class="c{% if s.bold %} bold{% endif %}{% if p.ties[s.id] %} k{% endif %}{% if forloop.index0 > first and forloop.index0 <= last %} l{% endif %}{% if forloop.index0 >= first and forloop.index0 < last %} r{% endif %}"></span>{% endfor %}</summary>
+<div class="head" aria-hidden="true"><span></span>{% for s in site.data.net.subjects %}<b{% if s.bold or s.method %} class="bold"{% endif %}><i>{{ s.name }}</i></b>{% endfor %}</div>
+{% for p in site.data.net.projects %}<details><summary><span class="t">{{ p.name }}<small>{{ p.when }}</small></span>{% assign first = -1 %}{% assign last = 0 %}{% for s in site.data.net.subjects %}{% if p.ties[s.id] %}{% if first == -1 %}{% assign first = forloop.index0 %}{% endif %}{% assign last = forloop.index0 %}{% endif %}{% endfor %}{% for s in site.data.net.subjects %}<span class="c{% if s.bold or s.method %} bold{% endif %}{% if p.ties[s.id] %} k{% endif %}{% if forloop.index0 > first and forloop.index0 <= last %} l{% endif %}{% if forloop.index0 >= first and forloop.index0 < last %} r{% endif %}"></span>{% endfor %}</summary>
 <div class="in"><p>{{ p.say }}</p><ul>{% for s in site.data.net.subjects %}{% if p.ties[s.id] %}<li><b>{{ s.name }}</b> {{ p.ties[s.id] }}</li>{% endif %}{% endfor %}</ul>{% if p.url %}<a href="{% assign c = p.url | slice: 0 %}{% if c == '/' %}{{ p.url | relative_url }}{% else %}{{ p.url }}{% endif %}">Read about it</a>{% endif %}</div></details>
 {% endfor %}</div>
 
 <section class="project" id="homes">
-<p class="threads"><b>housing</b>, <b>global change</b>, <b>urban policy</b>, agent-based models</p>
+<p class="threads"><b>housing</b>, <b>global change</b>, <b>urban policy</b>, <b>agent-based modeling</b></p>
 <h2>Who gets to change how a home runs?</h2>
 <p class="when">2026 to now, MS project with {% include who.html n="Andrew Crooks" %} and {% include who.html n="Sara Metcalf" %}</p>
 <div class="prose"><p>Two Buffalo households have the same income. One owns a house with a driveway. The other rents upstairs and parks on the street. I am building an agent-based model of how households like these choose electric cars and home energy upgrades, and how housing decides it for them.</p>
@@ -76,7 +76,7 @@ scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
 </section>
 
 <section class="project" id="corridors">
-<p class="threads"><b>global change</b>, <b>urban policy</b>, digital twins and GIS</p>
+<p class="threads"><b>global change</b>, <b>urban policy</b>, <b>remote sensing</b>, digital twins and GIS</p>
 <h2>Climate-Ready Corridors</h2>
 <p class="when">2026 to now. A team project at the Building and Environment Visualization Lab, with {% include who.html n="Mohamed Aly Etman" %}, {% include who.html n="Lauren Ames Fischer" %}, {% include who.html n="Kristine Stiphany" %}, Siavash Karimi and the lab’s research assistants</p>
 {% include sketch.html src="corridors" alt="Pen sketch. A street with two trees, one drawn with leaves and one as laser points, and the woman in black scanning between them." %}
@@ -102,7 +102,7 @@ scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
 </section>
 
 <section class="project" id="campus">
-<p class="threads"><b>global change</b>, digital twins and GIS</p>
+<p class="threads"><b>global change</b>, <b>remote sensing</b>, digital twins and GIS</p>
 <h2>A campus in July and in January</h2>
 <p class="when">2026. A study of the Building and Environment Visualization Lab, led by Siavash Karimi, with {% include who.html n="Mohamed Aly Etman" %}</p>
 <div class="prose"><p>UB North Campus is hot in July and windy in January. Siavash leads this digital twin of outdoor comfort through the seasons. <b>My part:</b> the model of trees and buildings under it, made with the same LiDAR workflow. Our paper won the <a href="{{ '/2026/11/best-paper-award-dtrue/' | relative_url }}">Best Paper Award at DTRUE 2026</a>.</p></div>
@@ -118,7 +118,7 @@ scripts: [/assets/js/net.js, /assets/js/buffalo.js, /assets/js/scan.js]
 </section>
 
 <section class="project" id="lockport">
-<p class="threads">community engagement, digital twins and GIS</p>
+<p class="threads"><b>remote sensing</b>, community engagement, digital twins and GIS</p>
 <h2>Reading the ground in Lockport</h2>
 <p class="when">2026. At the Building and Environment Visualization Lab, with Siavash Karimi and {% include who.html n="Mohamed Aly Etman" %}</p>
 <div class="prose"><p>Small cities often can’t pay for a site survey, so design starts from a flat map and guesswork. Our team of three rebuilt Upson Park on the Erie Canal from public LiDAR: the ground, seven sheds and 178 tree tops. When we checked newer photos, almost half of the trees had been cut. <b>My part:</b> I ran the LiDAR workflow on the site and led the paper. <a href="{{ '/2026/10/reading-the-ground/' | relative_url }}">The story of that paper</a></p></div>

@@ -1,4 +1,6 @@
 # One entry per item. "theme" is heat, housing or community (it sets the mark beside the entry).
+# "method" is optional: rs for remote sensing, abm for agent-based modeling. It puts the method in bold above the entry,
+# and the entry shows up under that method at the top of the page.
 # "link" is optional. Newest first inside each group.
 
 articles:
@@ -19,6 +21,7 @@ articles:
 
 review:
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2026). An Open-Source LiDAR-to-3D Workflow for Streetscape Modeling and Heat-Resilience Planning in Small- and Mid-Sized Cities. Under review at <i>Environmental Research: Infrastructure and Sustainability</i>."
   - theme: heat
     cite: "Saharkhiz, M., Aly Etman, M., & Karimi, S. (2026). Same City, Different Answers: Comparing Urban Heat Island and Universal Thermal Climate Index Formulations with Open Data. Under review at <i>Buildings</i>."
@@ -27,6 +30,7 @@ review:
 
 progress:
   - theme: housing
+    method: abm
     cite: "Saharkhiz, M., .... Modeling How Housing Shapes Household Adoption of Electric Vehicles and Home Energy Upgrades in Buffalo, New York."
     post: /2026/11/electric-car-model/
   - theme: housing
@@ -34,6 +38,7 @@ progress:
   - theme: community
     cite: "Saharkhiz, M., Laurian, L., & Karimi, S. Public Libraries and Climate Resilience: Cooling and Warming Shelters across the United States."
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M. Seeing the Street in Three Dimensions: Fusing Airborne LiDAR and Street-View Artificial Intelligence for Heat-Resilient Urban Planning."
   - theme: housing
     cite: "Saharkhiz, M., Karimi, S., & Laurian, L. Supply Without Security: Zoning Reform, Housing Production, and Affordability in Historically Disinvested Neighborhoods."
@@ -48,6 +53,7 @@ progress:
 
 upcoming:
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M., Aly Etman, M., & Karimi, S. (2027, August). From LiDAR Error to Simulation Error: Sensitivity of Pedestrian Microclimate to 3D Geometry Reconstruction. Abstract accepted for <i>Building Simulation 2027</i> (IBPSA), Vienna, Austria."
   - theme: heat
     cite: "Saharkhiz, M., & Aly Etman, M. (2027, June). The Inherited Heat Island: Adapting Existing Urban Fabric for Equitable Climate Resilience. Abstract accepted for <i>Livable Towns, Cities, Regions</i>, AMPS and University College Dublin, Dublin, Ireland."
@@ -58,26 +64,31 @@ upcoming:
   - theme: community
     cite: "Laurian, L., Saharkhiz, M., Karimi, S., Vamanu, I., & Logsden, K. (2027, April). Resilience to Urban Heat and Cold Waves: The Underestimated Role of Public Libraries. Accepted for the <i>International Conference on Urban Affairs</i>, New York, NY."
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2027, February). Where the Camera Does Not Go: Measuring and Correcting Street-View Coverage Bias in Urban Heat Mapping with Public LiDAR. Accepted for the GeoAI Symposium, <i>2027 Annual Meeting of the American Association of Geographers</i>, New York, NY."
 
 talks:
   - theme: heat
+    method: rs
     cite: "Karimi, S., Aly Etman, M., & Saharkhiz, M. (2026, November). Toward a Campus Geospatial Digital Twin from Public LiDAR: Seasonal Outdoor Comfort and Tree Planting. Paper presented at <i>DTRUE 2026, International Conference on Digital Twins for Resilient Urban Environments</i>, Jacksonville, FL."
     link: https://resiliencesymposium.com/schedule-2026/
     linktext: Conference schedule
     note: Best Paper Award
     post: /2026/11/best-paper-award-dtrue/
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M., Karimi, S., & Aly Etman, M. (2026, October). Reading the Ground: Public LiDAR, Open Tools, and Equitable Urban Design Practices in Post-Industrial Small Cities. Paper presented at the <i>2026 ACSA Intersections Research Conference: Urban Design Matters</i>, New York, NY."
     link: https://www.acsa-arch.org/conference/2026-intersections-research-conference-urban-design-matters/saturday/
     linktext: Conference schedule
     post: /2026/10/reading-the-ground/
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M. (2026, September). Making Open LiDAR Usable: Reliable 3D Feature Extraction for Under-Resourced Communities. Poster presented at <i>Geo-Resolution 2026</i>, Saint Louis University and the National Geospatial-Intelligence Agency, St. Louis, MO."
     link: /assets/img/georesolution-2026-poster.webp
     linktext: See the poster
     post: /2026/09/two-posters-in-st-louis/
   - theme: heat
+    method: rs
     cite: "Saharkhiz, M., Karimi, S., Aly Etman, M., & Fischer, L. A. (2026, September). An Open-Source LiDAR-to-3D Workflow for Heat-Resilient Streetscape Planning. Poster presented at <i>CaGIS 2026, Cartography and Geographic Information Society Conference</i>, St. Louis, MO."
     link: /assets/img/cagis-2026-poster.webp
     linktext: See the poster

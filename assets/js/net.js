@@ -20,7 +20,7 @@
 
   /* ---- the rounds */
   var core = { id: 'people', kind: 'core', name: 'People', r: 46, y0: 2013, words: [] };
-  S.forEach(function (s) { s.kind = 'sub'; s.r = s.bold ? 31 : 25; s.words = words(s.name, 15); });
+  S.forEach(function (s) { s.kind = 'sub'; s.lead = !!(s.bold || s.method); s.r = s.lead ? 31 : 25; s.words = words(s.name, 15); }); /* the three subjects I study and the two ways I study them are drawn largest */
   D.projects.forEach(function (p) { var t = span(p.when); p.kind = 'pj'; p.y0 = t[0]; p.y1 = t[1]; p.big = Object.keys(p.ties).filter(function (k) { return SI[k].bold; }).length; p.r = [12, 15, 18, 21][p.big]; p.words = words(p.name, 19); });
   S.forEach(function (s) { s.y0 = Math.min.apply(0, D.projects.filter(function (p) { return p.ties[s.id]; }).map(function (p) { return p.y0; })) - .3; });
   var N = [core].concat(S, D.projects);
@@ -38,7 +38,7 @@
     var co = function (a, b) { return D.projects.filter(function (p) { return p.ties[a.id] && p.ties[b.id]; }).length; }, rest = S.slice(1), bestO = null, bestS = -1;
     (function perm(o, left) { if (!left.length) { var q = [S[0]].concat(o), sc = 0; for (var i = 0; i < q.length; i++) sc += co(q[i], q[(i + 1) % q.length]); if (sc > bestS) { bestS = sc; bestO = q; } return; } left.forEach(function (x, i) { perm(o.concat([x]), left.slice(0, i).concat(left.slice(i + 1))); }); })([], rest);
     core.p = [0, 0, 0]; core.fix = 1;
-    bestO.forEach(function (s, i) { var t = (-90 + i * 360 / bestO.length) * RAD; s.p = [330 * Math.cos(t), -225 * Math.sin(t), 0]; s.fix = 1; s.ring = i; });
+    bestO.forEach(function (s, i) { var t = (-90 + i * 360 / bestO.length) * RAD; s.p = [(330 + 15 * (bestO.length - 6)) * Math.cos(t), -(225 + 22 * (bestO.length - 6)) * Math.sin(t), 0]; /* a wider ring when there are more subjects */ s.fix = 1; s.ring = i; });
     bestO.forEach(function (s, i) { var n = bestO[(i + 1) % bestO.length], w = D.pairs[s.id + '-' + n.id] || D.pairs[n.id + '-' + s.id]; if (w) C.push({ a: s, b: n, kind: 'side', why: w, rest: 0, k: 0 }); }); /* side by side on the ring, and joined when a reason is written for the two */
     var r = rnd(4242), yr = {}; D.projects.slice().reverse().forEach(function (p) { (yr[p.y0] = yr[p.y0] || []).push(p); });
     D.projects.forEach(function (p) { var ks = Object.keys(p.ties), q = [0, 0], same = yr[p.y0], fr = same.length > 1 ? same.indexOf(p) / same.length * .85 : .3;
@@ -69,7 +69,7 @@
   }
   function at(n) { var c = proj(n.p); if (!n.pop) return c; var z = c[2] - 260 * n.pop, k = F / (F + z); return [c[4] * k, -c[5] * k, z, k, c[4], c[5]]; } /* a round brought forward comes toward you */
   var FS = { core: 0, sub: 20, pj: 17 };
-  function lbox(n) { var c = proj(n.p), f = clamp(c[3], .85, 1.15), fs = FS[n.kind] * (n.bold ? 1.3 : 1) * f, w = Math.max.apply(0, n.words.map(function (x) { return x.length; }).concat([0])) * fs * .46 + 6, y = c[1] + n.r * c[3] + 4; return [c[0] - w / 2, y, c[0] + w / 2, y + n.words.length * fs * 1.08 + 4]; }
+  function lbox(n) { var c = proj(n.p), f = clamp(c[3], .85, 1.15), fs = FS[n.kind] * (n.lead ? 1.3 : 1) * f, w = Math.max.apply(0, n.words.map(function (x) { return x.length; }).concat([0])) * fs * .46 + 6, y = c[1] + n.r * c[3] + 4; return [c[0] - w / 2, y, c[0] + w / 2, y + n.words.length * fs * 1.08 + 4]; }
   function overlap(a, b) { var ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), oy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return ox > 0 && oy > 0 ? [ox, oy] : null; }
   function disc(n) { var c = proj(n.p), r = n.r * c[3] + 3; return [c[0] - r, c[1] - r, c[0] + r, c[1] + r]; }
   function cost() { var c = 0, L = N.filter(function (n) { return n.words.length; }).map(lbox), B = N.map(disc), A = L.concat(B); for (var i = 0; i < L.length; i++) for (var j = i + 1; j < A.length; j++) { var o = overlap(L[i], A[j]); if (o) c += o[0] * o[1]; }
@@ -88,7 +88,7 @@
   var V0 = { roll: V.roll, yaw: V.yaw };
 
   /* ---- drawing: every round and every line is its own piece, so nearer pieces cover farther ones */
-  var svg = el('svg', { role: 'group', 'aria-label': 'My research interests in 3D. The people the work is for are in the middle. Six large rounds are the subjects, each joined to the people. Smaller rounds are projects, joined to the subjects they belong to and to the projects they led to. Every line has a reason.' }, stage),
+  var svg = el('svg', { role: 'group', 'aria-label': 'My research interests in 3D. The people the work is for are in the middle. Seven large rounds are the subjects, each joined to the people: housing, global change and urban policy, which I study, and remote sensing and agent-based modeling, the two ways I study them. Smaller rounds are projects, joined to the subjects they belong to and to the projects they led to. Every line has a reason.' }, stage),
     defs = el('defs', {}, svg), gAll = el('g', { 'aria-hidden': 'true' }, svg), gTxt = el('g', { 'class': 'names', 'aria-hidden': 'true' }, svg), gYear = el('text', { 'class': 'yearnow', 'aria-hidden': 'true' }, svg),
     gLine = el('g', {}, svg), gTop = el('g', {}, svg), E = [];
   var pat = el('pattern', { id: 'nh', patternUnits: 'userSpaceOnUse', width: 4, height: 4, patternTransform: 'rotate(-38)' }, defs); el('path', { d: 'M1 0V4', stroke: '#2b322e', 'stroke-width': 1 }, pat);
@@ -103,7 +103,7 @@
     for (i = 0; i <= 14; i++) { var t2 = a2 + dir2 * sp2 * i / 14; o.push([d[0] + r2 * Math.cos(t2), d[1] + r2 * Math.sin(t2)]); } return o; }
   var RIM = crescent(-.2, -.2, .92);
   function ball(n) {
-    var r = rnd(hash(n.id) + 3), g = el('g', { 'class': 'ball ' + n.kind + (n.bold ? ' bold' : '') }, gAll), b = { g: g, pf: el('circle', { 'class': 'pf' }, g), sh: path(g, 'shd'), rf: path(g, 'rfl'), hl: el('ellipse', { 'class': 'hl' }, g), ed: path(g, 'edg'), a0: r() * 6.3, j: [] };
+    var r = rnd(hash(n.id) + 3), g = el('g', { 'class': 'ball ' + n.kind + (n.lead ? ' bold' : '') + (n.method ? ' method' : '') }, gAll), b = { g: g, pf: el('circle', { 'class': 'pf' }, g), sh: path(g, 'shd'), rf: path(g, 'rfl'), hl: el('ellipse', { 'class': 'hl' }, g), ed: path(g, 'edg'), a0: r() * 6.3, j: [] }; if (n.method) b.in = path(g, 'edg in'); /* the two methods: a second rim, like a lens */
     for (var i = 0; i < 14; i++) b.j.push((r() - .5) * .07);
     if (n === core) { var pe = document.getElementById('net-people'); b.pp = el('g', {}, g); if (pe) { var hp = el('g', { transform: 'translate(-80 -58) scale(1.14)' }, b.pp); hp.innerHTML = pe.content.querySelector('svg').innerHTML; } }
     return b;
@@ -113,6 +113,8 @@
     b.sh.setAttribute('d', 'M' + RIM.map(function (q) { return r1(c[0] + q[0] * rr) + ' ' + r1(c[1] + q[1] * rr); }).join('L') + 'Z');
     var P = [], i; for (i = 0; i <= 15; i++) { var t = b.a0 + i / 14 * Math.PI * 2 * 1.04, k = rr * (1 + b.j[i % 14]); P.push([c[0] + Math.cos(t) * k, c[1] + Math.sin(t) * k]); }
     var d = 'M' + r1(P[0][0]) + ' ' + r1(P[0][1]); for (i = 1; i < P.length - 1; i++) d += 'Q' + r1(P[i][0]) + ' ' + r1(P[i][1]) + ' ' + r1((P[i][0] + P[i + 1][0]) / 2) + ' ' + r1((P[i][1] + P[i + 1][1]) / 2); b.ed.setAttribute('d', d);
+    if (b.in) { var Q = []; for (i = 0; i <= 15; i++) { var t2 = b.a0 + 2.1 + i / 14 * Math.PI * 2 * 1.05, k2 = rr * .8 * (1 + b.j[(i + 5) % 14] * .8); Q.push([c[0] + Math.cos(t2) * k2, c[1] + Math.sin(t2) * k2]); }
+      var d2 = 'M' + r1(Q[0][0]) + ' ' + r1(Q[0][1]); for (i = 1; i < Q.length - 1; i++) d2 += 'Q' + r1(Q[i][0]) + ' ' + r1(Q[i][1]) + ' ' + r1((Q[i][0] + Q[i + 1][0]) / 2) + ' ' + r1((Q[i][1] + Q[i + 1][1]) / 2); b.in.setAttribute('d', d2); }
     var s = []; for (i = 0; i <= 6; i++) { var u = (18 + i * 10) * RAD; s.push(r1(c[0] + Math.cos(u) * rr * .74) + ' ' + r1(c[1] + Math.sin(u) * rr * .74)); } b.rf.setAttribute('d', 'M' + s.join('L'));
     b.hl.setAttribute('cx', r1(c[0] - rr * .36)); b.hl.setAttribute('cy', r1(c[1] - rr * .42)); b.hl.setAttribute('rx', r1(rr * .25)); b.hl.setAttribute('ry', r1(rr * .13)); b.hl.setAttribute('transform', 'rotate(-38 ' + r1(c[0] - rr * .36) + ' ' + r1(c[1] - rr * .42) + ')');
     if (b.pp) b.pp.setAttribute('transform', 'translate(' + r1(c[0]) + ' ' + r1(c[1] + rr * .06) + ') scale(' + r1(rr / 150 * 100) / 100 + ')');
@@ -129,7 +131,7 @@
   }
   var RW = { core: 11, side: 9, tie: 7, link: 4.5 };
 
-  N.forEach(function (n) { n.b = ball(n); piece(n.b.g, function () { return at(n)[2]; }); if (n.words.length) { n.t = el('text', { 'class': 'lbl ' + n.kind + (n.bold ? ' bold' : ''), 'text-anchor': 'middle' }, gTxt); n.words.forEach(function (x, i) { el('tspan', { dy: i ? '1.06em' : 0 }, n.t, x); }); } });
+  N.forEach(function (n) { n.b = ball(n); piece(n.b.g, function () { return at(n)[2]; }); if (n.words.length) { n.t = el('text', { 'class': 'lbl ' + n.kind + (n.lead ? ' bold' : '') + (n.method ? ' method' : ''), 'text-anchor': 'middle' }, gTxt); n.words.forEach(function (x, i) { el('tspan', { dy: i ? '1.06em' : 0 }, n.t, x); }); } });
   C.forEach(function (c) { c.o = rod(c); piece(c.o.g, function () { return (at(c.a)[2] + at(c.b)[2]) / 2 + 1; }); });
   /* what can be pointed at: the lines first, the rounds above them */
   C.forEach(function (c) {
@@ -138,7 +140,7 @@
   N.forEach(function (n) {
     var lab = n === core ? 'The people the work is for' : n.kind === 'sub' ? n.name + ', a subject' : n.name + ', ' + n.when + '. ' + n.say;
     if (n.t) n.lh = el('rect', { 'class': 'grab', 'aria-hidden': 'true' }, gTop); /* the name can be pointed at too */
-    var g = n.hit = el('circle', { 'class': 'grab ' + n.kind + (n.bold ? ' bold' : ''), tabindex: 0, role: 'button', 'aria-label': lab }, gTop); if (n.kind === 'sub') g.setAttribute('aria-pressed', 'false');
+    var g = n.hit = el('circle', { 'class': 'grab ' + n.kind + (n.lead ? ' bold' : ''), tabindex: 0, role: 'button', 'aria-label': lab }, gTop); if (n.kind === 'sub') g.setAttribute('aria-pressed', 'false');
     var look = function (hold) { front(n); if (n.kind === 'pj') show(n, hold); else if (n.kind === 'sub') { if (hold) pick(n); else subj(n); } else people(hold); };
     [g, n.lh].forEach(function (t) { if (!t) return; t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !drag) look(false); }); t.addEventListener('pointerleave', function () { front(null); });
       t.addEventListener('click', function () { if (!moved) { if (n.kind !== 'sub') picked = []; look(true); } }); });
@@ -176,9 +178,9 @@
   /* each name goes below, above, right or left of its round: wherever it covers the fewest other names and rounds */
   function names() {
     var D_ = N.filter(function (n) { return n.c; }).map(function (n) { return { n: n, b: [n.c[0] - n.rr, n.c[1] - n.rr, n.c[0] + n.rr, n.c[1] + n.rr] }; }), P = [];
-    var L = N.filter(function (n) { return n.c && n.t; }).sort(function (a, b) { return (b.pop - a.pop) || ((b.kind === 'sub') - (a.kind === 'sub')) || ((b.bold ? 1 : 0) - (a.bold ? 1 : 0)) || (a.c[2] - b.c[2]); });
+    var L = N.filter(function (n) { return n.c && n.t; }).sort(function (a, b) { return (b.pop - a.pop) || ((b.kind === 'sub') - (a.kind === 'sub')) || ((b.lead ? 1 : 0) - (a.lead ? 1 : 0)) || (a.c[2] - b.c[2]); });
     L.forEach(function (n) {
-      var c = n.c, rr = n.rr, fs = FS[n.kind] * (n.bold ? 1.3 : 1) * clamp(c[3], .95, 1.15) * (1 + .25 * n.pop), w = Math.max.apply(0, n.words.map(function (x) { return x.length; })) * fs * .47 + 4, hh = n.words.length * fs * 1.06, best = null;
+      var c = n.c, rr = n.rr, fs = FS[n.kind] * (n.lead ? 1.3 : 1) * clamp(c[3], .95, 1.15) * (1 + .25 * n.pop), w = Math.max.apply(0, n.words.map(function (x) { return x.length; })) * fs * .47 + 4, hh = n.words.length * fs * 1.06, best = null;
       [['b', 0], ['t', 5], ['r', 9], ['l', 9]].forEach(function (o) {
         var bx = o[0] === 'b' ? [c[0] - w / 2, c[1] + rr + 2] : o[0] === 't' ? [c[0] - w / 2, c[1] - rr - 3 - hh] : o[0] === 'r' ? [c[0] + rr + 5, c[1] - hh / 2] : [c[0] - rr - 5 - w, c[1] - hh / 2], B = [bx[0], bx[1], bx[0] + w, bx[1] + hh], sc = o[1] * fs - (n.lp === o[0] ? 12 * fs : 0);
         P.forEach(function (q) { var v = overlap(B, q); if (v) sc += v[0] * v[1] * 3; }); D_.forEach(function (q) { if (q.n === n) return; var v = overlap(B, q.b); if (v) sc += v[0] * v[1] * (q.n.pop > .1 ? 4 : 1); });
@@ -228,7 +230,7 @@
     if (picked.length && !hold) return; if (key === p.id && !hold) return; key = p.id;
     var Lc = p.C, ends = Lc.map(function (c) { return c.a === p ? c.b : c.a; }); mark([p].concat(ends), Lc);
     out.textContent = ''; out.append(h('b', 'ti', p.name), h('span', 'wh', p.when), h('p', '', p.say)); if (p.url) out.append(link(p, 'Read about it'));
-    var u = h('ul'); S.forEach(function (s) { if (p.ties[s.id]) u.append(pair(s.name, p.ties[s.id], s.bold ? 'bold' : '')); }); out.append(u);
+    var u = h('ul'); S.forEach(function (s) { if (p.ties[s.id]) u.append(pair(s.name, p.ties[s.id], s.lead ? 'bold' : '')); }); out.append(u);
     var Lk = Lc.filter(function (c) { return c.kind === 'link'; }); if (Lk.length) { var v = h('ul', 'lk'); Lk.forEach(function (c) { var q = c.a === p ? c.b : c.a; v.append(pair((c.a === p ? 'Led to ' : 'Grew from ') + q.name, c.why)); }); out.append(v); }
   }
   function why(c, hold) {
