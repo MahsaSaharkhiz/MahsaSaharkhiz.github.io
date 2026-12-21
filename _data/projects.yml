@@ -222,7 +222,7 @@ professional:
         role_link: { t: Building and Environment Visualization Lab, to: "https://archplan.buffalo.edu/research/research-centers/bevl.html" }
         unit: School of Architecture and Planning, on the lab team directed by Mohamed Aly Etman
         when: January 2026 to now
-        label: Visualization Lab, UB
+        label: BEVL
         from: 2026.0
         to: 2026.97
         items:
@@ -232,6 +232,12 @@ professional:
             note: "Team project. My part: the LiDAR workflow"
             text: The lab, the Rudy Bruner Center for Urban Excellence and the Design for Resilient Environments Lab are writing a statewide street design guide for extreme heat for the New York State Department of Environmental Conservation, with Mohamed Aly Etman, Lauren Ames Fischer and Kristine Stiphany as faculty. For this team I built an open-source QGIS and Python workflow that turns free USGS airborne LiDAR into 3D street models with each tree and every roof height. It has run on North Tonawanda (13,812 buildings and 45,668 trees in one run), Owego, Lockport, Plattsburgh and UB North Campus. I also wrote the lab’s guide to it and a workshop for architecture and geography students, and I am the first author of the papers and posters about it.
             link: { t: Read more on the Research page, to: "/research/#corridors" }
+          - id: buffalo-3d
+            name: Modeling Buffalo in 3D
+            short: Buffalo in 3D
+            text: A 3D model of Buffalo. It goes with my paper on development in Buffalo and how developers behave.
+            link: { t: Read about my zoning research, to: "/research/#zoning" }
+            sketch: { src: zoning, alt: "Pen sketch. A small house between taller buildings, with a dashed line around it that shows how high and how wide the zoning lets it grow." }
           - id: site-models
             name: Site models for the lab’s studies and for a design project
             short: Site models
@@ -244,10 +250,10 @@ professional:
         from: 2026.04
         to: 2026.55
         items:
-          - id: participation
-            name: Weekly participation reports in R
-            short: Participation reports
-            text: R scripts that gather Zoom, discussion board and email participation into weekly Excel reports for more than 150 students.
+          - id: grading
+            name: Grading and course support
+            short: Grading
+            text: I graded student work and kept track of weekly class participation, along with the everyday tasks of an academic assistant.
       - id: gra
         role: Graduate Research Assistant
         unit: School of Architecture and Planning
@@ -277,18 +283,6 @@ professional:
     org: On my own
     where: Buffalo, New York
     roles:
-      - id: own-research
-        role: My own research project
-        when: 2026 to now
-        label: On my own
-        from: 2026.5
-        items:
-          - id: buffalo-3d
-            name: Modeling Buffalo in 3D
-            short: Buffalo in 3D
-            text: A 3D model of Buffalo that I am building on my own. It goes with my paper on development in Buffalo and how developers behave.
-            link: { t: Read about my zoning research, to: "/research/#zoning" }
-            sketch: { src: zoning, alt: "Pen sketch. A small house between taller buildings, with a dashed line around it that shows how high and how wide the zoning lets it grow." }
       - id: own-app
         role: An app made for the Google UX Design Certificate
         when: "2025"

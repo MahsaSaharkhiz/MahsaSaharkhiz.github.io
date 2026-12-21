@@ -70,7 +70,7 @@ projects:
   - id: buffalo3d
     name: "Modeling Buffalo in 3D"
     when: "2026 to now"
-    say: "A 3D model of Buffalo, made on my own for my paper on development in Buffalo and how developers behave."
+    say: "A 3D model of Buffalo, made at the lab, that goes with my paper on development in Buffalo and how developers behave."
     url: "/projects/#buffalo-3d"
     ties: { housing: "New homes in Buffalo, and the developers who build them.", environment: "Buffalo measured closely enough to model in 3D." }
   - id: lockport
