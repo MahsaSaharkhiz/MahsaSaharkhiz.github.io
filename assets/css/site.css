@@ -460,6 +460,16 @@ button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;bo
 .write{background:var(--tint);padding:.9rem;margin-bottom:.8rem;cursor:default}.write p{margin:0 0 .4rem;font-weight:650}.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.mini{font:inherit;font-size:.9375rem;font-weight:650;color:var(--accent);background:none;border:0;padding:.3rem .6rem .2rem 0;cursor:pointer;min-height:2rem}.mini:hover{text-decoration:underline}
 .old summary{cursor:pointer;font-weight:650;padding:.4rem 0}
 .pull{all:unset}.doc *{hyphens:manual!important}
+@media (min-width:44.01rem){.also{display:none}}
+@media (max-width:36rem){.over{gap:.45rem}.over b{display:none}.over button{padding:.5rem .6rem .38rem!important;font-size:.9375rem}.over .saved{margin-left:auto;white-space:normal;text-align:right;line-height:1.2;font-size:.875rem}.over .main{margin-left:auto}.editing .over .main,.over .saved~[hidden]+.main:not([hidden]){margin-left:0}.editing .over .last{display:none}}
+@media (max-width:23rem){.over{gap:.3rem}.over button{padding:.5rem .42rem .38rem!important;font-size:.875rem;white-space:nowrap}}
+/* changes in the text of a draft: crossed out in red, new words underlined in blue */
+del.ed{color:#a63a2b;text-decoration:line-through;text-decoration-thickness:.09em;background:rgba(166,58,43,.08)}ins.ed{color:#174f8f;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em;background:rgba(23,79,143,.1);white-space:pre-wrap}
+.paper .ed{cursor:pointer}.ed.lit{outline:2px solid currentColor;outline-offset:1px}.doc.open-type{outline:3px solid var(--thread);outline-offset:0;caret-color:#174f8f;cursor:text}.doc.open-type .ed{cursor:text}.doc.open-tap{outline:3px solid var(--thread)}.doc.open-tap p{cursor:pointer}
+.saved{color:var(--soft);font-size:.9375rem;white-space:nowrap}.over .main{flex:none}.how{background:var(--wash);padding:.7rem 1rem .55rem;margin:.8rem 0 0}
+.tip{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);z-index:10;max-width:min(34rem,calc(100vw - 2rem));width:max-content;margin:0;background:var(--ink);color:#fff;padding:.8rem 1.1rem .65rem;font-weight:650}
+.para{border:3px solid var(--thread);background:#fff;padding:.7rem;margin:.6rem 0;font:1rem/1.45 Overpass,sans-serif;text-align:left;text-indent:0;color:var(--ink)}.para textarea:focus{outline:0!important}.para textarea{display:block;width:100%;font:inherit;font-size:1.0625rem;border:0;padding:0;resize:none;overflow:hidden;color:inherit;background:none}.para p{margin:.5rem 0 0!important;color:var(--soft);font-size:.9375rem}
+.edits{margin-top:.9rem}.edits>.old{border-top:1px solid var(--line);padding-top:.4rem}.edits .hint{margin:.2rem 0 .7rem}.e .chg{white-space:pre-line}.e .row{justify-content:space-between;align-items:center;margin-top:.2rem}.edits>.old>.mini{margin-bottom:.5rem}
 .reading .scene,.reading .hang,.reading .page h1{display:none}
 
 /* the app */
