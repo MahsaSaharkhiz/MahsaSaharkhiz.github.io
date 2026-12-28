@@ -75,7 +75,7 @@ The names, dates and captions are in `_data/certificates.yml`, the first one fir
 
 An entry with `card` has no picture yet: a drawn card stands in for it. When the picture of that certificate is there, save it under the same name, correct `w` and `h`, and delete `card`.
 
-The puzzle is cut for eighteen pieces (`_includes/puzzle` and `assets/scenes/puzzle`). With one more or one less it has to be drawn again.
+The puzzle is cut for nineteen pieces (`_includes/puzzle` and `assets/scenes/puzzle`). `_draw/puzzle.py` drew the nineteenth in the same pen. It works when the new piece starts a row in both layouts (three across on a computer, two on a phone); for the other places its left side still has to be written. The sketches `icon-N.svg` follow the order of the certificates: when one goes in between, the later ones move up by one number. In `assets/css/site.css`, each piece has a line `.puzzle li:nth-child(N)` for the moment when the pieces come together.
 
 ## The jobs at the top of the About page
 
