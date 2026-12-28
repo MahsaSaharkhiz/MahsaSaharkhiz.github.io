@@ -23,6 +23,7 @@
         - { kind: writing, name: "Two posters", where: "CaGIS 2026 and Geo-Resolution 2026, St. Louis", when: "September", url: /2026/09/two-posters-in-st-louis/ }
         - { kind: honor, name: "Student Poster Award, second place", where: "UCGIS 2026 Symposium, College Park, Maryland", when: "June", url: /2026/07/second-place-ucgis/ }
         - { kind: writing, name: "Public Libraries’ Contributions to Local Economic Development", where: "Public Library Quarterly, with L. Laurian, S. Karimi, I. Vamanu and K. Logsden", when: "May", url: /2026/05/public-libraries/ }
+        - { kind: honor, name: "Hugh W. Calkins Applied GIS Award", where: "University at Buffalo", when: "2026" }
         - { kind: study, name: "MS in Geographic Information Science begins", where: "University at Buffalo, Department of Geography", when: "Spring" }
       right:
         - { kind: work, name: "Research Assistant, Building and Environment Visualization Lab", where: "University at Buffalo, on Mohamed Aly Etman’s team, building the LiDAR for Climate-Ready Corridors", who: [Mohamed Aly Etman], when: "since January" }
@@ -53,7 +54,7 @@
         - { kind: study, name: "MS in Real Estate Development, and an Advanced Graduate Certificate in Affordable Housing", where: "University at Buffalo, 2023–2024", when: "December" }
         - { kind: honor, name: "Career Design Center Internship Equity Fund", where: "University at Buffalo", when: "September" }
         - { kind: honor, name: "Real Estate Development Scholarship Fund", where: "University at Buffalo", when: "June" }
-        - { kind: honor, name: "Western New York Kevin Hays Scholarship", where: "Urban Land Institute", when: "May" }
+        - { kind: honor, name: "Kevin Hays Memorial Scholarship", where: "Urban Land Institute", when: "May" }
         - { kind: study, name: "Foundations of Real Estate", where: "Urban Land Institute, certificate", when: "March" }
       right:
         - { kind: work, name: "The Weave, downtown Seattle", where: "ULI Hines Student Competition, real estate developer on the team", when: "January", url: "/projects/#weave" }
