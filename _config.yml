@@ -33,3 +33,6 @@ stella: https://exchange.iseesystems.com/public/mhs/ev-adoption-buffalo-twin
 
 # The advisors' room. This is the address of the small program in my Google account that checks passwords and gives drafts.
 room_api: "https://script.google.com/macros/s/AKfycbwovri0ggW3X-3C1XTlchSsegrfZyL_tO2d0SOkSvvYcKEsJ9QmmjmErOpnxN2zbVZn9A/exec"
+# The watermark on every copy that is downloaded or printed from the room. The words before the first comma are drawn large.
+# On the screen the drafts stay clean. A draft can have other words: column "mark" of its row in the sheet Papers.
+room_mark: "Working paper, please don’t use/copy without authors’ permissions"

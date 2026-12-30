@@ -439,7 +439,7 @@ button.quiet{font:inherit;font-weight:650;color:var(--accent);background:none;bo
 .drafts{list-style:none;margin:0 0 1.5rem;padding:0}
 .drafts>li{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:1.5rem;align-items:start;padding:1.5rem 0 1.4rem;border-top:1px solid var(--line)}.drafts>li:last-child{border-bottom:1px solid var(--line)}
 .sheet{width:4.2rem;aspect-ratio:17/22;background:#fff;border:1.5px solid #9aa2ad;box-shadow:4px 4px 0 var(--tint);padding:.6rem .5rem;display:grid;align-content:start;gap:.36rem}.sheet i{height:3px;background:#c9ced6}.sheet i:first-child{width:60%;background:#7d8694;height:4px}.sheet .hot{background:var(--thread)}
-.page .what h3{font-size:1.3125rem;line-height:1.25}.what h3 button{all:unset;cursor:pointer}.what h3 button:hover{text-decoration:underline;text-underline-offset:.15em}.what h3 button:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
+.page .what h3{font-size:1.3125rem;line-height:1.25}.what h3 button{all:unset;cursor:pointer;overflow-wrap:anywhere}.what h3 button:hover{text-decoration:underline;text-underline-offset:.15em}.what h3 button:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
 .new{display:inline-block;background:var(--thread);color:#fff;font-size:.8438rem;font-weight:700;padding:.2rem .55rem .1rem;margin-left:.6rem;vertical-align:.18em;border-radius:99px;white-space:nowrap}
 .meta{color:var(--soft);margin:.2rem 0 .5rem}.ask{border-left:6px solid var(--thread);padding:.1rem 0 0 .9rem;margin:.7rem 0;max-width:42rem;white-space:pre-line}.ask b{display:block}.due{font-weight:700;margin:.3rem 0}
 .acts{display:grid;gap:.55rem;min-width:11.5rem}
@@ -602,7 +602,7 @@ del.ed{color:#a63a2b;text-decoration:line-through;text-decoration-thickness:.09e
 .pz-words b{font-size:clamp(1rem,4.5vw,1.375rem)}.pz-words small{font-size:clamp(.875rem,3.7vw,1.0625rem)}
 .tab-advisors .scene{object-position:60% 100%}.tab-contact .scene{object-position:57% 100%}.tab-research .scene{object-position:66% 100%}
 .filter button{min-height:2.5rem}
-.drafts>li{grid-template-columns:3rem minmax(0,1fr);gap:1rem}.sheet{width:3rem;padding:.4rem .35rem;gap:.25rem}.acts{grid-column:1/-1;grid-template-columns:1fr auto}.giveback{display:grid}.new{margin-left:0;display:table}
+.drafts>li{grid-template-columns:3rem minmax(0,1fr);gap:1rem}.sheet{width:3rem;padding:.4rem .35rem;gap:.25rem}.acts{grid-column:1/-1;grid-template-columns:1fr auto}.acts.own{grid-template-columns:1fr 1fr}.giveback{display:grid}.new{margin-left:0;display:table}
 .desk{grid-template-columns:minmax(0,1fr)}.paper{margin:0 -1.15rem 5rem}
 .talk{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:7;background:#fff;border-top:3px solid var(--accent);padding:0 1.15rem;max-height:3.9rem;overflow:hidden;box-shadow:0 -4px 16px rgba(34,41,44,.14)}.talk.open{max-height:68vh;overflow-y:auto;padding-bottom:1rem}.talk-top{position:sticky;top:0;background:#fff;z-index:1;margin:0;min-height:3.7rem}.pull{cursor:pointer;padding:.8rem 1rem .6rem 0}.pull::after{content:"";display:inline-block;width:.5rem;height:.5rem;border:solid var(--accent);border-width:3px 3px 0 0;transform:translateY(.1rem) rotate(-45deg);margin-left:.7rem}.open .pull::after{transform:translateY(-.2rem) rotate(135deg)}#pick.low{bottom:4.9rem}.reading .note{position:fixed;z-index:8;left:1.15rem;right:1.15rem;bottom:4.6rem;margin:0}.over .quiet{padding:.5rem .7rem .4rem}
 }
@@ -637,7 +637,16 @@ body{font-size:1rem}
 
 @media (max-width:22rem){.home h1.name,.name{font-size:1.2rem}.menu{padding-left:.8rem;padding-right:.8rem}}
 
-#room .paper.marked{position:relative}#room .paper.marked::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:var(--mark) repeat-y center top/100% auto}
+.took{color:var(--soft);margin:.3rem 0}.what .took.bad{padding:.5rem .7rem .38rem}
+/* a draft printed straight from the room: the draft alone, with the watermark on every sheet. On the screen it stays clean */
+@media print{
+.reading .top,.reading .foot,.reading .over,.reading .talk,.reading .ask,.reading .how,.reading .tip,.reading .note,.reading #pick,.reading .para{display:none!important}
+.reading,.reading main,.reading .wrap,.reading .page,.reading #room,.reading .inside{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;background:#fff}
+.reading .desk{display:block;margin:0}.reading .paper{position:relative;margin:0;padding:0;background:none;min-height:0}
+.reading .doc{zoom:1!important;overflow:visible;outline:0!important}.reading .doc section{width:auto!important;min-height:0!important;padding:0!important}.reading .doc img{max-width:100%;height:auto}
+#room .paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:var(--mark) repeat-y center top/100% auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#room .paper.is-pdf>*{display:none}#room .paper.is-pdf::after{content:"To print this draft, please press Download first and print the PDF.";position:static;display:block;background:none;font-size:1.25rem;padding:2rem 0}
+}
 .door.mine{max-width:28rem}.door.mine h2{margin:0;font-size:1.35rem}.door.mine p{margin:0}
 .door .stay{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}.door .stay input{display:inline-block;width:1.25rem;height:1.25rem;margin:.15rem 0 0;flex:none;accent-color:var(--accent)}
 /* Projects: a transit map in pen (upper line work, lower line study, stars for competitions), then the same projects as lists */
