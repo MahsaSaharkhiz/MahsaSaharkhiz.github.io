@@ -15,7 +15,7 @@
 
   /* ---- reading the Word file: the same walk the viewer makes, so that run 12 here is run 12 there */
   function walk(root, tree, part) {
-    var out = [], depth = 0;
+    var out = [], depth = 0, add = function (k, c) { k.className = (k.className ? k.className + ' ' : '') + c; };
     function body(el, t) { kids(el).forEach(function (c) {
       if (c.localName === 'p') para(c, t && t.a[t.i++]); else if (c.localName === 'tbl') table(c, t && t.a[t.i++]);
       else if (c.localName === 'altChunk') { if (t) t.i++; } else if (c.localName === 'sdt') { var s = child(c, 'sdtContent'); if (s) body(s, t); }
@@ -32,10 +32,11 @@
       if (n === 'r') run(c, t && t.a[t.i++], P, link);
       else if (n === 'hyperlink') { k = t && t.a[t.i++]; var i = 0; kids(c).forEach(function (r) { if (r.localName === 'r') run(r, k && k.children[i++], P, c); }); }
       else if (n === 'smartTag') { k = t && t.a[t.i++]; line(c, k && { a: k.children, i: 0 }, P, link); }
-      else if (n === 'ins') { k = t && t.a[t.i++]; line(c, k && { a: k.children, i: 0 }, P, link); }
+      else if (n === 'ins' || n === 'moveTo') { k = t && t.a[t.i++]; line(c, k && { a: k.children, i: 0 }, P, link); if (k) k.children.forEach(function (r) { add(r, 'was-in'); }); } /* a tracked change of mine in the file itself: new words */
+      else if (n === 'del' || n === 'moveFrom') { k = t && t.a[t.i++]; if (k) { s = Array.prototype.map.call(c.getElementsByTagNameNS('*', 'delText'), function (x) { return x.textContent; }).join(''); k.type = 'run'; k.cssStyle = (k.children[0] || {}).cssStyle || {}; k.children = []; add(k, 'was-out'); if (s) k.id = 'room-gone-' + (GONE.push(s) - 1); } } /* and words that are gone. They are only drawn (CSS puts them on the page), so comments and changes never count them */
       else if (n === 'sdt') { s = child(c, 'sdtContent'); if (s) line(s, t, P, link); }
       else if (n === 'oMath' || n === 'oMathPara') { if (t) t.i++; put(P, { el: c, text: HOLD, math: true, soft: true }); }
-      else if (/^(del|bookmarkStart|bookmarkEnd|commentRangeStart|commentRangeEnd)$/.test(n)) { if (t) t.i++; }
+      else if (/^(bookmarkStart|bookmarkEnd|commentRangeStart|commentRangeEnd)$/.test(n)) { if (t) t.i++; }
     }); }
     function run(el, t, P, link) {
       var text = '', field = null, pr = child(el, 'rPr');
@@ -152,12 +153,16 @@
   }
 
   /* ---- drawing a draft with the viewer, and tying each word on the page to its run in the file */
+  var GONE = [];
+  function plainMoves(data) { /* the viewer does not know moved text; to it a move is words taken out here and put in there */
+    return window.JSZip.loadAsync(data).then(function (z) { var f = z.file('word/document.xml'); return f ? f.async('string').then(function (s) { if (!/<w:move(To|From)[ >]/.test(s)) return data; z.file('word/document.xml', s.replace(/(<\/?w:)moveTo(?=[ >])/g, '$1ins').replace(/(<\/?w:)moveFrom(?=[ >])/g, '$1del')); return z.generateAsync({ type: 'uint8array' }); }) : data; });
+  }
   function draw(data, wrap, opts) {
-    var o = {}; for (var k in opts) o[k] = opts[k]; o.keepOrigin = true;
-    return window.docx.parseAsync(data, o).then(function (doc) {
+    var o = {}; for (var k in opts) o[k] = opts[k]; o.keepOrigin = true; GONE = [];
+    return plainMoves(data).then(function (data) { return window.docx.parseAsync(data, o); }).then(function (doc) {
       var L = [], X = function (p) { return p && p._xmlDocument || null; }, dp = doc.documentPart, fp = doc.footnotesPart, ep = doc.endnotesPart;
       try { L = pages({ d: X(dp), f: X(fp), e: X(ep) }, { d: dp.body.children, f: fp && fp.notes, e: ep && ep.notes }); } catch (x) { L = []; }
-      return window.docx.renderDocument(doc, o).then(function (nodes) { wrap.textContent = ''; nodes.forEach(function (n) { wrap.append(n); }); return new Book(L, wrap); });
+      return window.docx.renderDocument(doc, o).then(function (nodes) { wrap.textContent = ''; nodes.forEach(function (n) { wrap.append(n); }); wrap.querySelectorAll('.was-out').forEach(function (e) { var i = /^room-gone-(\d+)$/.exec(e.id); if (i) e.setAttribute('data-was', GONE[+i[1]]); e.removeAttribute('id'); e.contentEditable = 'false'; }); return new Book(L, wrap); });
     });
   }
   function Book(L, wrap) {
