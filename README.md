@@ -91,7 +91,8 @@ The Advisors page holds only a door: a username and a password. Behind it works 
 
 The drafts are in Google Drive, in the folder **Website: drafts for my advisors**, with one folder for each person.
 
-- To give someone something to read: put a Word or PDF file in their folder. It shows up in their room right away.
+- To give someone something to read: put a Word or PDF file in their folder. It shows up in their room right away. Folders inside their folder become headings ("1-EV paper" reads "EV paper"; the number only sets the order). Only one level of folders is read.
+- To show what changed since the last version: put in a Word file with tracked changes (Word: Review, Track Changes, or Review, Compare). The room shows new words in blue and removed words crossed out, with a button to hide the marks; the download keeps them as tracked changes. Without tracked changes in the file, a new version only gets the label "New since your last visit".
 - To say what you want to hear: sign in as `mahsa`, choose the person, and open **Write what you would like to hear**.
 - To answer a comment: sign in, open the draft, and choose **Answer**. An email arrives for every new comment.
 - Advisors can change the words of a Word draft or a Google Doc: **Edit the text**, then type (on a phone, tap a paragraph). Words they take out are crossed out, words they add are underlined, and it saves by itself. Your own file is never touched: each change is a row in the sheet **Edits**, which the room makes the first time. When they press **Done** or leave, one email lists what is new. A PDF can only be commented on.

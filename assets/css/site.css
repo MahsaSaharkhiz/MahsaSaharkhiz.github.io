@@ -637,10 +637,14 @@ body{font-size:1rem}
 
 @media (max-width:22rem){.home h1.name,.name{font-size:1.2rem}.menu{padding-left:.8rem;padding-right:.8rem}}
 
+/* my own changes in a draft since its last version */
+.changed .was-in,.paper:not(.no-marks) .was-in{color:#1f4fc4!important}.paper .was-out::before{content:attr(data-was);color:#6a7280;text-decoration:line-through}.paper.no-marks .was-out{display:none}.paper:not(.no-marks) .was-in img{outline:2px solid #1f4fc4;outline-offset:2px}
+.changed{background:var(--wash);padding:.6rem 1rem .45rem;margin:.8rem 0 0}.changed s{color:#6a7280}.changed .mini{margin-left:.4rem;text-decoration:underline;text-underline-offset:.15em}
+.page .group{font-size:1.375rem;margin:1.8rem 0 .6rem}
 .took{color:var(--soft);margin:.3rem 0}.what .took.bad{padding:.5rem .7rem .38rem}
 /* a draft printed straight from the room: the draft alone, with the watermark on every sheet. On the screen it stays clean */
 @media print{
-.reading .top,.reading .foot,.reading .over,.reading .talk,.reading .ask,.reading .how,.reading .tip,.reading .note,.reading #pick,.reading .para{display:none!important}
+.reading .top,.reading .foot,.reading .over,.reading .talk,.reading .ask,.reading .how,.reading .changed,.reading .tip,.reading .note,.reading #pick,.reading .para{display:none!important}
 .reading,.reading main,.reading .wrap,.reading .page,.reading #room,.reading .inside{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;background:#fff}
 .reading .desk{display:block;margin:0}.reading .paper{position:relative;margin:0;padding:0;background:none;min-height:0}
 .reading .doc{zoom:1!important;overflow:visible;outline:0!important}.reading .doc section{width:auto!important;min-height:0!important;padding:0!important}.reading .doc img{max-width:100%;height:auto}

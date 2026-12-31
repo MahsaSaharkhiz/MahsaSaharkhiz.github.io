@@ -72,12 +72,14 @@
     ]));
     var F = R.files.slice().sort(function (a, b) { return (a.due && a.due >= today ? a.due : '9') < (b.due && b.due >= today ? b.due : '9') ? -1 : (a.due || '9') === (b.due || '9') && a.time > b.time ? -1 : 1; });
     if (!F.length) inside.append(h('p', { 'class': 'lead', text: R.owner ? 'This room is empty. Put a Word or PDF file into the folder in your Drive and it shows up here.' : 'There is no draft for you right now. I will write to you when there is one.' }));
-    var ul = h('ul', { 'class': 'drafts' }); F.forEach(function (f) {
+    /* a folder inside the person's folder becomes a heading; a number in front of its name only sets the order */
+    var groups = []; F.forEach(function (f) { var g = f.group || ''; if (groups.indexOf(g) < 0) groups.push(g); }); groups.sort(function (a, b) { return a.localeCompare(b, 'en', { numeric: true }); });
+    groups.forEach(function (g) { if (g) inside.append(h('h3', { 'class': 'group', text: g.replace(/^\d+\s*[-.) ]\s*/, '') || g })); var ul = h('ul', { 'class': 'drafts' }); F.filter(function (f) { return (f.group || '') === g; }).forEach(function (f) {
       var C = R.comments.filter(function (c) { return c.file === f.id; }), E = (R.edits || []).filter(function (e) { return e.file === f.id && !e.done; }).length, open = C.filter(function (c) { return !c.done && !c.reply; }).length, news = !R.owner && R.last && f.time > R.last, ans = C.filter(function (c) { return R.last && c.time > R.last && c.who !== R.me; }).length;
       var meta = [f.stage, 'updated ' + day(f.time), C.length ? (open ? open + (open === 1 ? ' open comment' : ' open comments') : 'all comments settled') : 'no comments yet', E ? E + (E === 1 ? ' change' : ' changes') + ' in the text' : ''].filter(Boolean).join(', '); meta = meta.charAt(0).toUpperCase() + meta.slice(1);
       var li = h('li', {}, [h('div', { 'class': 'sheet', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i', { 'class': C.length ? 'hot' : '' }), h('i'), h('i')]), h('div', { 'class': 'what' }, [h('h3', {}, [h('button', { type: 'button', text: bare(f.name), onclick: function () { read(f); } }), news ? h('span', { 'class': 'new', text: 'New since your last visit' }) : ans ? h('span', { 'class': 'new', text: ans + (ans === 1 ? ' new answer' : ' new answers') }) : null]), h('p', { 'class': 'meta', text: meta }), f.ask ? h('p', { 'class': 'ask' }, [h('b', { text: R.owner ? 'You asked' : 'What I would like to hear from you' }), f.ask]) : null, f.due ? h('p', { 'class': 'due', text: (f.due < today ? 'The date was ' : 'Please by ') + day(f.due) }) : null, R.owner && R.took ? h('p', { 'class': 'took', text: taken(f) }) : null, R.owner && !can(f) ? h('p', { 'class': 'took bad', text: 'This kind of file cannot carry the watermark, so ' + short(R.room.name) + ' cannot download it. Please put it in the folder as a Word file (.docx) or a PDF.' }) : null, R.owner ? edit(f) : null]),
         h('div', { 'class': 'acts' + (R.owner ? ' own' : '') }, [h('button', { type: 'button', 'class': 'main', text: R.owner || !R.edits || /\.pdf$/i.test(f.name) ? 'Read and comment' : 'Read, comment or edit', onclick: function () { read(f); } }), h('button', { type: 'button', 'class': 'quiet', text: R.owner ? 'Download my copy' : 'Download', onclick: function (e) { save(f, e.target); } }), R.owner ? h('button', { type: 'button', 'class': 'quiet', text: 'Download as ' + short(R.room.name) + ' gets it', onclick: function (e) { save(f, e.target, true); } }) : null, R.owner ? h('button', { type: 'button', 'class': 'quiet', text: 'Copy a link to this draft', onclick: function (e) { copy(here() + '#d=' + f.id, e.target); } }) : null])]); ul.append(li);
-    }); inside.append(ul);
+    }); inside.append(ul); });
     if (!window.ROOM_DEMO) { /* while the list is read: the first draft starts coming, and the room makes a quick reading copy of any draft that has none */
       var here = R.room.user, todo = F.filter(function (x) { return !x.ready; });
       setTimeout(function () { if (R && !cur && F[0]) bytes(F[0]).catch(function () {}); (function next() { var x = todo.shift(); if (!x || !R || R.room.user !== here) return; ask({ do: 'keep', id: x.id, room: here }).catch(function () {}).then(next); })(); }, 400);
@@ -159,8 +161,14 @@
   function word(data, el) { return tools().then(function () { el.textContent = ''; var small = innerWidth < 900, wrap = h('div', { 'class': 'doc' + (small ? ' flow' : '') }); el.append(wrap);
     return window.RoomText.draw(data, wrap, { className: 'dx', inWrapper: false, ignoreWidth: small, ignoreHeight: true, ignoreLastRenderedPageBreak: true, useBase64URL: false, renderComments: false }).then(function (book) {
       if (!small) { var s = wrap.querySelector('section'), w = s ? s.offsetWidth : 0; if (w) wrap.style.zoom = Math.min(1.12, (el.clientWidth - 2) / w); }
+      if (cur && cur.paper === el && wrap.querySelector('.was-in,.was-out')) since(el);
       if (cur && cur.paper === el) { cur.book = book; book.load(changes().filter(function (e) { return !e.done; })); book.change = changed; book.say = say; if (R.edits && !R.owner && book.ok) { cur.pen.hidden = false; T = { f: cur.f, book: book, saved: {}, told: true }; book.list().forEach(function (e) { T.saved[e.id] = key(e); }); } }
     }); }); }
+  /* a draft that carries my own tracked changes shows them: new words in blue, removed words crossed out. One button turns the marks off */
+  function since(el) {
+    var old = inside.querySelector('.changed'); if (old) old.remove(); var b = h('button', { type: 'button', 'class': 'mini', text: 'Hide the changes', onclick: function () { b.textContent = el.classList.toggle('no-marks') ? 'Show the changes' : 'Hide the changes'; } });
+    inside.querySelector('.desk').before(h('p', { 'class': 'changed' }, [h('b', { text: 'What changed since the last version: ' }), 'new words are ', h('span', { 'class': 'was-in', text: 'blue' }), ', removed words are ', h('s', { text: 'crossed out' }), '. ', b]));
+  }
   /* ---- changing the words of a draft. The page keeps the changes, saves them by itself a moment after the last key, and never touches the draft */
   var T = null, owed = null; /* T: the changes on their way to the room; owed: changes that wait for a new sign-in */
   function changes() { return (R.edits || []).filter(function (e) { return e.file === cur.f.id; }); }
